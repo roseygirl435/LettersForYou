@@ -1165,6 +1165,7 @@
       events: {
         visit: true,
         hug: true,
+        kiss: true,
         blanks: true,
         puzzle: true,
         note: true
@@ -2319,6 +2320,7 @@ Forever and Ever. ❤️`
       renderCounters();
       spawnFallingHearts(14);
       showToast("😘 Kiss caught!");
+      sendPrivateNotification("kiss", "Kiss Sent 😘", `He tapped Send Kiss 😘 (Total kisses: ${kisses})`);
     });
 
     const noteTextarea = document.getElementById("noteForManshi");
