@@ -683,93 +683,99 @@
       border: 1px solid rgba(255, 200, 224, 0.2);
     }
 
-    .ms-slots {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 20px 0;
-      padding: 18px;
-      border-radius: 18px;
-      background: rgba(18, 6, 13, 0.45);
-      border: 1px solid rgba(242, 201, 138, 0.25);
-    }
-
-    .ms-slot {
-      width: 78px;
-      height: 86px;
-      border-radius: 14px;
-      border: 2px dashed rgba(242, 201, 138, 0.55);
-      background: rgba(255, 255, 255, 0.04);
-      display: grid;
-      place-items: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 0.78rem;
-      color: rgba(255, 220, 235, 0.45);
-      box-shadow: inset 0 0 14px rgba(242, 201, 138, 0.14);
-      transition: all 0.25s ease;
-    }
-
-    .ms-slot.glow {
-      border-color: #f2c98a;
-      box-shadow: 0 0 22px rgba(242, 201, 138, 0.45);
-    }
-
-    .ms-slot.filled {
-      border-style: solid;
-      border-color: rgba(242, 201, 138, 0.85);
-      background: rgba(232, 107, 156, 0.22);
-    }
-
-    .ms-scatter-area {
+    .puzzle-stage {
       position: relative;
-      min-height: 170px;
-      border-radius: 16px;
-      background: rgba(15, 5, 11, 0.42);
-      border: 1px dashed rgba(255, 200, 224, 0.22);
+      width: 100%;
+      max-width: 560px;
+      height: 360px;
+      margin: 18px auto 0;
+      border-radius: 18px;
+      background: rgba(15, 5, 11, 0.52);
+      border: 1px solid rgba(242, 201, 138, 0.28);
       overflow: hidden;
       touch-action: none;
     }
 
-    .ms-piece {
+    .puzzle-divider {
       position: absolute;
-      width: 72px;
-      height: 78px;
+      left: 16px;
+      right: 16px;
+      top: 192px;
+      border-top: 1px dashed rgba(255, 200, 224, 0.22);
+      pointer-events: none;
+    }
+
+    .puzzle-zone-label {
+      position: absolute;
+      left: 14px;
+      top: 10px;
+      font-size: 0.75rem;
+      color: rgba(255, 220, 235, 0.55);
+      pointer-events: none;
+    }
+
+    .shape-slot {
+      position: absolute;
+      border-radius: 999px;
+      border: 2px dashed rgba(242, 201, 138, 0.5);
+      background: rgba(255, 255, 255, 0.03);
+      box-shadow: inset 0 0 12px rgba(242, 201, 138, 0.12);
+      transform-origin: center center;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .shape-slot.heart-slot {
       border-radius: 14px;
-      background: linear-gradient(145deg, #e86b9c, #9c2556);
-      border: 2px solid rgba(255, 226, 238, 0.7);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      color: rgba(242, 201, 138, 0.45);
+    }
+
+    .shape-slot.glow {
+      border-color: #f2c98a;
+      background: rgba(242, 201, 138, 0.16);
+      box-shadow: 0 0 22px rgba(242, 201, 138, 0.55);
+    }
+
+    .shape-slot.filled {
+      border-color: transparent;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .shape-block {
+      position: absolute;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #ff85b3, #b82962);
+      border: 2px solid rgba(255, 232, 242, 0.78);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), 0 0 12px rgba(232, 107, 156, 0.3);
       cursor: grab;
       user-select: none;
       touch-action: none;
+      transform-origin: center center;
       z-index: 10;
+      transition: box-shadow 0.2s ease;
     }
 
-    .ms-piece.snapped {
-      position: static;
-      width: 100%;
-      height: 100%;
+    .shape-block.heart-block {
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      background: linear-gradient(145deg, rgba(255, 133, 179, 0.35), rgba(184, 41, 98, 0.55));
+    }
+
+    .shape-block.dragging {
+      cursor: grabbing;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6), 0 0 20px rgba(242, 201, 138, 0.55);
+    }
+
+    .shape-block.snapped {
       cursor: default;
-      box-shadow: 0 0 18px rgba(242, 201, 138, 0.4);
-    }
-
-    .ms-piece-glyph {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1;
-    }
-
-    .ms-piece-sub {
-      font-size: 0.65rem;
-      color: #ffe2ee;
-      margin-top: 3px;
+      border-color: rgba(242, 201, 138, 0.9);
+      box-shadow: 0 0 18px rgba(242, 201, 138, 0.55);
+      z-index: 5;
     }
 
     .secret-unlock {
@@ -946,8 +952,6 @@
       .glass-panel { padding: 16px; }
       .modal-body { padding: 18px 18px; }
       .envelopes-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
-      .ms-slot { width: 58px; height: 68px; }
-      .ms-piece { width: 56px; height: 64px; }
     }
   </style>
 </head>
@@ -965,7 +969,7 @@
     <nav class="top-nav" aria-label="Main navigation">
       <button class="nav-btn active" data-tab="letters">💌 Sealed Letters</button>
       <button class="nav-btn" data-tab="blanks">✍️ Fill in the Blanks</button>
-      <button class="nav-btn" data-tab="puzzle">🧩 M &amp; S Puzzle</button>
+      <button class="nav-btn" data-tab="puzzle">🧩 Puzzle</button>
       <button class="nav-btn" data-tab="surprises">✨ Little Surprises</button>
       <button class="nav-btn shower-btn" id="heartShowerBtn" type="button">🌧️ Heart Shower</button>
     </nav>
@@ -1025,12 +1029,12 @@
       <div class="revealed-note" id="revealedNote"></div>
     </section>
 
-    <!-- TAB 3: M & S PUZZLE -->
+    <!-- TAB 3: PUZZLE -->
     <section id="tab-puzzle" class="tab-section glass-panel">
       <div class="section-head">
         <div>
-          <h2 class="section-title">🧩 M &amp; S Puzzle</h2>
-          <p class="section-desc">Bring our pieces together and unscramble the hidden vow.</p>
+          <h2 class="section-title">🧩 Puzzle</h2>
+          <p class="section-desc">Assemble the hidden shape and unscramble the secret vow.</p>
         </div>
       </div>
 
@@ -1038,8 +1042,8 @@
         <div class="puzzle-box">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
             <div>
-              <h3 style="margin:0; font-family:'Playfair Display', serif; color:#ffe6f0;">Part 1: Form "M ❤️ S"</h3>
-              <p style="margin:4px 0 0; font-size:0.86rem; color:var(--text-muted);">Drag each scattered piece into its glowing slot.</p>
+              <h3 style="margin:0; font-family:'Playfair Display', serif; color:#ffe6f0;">Part 1: Put the Pieces Together</h3>
+              <p style="margin:4px 0 0; font-size:0.86rem; color:var(--text-muted);">Drag each scattered block into the glowing slots above to reveal what they form.</p>
             </div>
             <div style="display:flex; gap:8px;">
               <button class="pill-btn" id="scramblePuzzleBtn" type="button">🔀 Scramble</button>
@@ -1047,8 +1051,10 @@
             </div>
           </div>
 
-          <div class="ms-slots" id="msSlots"></div>
-          <div class="ms-scatter-area" id="msScatterArea"></div>
+          <div class="puzzle-stage" id="puzzleStage">
+            <span class="puzzle-zone-label">✨ Drop blocks into the glowing outlines</span>
+            <div class="puzzle-divider"></div>
+          </div>
 
           <div class="secret-unlock" id="msSecretNote">
             <strong>💖 Unlocked Love Note:</strong><br />
@@ -2054,122 +2060,167 @@ Forever and Ever. ❤️`
     }
 
     /* ==========================================================
-       7. PUZZLES: M ❤️ S DRAG-AND-DROP + WORD UNSCRAMBLE
+       7. PUZZLES: SHAPE-BLOCK ASSEMBLY + WORD UNSCRAMBLE
        ========================================================== */
-    const puzzlePiecesData = [
-      { id: "m1", glyph: "M", sub: "Left", slotLabel: "M (1)" },
-      { id: "m2", glyph: "M", sub: "Right", slotLabel: "M (2)" },
-      { id: "heart", glyph: "❤️", sub: "Us", slotLabel: "❤️" },
-      { id: "s1", glyph: "S", sub: "Top", slotLabel: "S (1)" },
-      { id: "s2", glyph: "S", sub: "Bottom", slotLabel: "S (2)" }
+    // Coordinates are percentages of #puzzleStage (560x360) so it scales cleanly on any screen.
+    // Left cluster (4 blocks) forms M (| \ / |), center forms ❤️, right cluster (5 blocks) forms S.
+    const shapeSlotsData = [
+      { id: "m-left",   type: "vbar-tall",  x: 11, y: 14, w: 3.4, h: 33, rot: 0 },
+      { id: "m-diag-l", type: "diag-l",     x: 17, y: 13, w: 3.4, h: 21, rot: -28 },
+      { id: "m-diag-r", type: "diag-r",     x: 23, y: 13, w: 3.4, h: 21, rot: 28 },
+      { id: "m-right",  type: "vbar-tall",  x: 29, y: 14, w: 3.4, h: 33, rot: 0 },
+      { id: "heart",    type: "heart",      x: 45, y: 23, w: 8.5, h: 14, rot: 0 },
+      { id: "s-top",    type: "hbar",       x: 68, y: 14, w: 14,  h: 5.5, rot: 0 },
+      { id: "s-ul",     type: "vbar-short", x: 67, y: 18, w: 3.4, h: 14, rot: 0 },
+      { id: "s-mid",    type: "hbar",       x: 68, y: 29, w: 14,  h: 5.5, rot: 0 },
+      { id: "s-lr",     type: "vbar-short", x: 79, y: 32, w: 3.4, h: 14, rot: 0 },
+      { id: "s-bot",    type: "hbar",       x: 68, y: 42, w: 14,  h: 5.5, rot: 0 }
     ];
 
-    const msSlotsEl = document.getElementById("msSlots");
-    const msScatterArea = document.getElementById("msScatterArea");
+    const puzzleStage = document.getElementById("puzzleStage");
     const msSecretNote = document.getElementById("msSecretNote");
     let snappedCount = 0;
 
-    function buildMSPuzzle() {
+    function buildShapePuzzle() {
       snappedCount = 0;
       msSecretNote.classList.remove("show");
-      msSlotsEl.innerHTML = "";
-      msScatterArea.innerHTML = "";
+      puzzleStage.querySelectorAll(".shape-slot, .shape-block").forEach((el) => el.remove());
 
-      puzzlePiecesData.forEach((p) => {
+      // Create target outline slots in the upper half
+      shapeSlotsData.forEach((s) => {
         const slot = document.createElement("div");
-        slot.className = "ms-slot";
-        slot.dataset.pieceId = p.id;
-        slot.textContent = p.slotLabel;
-        msSlotsEl.appendChild(slot);
+        slot.className = `shape-slot${s.type === "heart" ? " heart-slot" : ""}`;
+        slot.dataset.slotId = s.id;
+        slot.dataset.shapeType = s.type;
+        slot.style.left = `${s.x}%`;
+        slot.style.top = `${s.y}%`;
+        slot.style.width = `${s.w}%`;
+        slot.style.height = `${s.h}%`;
+        slot.style.transform = `rotate(${s.rot}deg)`;
+        if (s.type === "heart") slot.textContent = "♡";
+        puzzleStage.appendChild(slot);
       });
 
-      const areaW = Math.max(msScatterArea.clientWidth || 500, 280);
-      const areaH = 170;
-      const shuffled = [...puzzlePiecesData].sort(() => Math.random() - 0.5);
+      // Create scattered blocks in the lower half
+      const shuffled = [...shapeSlotsData].sort(() => Math.random() - 0.5);
+      shuffled.forEach((s, idx) => {
+        const block = document.createElement("div");
+        block.className = `shape-block${s.type === "heart" ? " heart-block" : ""}`;
+        block.dataset.shapeType = s.type;
+        block.style.width = `${s.w}%`;
+        block.style.height = `${s.h}%`;
+        block.style.transform = `rotate(${s.rot}deg)`;
+        if (s.type === "heart") block.textContent = "❤️";
 
-      shuffled.forEach((p, idx) => {
-        const piece = document.createElement("div");
-        piece.className = "ms-piece";
-        piece.dataset.pieceId = p.id;
-        piece.innerHTML = `<span class="ms-piece-glyph">${p.glyph}</span><span class="ms-piece-sub">${p.sub}</span>`;
+        const col = idx % 5;
+        const row = Math.floor(idx / 5);
+        const startX = 7 + col * 18;
+        const startY = 58 + row * 19;
+        block.style.left = `${startX}%`;
+        block.style.top = `${startY}%`;
 
-        const x = Math.min(18 + idx * ((areaW - 95) / 4.2), areaW - 80);
-        const y = 20 + ((idx % 2) * 52);
-        piece.style.left = `${x}px`;
-        piece.style.top = `${y}px`;
+        let dragging = false, startClientX = 0, startClientY = 0, origLeftPx = 0, origTopPx = 0;
 
-        let dragging = false, startX = 0, startY = 0, origL = 0, origT = 0;
-
-        piece.addEventListener("pointerdown", (e) => {
-          if (piece.classList.contains("snapped")) return;
+        block.addEventListener("pointerdown", (e) => {
+          if (block.classList.contains("snapped")) return;
           e.preventDefault();
           dragging = true;
-          piece.setPointerCapture(e.pointerId);
-          startX = e.clientX;
-          startY = e.clientY;
-          origL = parseFloat(piece.style.left) || 0;
-          origT = parseFloat(piece.style.top) || 0;
-          piece.style.zIndex = 40;
+          block.setPointerCapture(e.pointerId);
+          block.classList.add("dragging");
+          block.style.zIndex = 50;
+          startClientX = e.clientX;
+          startClientY = e.clientY;
+          const stageR = puzzleStage.getBoundingClientRect();
+          const blockR = block.getBoundingClientRect();
+          origLeftPx = blockR.left - stageR.left;
+          origTopPx = blockR.top - stageR.top;
+          block.style.left = `${origLeftPx}px`;
+          block.style.top = `${origTopPx}px`;
         });
 
-        piece.addEventListener("pointermove", (e) => {
+        block.addEventListener("pointermove", (e) => {
           if (!dragging) return;
-          piece.style.left = `${origL + (e.clientX - startX)}px`;
-          piece.style.top = `${origT + (e.clientY - startY)}px`;
+          const stageR = puzzleStage.getBoundingClientRect();
+          const nx = Math.max(0, Math.min(stageR.width - block.offsetWidth, origLeftPx + (e.clientX - startClientX)));
+          const ny = Math.max(0, Math.min(stageR.height - block.offsetHeight, origTopPx + (e.clientY - startClientY)));
+          block.style.left = `${nx}px`;
+          block.style.top = `${ny}px`;
 
-          const targetSlot = msSlotsEl.querySelector(`.ms-slot[data-piece-id="${p.id}"]`);
-          const sr = targetSlot.getBoundingClientRect();
-          const near = e.clientX >= sr.left - 25 && e.clientX <= sr.right + 25 && e.clientY >= sr.top - 25 && e.clientY <= sr.bottom + 25;
-          targetSlot.classList.toggle("glow", near);
+          highlightNearestSlot(block, s.type);
         });
 
-        piece.addEventListener("pointerup", (e) => {
+        block.addEventListener("pointerup", () => {
           if (!dragging) return;
           dragging = false;
-          const targetSlot = msSlotsEl.querySelector(`.ms-slot[data-piece-id="${p.id}"]`);
-          targetSlot.classList.remove("glow");
-          const sr = targetSlot.getBoundingClientRect();
-          const near = e.clientX >= sr.left - 30 && e.clientX <= sr.right + 30 && e.clientY >= sr.top - 30 && e.clientY <= sr.bottom + 30;
-          if (near) {
-            snapPieceIntoSlot(piece, targetSlot);
+          block.classList.remove("dragging");
+          const match = findNearestCompatibleSlot(block, s.type);
+          puzzleStage.querySelectorAll(".shape-slot").forEach((sl) => sl.classList.remove("glow"));
+          if (match) {
+            snapBlockToSlot(block, match);
           }
         });
 
-        msScatterArea.appendChild(piece);
+        puzzleStage.appendChild(block);
       });
     }
 
-    function snapPieceIntoSlot(piece, slot) {
-      if (slot.classList.contains("filled")) return;
-      slot.innerHTML = "";
-      slot.classList.add("filled");
-      piece.classList.add("snapped");
-      piece.style.left = "";
-      piece.style.top = "";
-      slot.appendChild(piece);
-      snappedCount++;
-      spawnSparkles(slot.getBoundingClientRect().left + 35, slot.getBoundingClientRect().top + 35, 10);
+    function getCenter(el) {
+      const r = el.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }
 
-      if (snappedCount === puzzlePiecesData.length) {
+    function findNearestCompatibleSlot(block, shapeType) {
+      const bc = getCenter(block);
+      let best = null;
+      let bestDist = 36;
+      puzzleStage.querySelectorAll(`.shape-slot[data-shape-type="${shapeType}"]:not(.filled)`).forEach((slot) => {
+        const sc = getCenter(slot);
+        const dist = Math.hypot(bc.x - sc.x, bc.y - sc.y);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = slot;
+        }
+      });
+      return best;
+    }
+
+    function highlightNearestSlot(block, shapeType) {
+      puzzleStage.querySelectorAll(".shape-slot").forEach((sl) => sl.classList.remove("glow"));
+      const match = findNearestCompatibleSlot(block, shapeType);
+      if (match) match.classList.add("glow");
+    }
+
+    function snapBlockToSlot(block, slot) {
+      if (slot.classList.contains("filled")) return;
+      slot.classList.add("filled");
+      if (slot.classList.contains("heart-slot")) slot.textContent = "";
+      block.classList.add("snapped");
+      block.style.left = slot.style.left;
+      block.style.top = slot.style.top;
+      block.style.transform = slot.style.transform;
+      snappedCount++;
+      const sc = getCenter(slot);
+      spawnSparkles(sc.x, sc.y, 10);
+
+      if (snappedCount === shapeSlotsData.length) {
         msSecretNote.classList.add("show");
         spawnFallingHearts(28);
-        showToast("🧩 You solved M ❤️ S!");
-        sendPrivateNotification("puzzle", "M & S Puzzle Solved 🧩", "He completed the M ❤️ S puzzle!");
+        showToast("🧩 You revealed it: M ❤️ S!");
+        sendPrivateNotification("puzzle", "Puzzle Solved 🧩", "He assembled the M ❤️ S block puzzle!");
       }
     }
 
-    document.getElementById("scramblePuzzleBtn").addEventListener("click", buildMSPuzzle);
+    document.getElementById("scramblePuzzleBtn").addEventListener("click", buildShapePuzzle);
     document.getElementById("autoSnapBtn").addEventListener("click", () => {
-      puzzlePiecesData.forEach((p) => {
-        const piece = document.querySelector(`.ms-piece[data-piece-id="${p.id}"]`);
-        const slot = msSlotsEl.querySelector(`.ms-slot[data-piece-id="${p.id}"]`);
-        if (piece && slot && !slot.classList.contains("filled")) {
-          snapPieceIntoSlot(piece, slot);
-        }
+      const blocks = [...puzzleStage.querySelectorAll(".shape-block:not(.snapped)")];
+      blocks.forEach((block) => {
+        const type = block.dataset.shapeType;
+        const slot = puzzleStage.querySelector(`.shape-slot[data-shape-type="${type}"]:not(.filled)`);
+        if (slot) snapBlockToSlot(block, slot);
       });
     });
 
-    buildMSPuzzle();
+    buildShapePuzzle();
 
     // Bonus Word Unscramble: "I CHOOSE YOU ALWAYS MY SHANSHI"
     const targetPhrase = ["I", "CHOOSE", "YOU", "ALWAYS", "MY", "SHANSHI"];
