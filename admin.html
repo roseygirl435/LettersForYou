@@ -164,6 +164,59 @@
       font-size: 0.82rem;
       color: var(--text-muted);
     }
+
+    .notes-section {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(208, 134, 168, 0.3);
+    }
+
+    .notes-heading {
+      margin: 0 0 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--text-main);
+    }
+
+    .notes-list {
+      display: grid;
+      gap: 10px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .note-card {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 248, 252, 0.82);
+      border: 1px solid rgba(208, 134, 168, 0.32);
+    }
+
+    .note-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .note-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(184, 59, 110, 0.14);
+      color: #8c2350;
+      font-weight: 600;
+    }
+
+    .note-body {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      white-space: pre-wrap;
+    }
   </style>
 </head>
 <body>
@@ -216,11 +269,20 @@
           <button id="lockBtn" class="btn ghost" type="button">🔒 Lock</button>
         </div>
       </div>
+
+      <div class="notes-section">
+        <h2 class="notes-heading">💌 Notes Received</h2>
+        <div id="notesList" class="notes-list">
+          <p class="sub" style="margin:0;">Loading notes...</p>
+        </div>
+      </div>
     </div>
   </main>
 
   <script>
     const STATS_NAMESPACE = "roseygirl435-lfy";
+    const NOTES_TOPIC = "roseygirl435-lfy-notes-9f4c2a";
+    const NOTES_CACHE_KEY = "lfy_admin_notes_cache_v1";
     const ADMIN_PASSCODE = "mansi2026";
     const SESSION_KEY = "lfy_admin_unlocked_v1";
 
@@ -242,6 +304,64 @@
       }
     }
 
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    async function loadReceivedNotes() {
+      const notesListEl = document.getElementById("notesList");
+      let cached = [];
+      try {
+        cached = JSON.parse(localStorage.getItem(NOTES_CACHE_KEY) || "[]");
+      } catch (_) {
+        cached = [];
+      }
+
+      try {
+        const res = await fetch(`https://ntfy.sh/${NOTES_TOPIC}/json?poll=1&since=all`);
+        if (res.ok) {
+          const raw = await res.text();
+          const byId = new Map(cached.map((n) => [n.id, n]));
+          raw.split("\n").forEach((line) => {
+            if (!line.trim()) return;
+            try {
+              const evt = JSON.parse(line);
+              if (evt.event !== "message" || !evt.message) return;
+              let kind = "Note";
+              let text = evt.message;
+              try {
+                const parsed = JSON.parse(evt.message);
+                if (parsed && parsed.text) {
+                  kind = parsed.kind || "Note";
+                  text = parsed.text;
+                }
+              } catch (_) {}
+              byId.set(evt.id, { id: evt.id, time: evt.time * 1000, kind, text });
+            } catch (_) {}
+          });
+          cached = [...byId.values()].sort((a, b) => b.time - a.time);
+          localStorage.setItem(NOTES_CACHE_KEY, JSON.stringify(cached));
+        }
+      } catch (_) {}
+
+      if (cached.length === 0) {
+        notesListEl.innerHTML = `<p class="sub" style="margin:0;">No notes received yet. When he writes one, it will appear here 💌</p>`;
+        return;
+      }
+
+      notesListEl.innerHTML = cached
+        .map((n) => `
+          <div class="note-card">
+            <div class="note-meta">
+              <span class="note-badge">${escapeHtml(n.kind)}</span>
+              <span>${new Date(n.time).toLocaleString()}</span>
+            </div>
+            <p class="note-body">${escapeHtml(n.text)}</p>
+          </div>
+        `)
+        .join("");
+    }
+
     async function loadAllStats() {
       updatedAtEl.textContent = "Refreshing...";
       const [hugs, kisses, visits, puzzles, blanks] = await Promise.all([
@@ -256,6 +376,7 @@
       document.getElementById("statVisits").textContent = visits;
       document.getElementById("statPuzzles").textContent = puzzles;
       document.getElementById("statBlanks").textContent = blanks;
+      await loadReceivedNotes();
       updatedAtEl.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
     }
 
