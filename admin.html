@@ -11,14 +11,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --plum-deep: #180912;
-      --plum-mid: #321124;
-      --rosewood: #541935;
-      --glass-bg: rgba(255, 232, 242, 0.08);
-      --glass-border: rgba(255, 198, 224, 0.24);
-      --gold-warm: #f2c98a;
-      --text-main: #fff5f8;
-      --text-muted: #e6c6d4;
+      --plum-deep: #fdf0f5;
+      --plum-mid: #f6e4f3;
+      --rosewood: #efe4fb;
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-border: rgba(214, 140, 174, 0.36);
+      --gold-warm: #b83b6e;
+      --text-main: #4a1c34;
+      --text-muted: #7a4862;
     }
 
     * { box-sizing: border-box; }
@@ -29,8 +29,8 @@
       font-family: 'Poppins', sans-serif;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 20% 20%, rgba(232, 107, 156, 0.22), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(242, 201, 138, 0.14), transparent 45%),
+        radial-gradient(circle at 20% 20%, rgba(255, 182, 213, 0.55), transparent 48%),
+        radial-gradient(circle at 80% 80%, rgba(216, 191, 248, 0.52), transparent 48%),
         linear-gradient(145deg, var(--plum-deep) 0%, var(--plum-mid) 50%, var(--rosewood) 100%);
       display: flex;
       align-items: center;
@@ -47,14 +47,14 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 22px 60px rgba(156, 78, 118, 0.16);
     }
 
     h1 {
       margin: 0 0 6px;
       font-family: 'Playfair Display', serif;
       font-size: 1.9rem;
-      background: linear-gradient(135deg, #ffffff 10%, #ffd3e6 60%, #f2c98a 100%);
+      background: linear-gradient(135deg, #6e1d45 10%, #b83b6e 60%, #d4748c 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -79,9 +79,9 @@
       width: 100%;
       padding: 12px 16px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 200, 224, 0.35);
-      background: rgba(20, 6, 14, 0.6);
-      color: #fff;
+      border: 1px solid rgba(208, 134, 168, 0.42);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--text-main);
       font-family: 'Poppins', sans-serif;
       font-size: 1rem;
       text-align: center;
@@ -108,11 +108,12 @@
     .btn:hover { transform: translateY(-1px); }
 
     .btn.ghost {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text-main);
     }
 
     .error-msg {
-      color: #ff9bb8;
+      color: #c22b5b;
       font-size: 0.85rem;
       min-height: 20px;
     }
@@ -130,8 +131,8 @@
     .stat-tile {
       padding: 20px 14px;
       border-radius: 18px;
-      background: rgba(20, 6, 14, 0.5);
-      border: 1px solid rgba(255, 200, 224, 0.22);
+      background: rgba(255, 248, 252, 0.75);
+      border: 1px solid rgba(208, 134, 168, 0.32);
       text-align: center;
     }
 
@@ -220,7 +221,7 @@
 
   <script>
     const STATS_NAMESPACE = "roseygirl435-lfy";
-    const ADMIN_PASSCODE = "manshi2026";
+    const ADMIN_PASSCODE = "mansi2026";
     const SESSION_KEY = "lfy_admin_unlocked_v1";
 
     const lockScreen = document.getElementById("lockScreen");
