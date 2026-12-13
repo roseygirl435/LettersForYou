@@ -1154,47 +1154,21 @@
 
   <script>
     /* ==========================================================
-       1. PRIVATE VISIT & INTERACTION NOTIFICATIONS (GitHub Pages Safe)
-       Paste your Web3Forms public access key below; your private email
-       stays inside your Web3Forms account and is never stored in this repo.
+       1. SHARED LIVE COUNTERS (For Private Admin Page)
        ========================================================== */
-    const NOTIFY_CONFIG = {
-      endpoint: "https://api.web3forms.com/submit",
-      accessKey: "605c07a2-55ef-4864-b9ee-2588c42cd372", // <-- Add your Web3Forms access key here
-      subjectPrefix: "💌 LettersForYou",
-      events: {
-        visit: true,
-        hug: true,
-        kiss: true,
-        blanks: true,
-        puzzle: true,
-        note: true
-      }
-    };
+    const STATS_NAMESPACE = "roseygirl435-lfy";
 
-    async function sendPrivateNotification(eventKey, subjectDetail, messageBody) {
-      if (!NOTIFY_CONFIG.accessKey || !NOTIFY_CONFIG.events[eventKey]) return;
+    function trackStat(metric) {
       try {
-        await fetch(NOTIFY_CONFIG.endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            access_key: NOTIFY_CONFIG.accessKey,
-            subject: `${NOTIFY_CONFIG.subjectPrefix}: ${subjectDetail}`,
-            from_name: "LettersForYou Website",
-            message: `${messageBody}\n\nTime: ${new Date().toLocaleString()}`
-          })
-        });
-      } catch (_) {
-        // Fail silently so the romantic experience is never interrupted
-      }
+        fetch(`https://abacus.jasoncameron.dev/hit/${STATS_NAMESPACE}/${metric}`).catch(() => {});
+      } catch (_) {}
     }
 
-    (function notifySessionVisit() {
-      const key = "lfy_session_notified_v1";
+    (function trackSessionVisit() {
+      const key = "lfy_session_visit_v1";
       if (!sessionStorage.getItem(key)) {
         sessionStorage.setItem(key, "1");
-        sendPrivateNotification("visit", "Shanshi opened the letters 💖", "Someone special just opened LettersForYou.");
+        trackStat("visits");
       }
     })();
 
@@ -2048,7 +2022,7 @@ Forever and Ever. ❤️`
       revealedNote.classList.add("show");
       spawnFallingHearts(24);
       showToast("💌 Our personalized love note is sealed!");
-      sendPrivateNotification("blanks", "Fill in the Blanks completed ✍️", vals.join(" | "));
+      trackStat("blanks");
     });
 
     document.getElementById("resetBlanksBtn").addEventListener("click", () => {
@@ -2207,7 +2181,7 @@ Forever and Ever. ❤️`
         msSecretNote.classList.add("show");
         spawnFallingHearts(28);
         showToast("🧩 You revealed it: M ❤️ S!");
-        sendPrivateNotification("puzzle", "Puzzle Solved 🧩", "He assembled the M ❤️ S block puzzle!");
+        trackStat("puzzles");
       }
     }
 
@@ -2310,7 +2284,7 @@ Forever and Ever. ❤️`
       renderCounters();
       spawnFallingHearts(14);
       showToast("🫂 Hug received & wrapped tightly!");
-      sendPrivateNotification("hug", "Hug Sent 🫂", `${detail} (Total hugs: ${hugs})`);
+      trackStat("hugs");
     }
 
     document.getElementById("sendHugBtn").addEventListener("click", () => incrementHug());
@@ -2320,7 +2294,7 @@ Forever and Ever. ❤️`
       renderCounters();
       spawnFallingHearts(14);
       showToast("😘 Kiss caught!");
-      sendPrivateNotification("kiss", "Kiss Sent 😘", `He tapped Send Kiss 😘 (Total kisses: ${kisses})`);
+      trackStat("kisses");
     });
 
     const noteTextarea = document.getElementById("noteForManshi");
@@ -2349,7 +2323,6 @@ Forever and Ever. ❤️`
       renderSavedNotes();
       spawnFallingHearts(18);
       showToast("💖 Note saved & sent to Manshi!");
-      sendPrivateNotification("note", "New Note for Manshi 💌", text);
     });
   </script>
 </body>
