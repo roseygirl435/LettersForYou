@@ -4,19 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Manshi’s Private Dashboard 💌</title>
+  <title>Manshi’s Private Analytics Dashboard 💌</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --plum-deep: #fdf0f5;
-      --plum-mid: #f6e4f3;
-      --rosewood: #efe4fb;
-      --glass-bg: rgba(255, 255, 255, 0.62);
-      --glass-border: rgba(214, 140, 174, 0.36);
-      --gold-warm: #b83b6e;
+      --plum-primary: #932F67;
+      --pink-soft: #F19ED2;
+      --pink-accent: #F075AE;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(147, 47, 103, 0.22);
       --text-main: #4a1c34;
       --text-muted: #7a4862;
     }
@@ -29,294 +28,739 @@
       font-family: 'Poppins', sans-serif;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 20% 20%, rgba(255, 182, 213, 0.55), transparent 48%),
-        radial-gradient(circle at 80% 80%, rgba(216, 191, 248, 0.52), transparent 48%),
-        linear-gradient(145deg, var(--plum-deep) 0%, var(--plum-mid) 50%, var(--rosewood) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+        radial-gradient(circle at 18% 18%, rgba(241, 158, 210, 0.45), transparent 48%),
+        radial-gradient(circle at 82% 80%, rgba(240, 117, 174, 0.28), transparent 48%),
+        linear-gradient(145deg, #fdf0f5 0%, #f6e4f3 50%, #efe4fb 100%);
+      padding: 24px 16px 60px;
     }
 
-    .card {
-      width: 100%;
-      max-width: 720px;
-      padding: 30px 26px;
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .glass-card {
+      padding: 28px 24px;
       border-radius: 26px;
       background: var(--glass-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 22px 60px rgba(156, 78, 118, 0.16);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: 0 20px 55px rgba(147, 47, 103, 0.14);
     }
 
     h1 {
       margin: 0 0 6px;
       font-family: 'Playfair Display', serif;
-      font-size: 1.9rem;
-      background: linear-gradient(135deg, #6e1d45 10%, #b83b6e 60%, #d4748c 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      font-size: clamp(1.6rem, 3.5vw, 2.15rem);
+      color: var(--plum-primary);
     }
 
     .sub {
-      margin: 0 0 22px;
+      margin: 0 0 20px;
       font-size: 0.9rem;
       color: var(--text-muted);
     }
 
-    .lock-box {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      max-width: 360px;
-      margin: 12px auto;
+    /* Auth Lock Screen */
+    .lock-wrap {
+      max-width: 420px;
+      margin: 60px auto;
       text-align: center;
     }
 
-    .pass-input {
+    .auth-field {
       width: 100%;
       padding: 12px 16px;
       border-radius: 14px;
-      border: 1px solid rgba(208, 134, 168, 0.42);
-      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(147, 47, 103, 0.28);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--text-main);
       font-family: 'Poppins', sans-serif;
-      font-size: 1rem;
-      text-align: center;
+      font-size: 0.96rem;
       outline: none;
+      margin-bottom: 12px;
     }
 
-    .pass-input:focus {
-      border-color: var(--gold-warm);
+    .auth-field:focus {
+      border-color: var(--pink-accent);
+      box-shadow: 0 0 0 4px rgba(241, 158, 210, 0.35);
     }
 
     .btn {
-      border: 1px solid rgba(255, 210, 230, 0.35);
-      background: linear-gradient(135deg, #e86b9c, #b53469);
-      color: #fff;
-      padding: 10px 18px;
+      border: none;
       border-radius: 999px;
+      padding: 10px 18px;
       font-family: 'Poppins', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.15s ease;
+      color: #fff;
+      background: linear-gradient(135deg, var(--pink-accent) 0%, var(--plum-primary) 100%);
+      box-shadow: 0 8px 20px rgba(147, 47, 103, 0.22);
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
     .btn:hover { transform: translateY(-1px); }
 
-    .btn.ghost {
-      background: rgba(255, 255, 255, 0.65);
-      color: var(--text-main);
+    .btn.soft {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--plum-primary);
+      border: 1.5px solid rgba(147, 47, 103, 0.26);
+      box-shadow: none;
+    }
+
+    .btn.danger {
+      background: linear-gradient(135deg, #d94c76, #8f1d45);
     }
 
     .error-msg {
-      color: #c22b5b;
+      color: #a8204d;
       font-size: 0.85rem;
       min-height: 20px;
+      margin-top: 8px;
     }
 
+    .setup-banner {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(241, 158, 210, 0.25);
+      border: 1px solid rgba(147, 47, 103, 0.28);
+      font-size: 0.85rem;
+      text-align: left;
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    .setup-banner.show { display: block; }
+
+    /* Dashboard */
     .dashboard { display: none; }
     .dashboard.open { display: block; }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
       gap: 14px;
       margin-bottom: 20px;
     }
 
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Overview 6-card grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
     .stat-tile {
-      padding: 20px 14px;
+      padding: 18px 14px;
       border-radius: 18px;
-      background: rgba(255, 248, 252, 0.75);
-      border: 1px solid rgba(208, 134, 168, 0.32);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1.5px solid rgba(147, 47, 103, 0.18);
       text-align: center;
     }
 
-    .stat-emoji { font-size: 1.9rem; }
+    .stat-tile.testing {
+      background: rgba(241, 158, 210, 0.18);
+      border-style: dashed;
+    }
 
     .stat-value {
       font-family: 'Playfair Display', serif;
-      font-size: 2.3rem;
+      font-size: 2rem;
       font-weight: 700;
-      color: var(--gold-warm);
+      color: var(--plum-primary);
       margin: 4px 0;
     }
 
     .stat-label {
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
+      line-height: 1.3;
     }
 
-    .toolbar {
+    /* Filters & Search */
+    .controls-bar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
       gap: 10px;
-      margin-top: 8px;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(147, 47, 103, 0.18);
+      margin-bottom: 18px;
     }
 
-    .updated-at {
+    .control-input,
+    .control-select {
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(147, 47, 103, 0.24);
+      background: #fff;
+      color: var(--text-main);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .control-input { flex: 1 1 200px; }
+
+    /* Visitor Cards */
+    .visitors-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .visitor-card {
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1.5px solid rgba(147, 47, 103, 0.2);
+      overflow: hidden;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .visitor-card:hover {
+      box-shadow: 0 10px 26px rgba(147, 47, 103, 0.1);
+    }
+
+    .visitor-header {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-main);
+    }
+
+    .visitor-name-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .visitor-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--plum-primary);
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .badge.visitor {
+      background: rgba(241, 158, 210, 0.35);
+      color: #7c2254;
+    }
+
+    .badge.testing {
+      background: rgba(147, 47, 103, 0.14);
+      color: var(--plum-primary);
+      border: 1px dashed rgba(147, 47, 103, 0.4);
+    }
+
+    .visitor-quick-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
       font-size: 0.82rem;
       color: var(--text-muted);
     }
 
-    .notes-section {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(208, 134, 168, 0.3);
+    .visitor-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid rgba(147, 47, 103, 0.12);
     }
 
-    .notes-heading {
-      margin: 0 0 12px;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      color: var(--text-main);
+    .visitor-card.expanded .visitor-body {
+      display: block;
+    }
+
+    .visitor-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 14px 0 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(253, 240, 245, 0.75);
+      font-size: 0.82rem;
+    }
+
+    .timeline {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      border-left: 2px solid rgba(240, 117, 174, 0.45);
+      display: grid;
+      gap: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .timeline-item {
+      position: relative;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--pink-accent);
+      border: 2px solid #fff;
+    }
+
+    .timeline-time {
+      font-weight: 600;
+      color: var(--plum-primary);
+      margin-right: 6px;
+    }
+
+    /* Notes Section */
+    .notes-section {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(147, 47, 103, 0.2);
     }
 
     .notes-list {
       display: grid;
       gap: 10px;
-      max-height: 320px;
+      max-height: 260px;
       overflow-y: auto;
     }
 
     .note-card {
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: rgba(255, 248, 252, 0.82);
-      border: 1px solid rgba(208, 134, 168, 0.32);
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(147, 47, 103, 0.2);
+      font-size: 0.9rem;
     }
 
-    .note-meta {
-      display: flex;
-      justify-content: space-between;
+    /* Confirmation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(40, 10, 26, 0.6);
+      backdrop-filter: blur(6px);
+      display: none;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-size: 0.76rem;
-      color: var(--text-muted);
+      justify-content: center;
+      padding: 16px;
     }
 
-    .note-badge {
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: rgba(184, 59, 110, 0.14);
-      color: #8c2350;
-      font-weight: 600;
-    }
+    .modal-backdrop.open { display: flex; }
 
-    .note-body {
-      margin: 0;
-      font-size: 0.94rem;
-      line-height: 1.5;
-      color: var(--text-main);
-      white-space: pre-wrap;
+    .confirm-modal {
+      width: 100%;
+      max-width: 420px;
+      padding: 26px 24px;
+      border-radius: 22px;
+      background: #fff8fb;
+      border: 1.5px solid rgba(147, 47, 103, 0.3);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.3);
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div id="lockScreen" class="lock-box">
-      <div style="font-size: 2.6rem;">🔐</div>
-      <h1>Private Admin</h1>
-      <p class="sub" style="margin-bottom: 6px;">Only for Manshi — enter your passcode to see hugs &amp; kisses received.</p>
-      <input id="passInput" class="pass-input" type="password" placeholder="Enter passcode..." autocomplete="off" />
-      <button id="unlockBtn" class="btn" type="button">Unlock 💖</button>
-      <div id="lockError" class="error-msg"></div>
+  <div class="container">
+    <!-- ADMIN SIGN-IN SCREEN -->
+    <div id="lockScreen" class="glass-card lock-wrap">
+      <div style="font-size: 2.4rem; margin-bottom: 6px;">🔐</div>
+      <h1>Admin Analytics</h1>
+      <p class="sub" style="margin-bottom: 16px;">Sign in with your Supabase Admin account to view visitor activity.</p>
+
+      <div id="setupBanner" class="setup-banner">
+        <strong>Supabase not configured yet:</strong><br />
+        1. Run <code>supabase-setup.sql</code> in your Supabase SQL Editor.<br />
+        2. Create your single Admin user in Supabase Authentication.<br />
+        3. Paste your Project URL and public <code>anon</code> key into <code>SUPABASE_CONFIG</code> in both <code>index.html</code> and <code>admin.html</code>.
+      </div>
+
+      <input id="adminEmail" class="auth-field" type="email" placeholder="Admin email..." autocomplete="email" />
+      <input id="adminPassword" class="auth-field" type="password" placeholder="Admin password..." autocomplete="current-password" />
+      <button id="signInBtn" class="btn" type="button" style="width:100%;">Sign In ♡</button>
+      <div id="authError" class="error-msg"></div>
     </div>
 
-    <div id="dashboard" class="dashboard">
-      <h1>💖 Received Love</h1>
-      <p class="sub">Live counts from everyone who tapped Hug, Kiss, or visited your letters.</p>
+    <!-- ADMIN ANALYTICS DASHBOARD -->
+    <div id="dashboard" class="glass-card dashboard">
+      <div class="topbar">
+        <div>
+          <h1>💖 Visitor Analytics</h1>
+          <p class="sub" id="updatedAt" style="margin-bottom:0;">Loading analytics...</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="refreshBtn" class="btn" type="button">🔄 Refresh</button>
+          <button id="resetAnalyticsBtn" class="btn danger" type="button">🗑️ Reset Analytics</button>
+          <button id="signOutBtn" class="btn soft" type="button">Sign Out</button>
+        </div>
+      </div>
 
       <div class="stats-grid">
         <div class="stat-tile">
-          <div class="stat-emoji">🫂</div>
-          <div class="stat-value" id="statHugs">...</div>
-          <div class="stat-label">Hugs Received</div>
+          <div class="stat-value" id="statUniqueVisitors">0</div>
+          <div class="stat-label">Unique Visitor Identities</div>
         </div>
         <div class="stat-tile">
-          <div class="stat-emoji">😘</div>
-          <div class="stat-value" id="statKisses">...</div>
-          <div class="stat-label">Kisses Received</div>
+          <div class="stat-value" id="statVisitorSessions">0</div>
+          <div class="stat-label">Visitor Sessions</div>
         </div>
         <div class="stat-tile">
-          <div class="stat-emoji">👀</div>
-          <div class="stat-value" id="statVisits">...</div>
-          <div class="stat-label">Site Visits</div>
+          <div class="stat-value" id="statVisitorInteractions">0</div>
+          <div class="stat-label">Visitor Interactions</div>
         </div>
         <div class="stat-tile">
-          <div class="stat-emoji">🧩</div>
-          <div class="stat-value" id="statPuzzles">...</div>
-          <div class="stat-label">Puzzles Solved</div>
+          <div class="stat-value" id="statUniqueNames">0</div>
+          <div class="stat-label">Unique Entered Names</div>
         </div>
-        <div class="stat-tile">
-          <div class="stat-emoji">✍️</div>
-          <div class="stat-value" id="statBlanks">...</div>
-          <div class="stat-label">Blanks Sealed</div>
+        <div class="stat-tile testing">
+          <div class="stat-value" id="statTestingSessions">0</div>
+          <div class="stat-label">Owner / Testing Sessions</div>
+        </div>
+        <div class="stat-tile testing">
+          <div class="stat-value" id="statTestingInteractions">0</div>
+          <div class="stat-label">Owner / Testing Interactions</div>
         </div>
       </div>
 
-      <div class="toolbar">
-        <span class="updated-at" id="updatedAt">Loading live counts...</span>
-        <div style="display: flex; gap: 10px;">
-          <button id="refreshBtn" class="btn" type="button">🔄 Refresh</button>
-          <button id="lockBtn" class="btn ghost" type="button">🔒 Lock</button>
-        </div>
+      <div class="controls-bar">
+        <input id="searchInput" class="control-input" type="search" placeholder="Search visitors by name..." />
+        <select id="filterType" class="control-select">
+          <option value="all">All (Visitors + Testing)</option>
+          <option value="visitors">Visitors Only</option>
+          <option value="testing">Owner / Testing Only</option>
+        </select>
+        <select id="sortBy" class="control-select">
+          <option value="recent">Sort: Most Recent Visit</option>
+          <option value="interactions">Sort: Most Interactions</option>
+        </select>
+        <button id="expandAllBtn" class="btn soft" type="button">Expand All</button>
+        <button id="collapseAllBtn" class="btn soft" type="button">Collapse All</button>
       </div>
+
+      <div id="visitorsList" class="visitors-list"></div>
 
       <div class="notes-section">
-        <h2 class="notes-heading">💌 Notes Received</h2>
-        <div id="notesList" class="notes-list">
-          <p class="sub" style="margin:0;">Loading notes...</p>
-        </div>
+        <h2 style="margin:0 0 12px; font-family:'Playfair Display', serif; color:var(--plum-primary); font-size:1.3rem;">💌 Notes Left for Manshi</h2>
+        <div id="notesList" class="notes-list"></div>
       </div>
     </div>
-  </main>
+  </div>
+
+  <!-- RESET CONFIRMATION MODAL -->
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="confirm-modal">
+      <h2 style="margin:0 0 10px; font-family:'Playfair Display', serif; color:var(--plum-primary);">Reset All Analytics?</h2>
+      <p style="margin:0 0 20px; font-size:0.9rem; color:var(--text-muted); line-height:1.55;">
+        All visitor identities, session records, and interaction timelines will be permanently cleared. Your letters, puzzles, and website content will not be affected.
+      </p>
+      <div style="display:flex; justify-content:center; gap:10px;">
+        <button id="cancelResetBtn" class="btn soft" type="button">Cancel</button>
+        <button id="confirmResetBtn" class="btn danger" type="button">Yes, Clear Analytics</button>
+      </div>
+    </div>
+  </div>
 
   <script>
-    const STATS_NAMESPACE = "roseygirl435-lfy";
+    const SUPABASE_CONFIG = {
+      url: "",     // <-- Paste your Supabase Project URL (e.g. https://xyz.supabase.co)
+      anonKey: ""  // <-- Paste your Supabase public anon key (NEVER service_role!)
+    };
+
     const NOTES_TOPIC = "roseygirl435-lfy-notes-9f4c2a";
     const NOTES_CACHE_KEY = "lfy_admin_notes_cache_v1";
-    const ADMIN_PASSCODE = "mansi2026";
-    const SESSION_KEY = "lfy_admin_unlocked_v1";
+    const AUTH_SESSION_KEY = "lfy_supabase_admin_session_v1";
 
     const lockScreen = document.getElementById("lockScreen");
     const dashboard = document.getElementById("dashboard");
-    const passInput = document.getElementById("passInput");
-    const lockError = document.getElementById("lockError");
+    const setupBanner = document.getElementById("setupBanner");
+    const authError = document.getElementById("authError");
     const updatedAtEl = document.getElementById("updatedAt");
+    const visitorsListEl = document.getElementById("visitorsList");
 
-    async function fetchMetric(metric) {
-      try {
-        const res = await fetch(`https://abacus.jasoncameron.dev/get/${STATS_NAMESPACE}/${metric}`);
-        if (res.status === 404) return 0;
-        if (!res.ok) return "—";
-        const data = await res.json();
-        return typeof data.value === "number" ? data.value : 0;
-      } catch (_) {
-        return "—";
-      }
+    let adminAuth = null; // { access_token, user }
+    let aggregatedVisitors = [];
+    let expandedIds = new Set();
+
+    function isSupabaseConfigured() {
+      return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
+    }
+
+    if (!isSupabaseConfigured()) {
+      setupBanner.classList.add("show");
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function fmtDateTime(iso) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      return d.toLocaleString([], {
+        month: "short", day: "numeric", year: "numeric",
+        hour: "numeric", minute: "2-digit"
+      });
+    }
+
+    function supabaseBase() {
+      return SUPABASE_CONFIG.url.replace(/\/+$/, "");
+    }
+
+    async function signInAdmin() {
+      authError.textContent = "";
+      if (!isSupabaseConfigured()) {
+        authError.textContent = "Please configure SUPABASE_CONFIG first.";
+        return;
+      }
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      if (!email || !password) {
+        authError.textContent = "Enter both email and password.";
+        return;
+      }
+
+      try {
+        const res = await fetch(`${supabaseBase()}/auth/v1/token?grant_type=password`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_CONFIG.anonKey
+          },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.access_token) {
+          authError.textContent = data.error_description || data.msg || "Invalid email or password.";
+          return;
+        }
+        adminAuth = { access_token: data.access_token, user: data.user };
+        sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(adminAuth));
+        document.getElementById("adminPassword").value = "";
+        showDashboard();
+      } catch (_) {
+        authError.textContent = "Network error while signing in.";
+      }
+    }
+
+    async function signOutAdmin() {
+      if (adminAuth && isSupabaseConfigured()) {
+        try {
+          await fetch(`${supabaseBase()}/auth/v1/logout`, {
+            method: "POST",
+            headers: {
+              apikey: SUPABASE_CONFIG.anonKey,
+              Authorization: `Bearer ${adminAuth.access_token}`
+            }
+          });
+        } catch (_) {}
+      }
+      adminAuth = null;
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      dashboard.classList.remove("open");
+      lockScreen.style.display = "block";
+    }
+
+    async function adminSelect(tableQuery) {
+      const res = await fetch(`${supabaseBase()}/rest/v1/${tableQuery}`, {
+        headers: {
+          apikey: SUPABASE_CONFIG.anonKey,
+          Authorization: `Bearer ${adminAuth.access_token}`
+        }
+      });
+      if (res.status === 401 || res.status === 403) {
+        await signOutAdmin();
+        throw new Error("Session expired. Please sign in again.");
+      }
+      if (!res.ok) throw new Error("Failed to fetch analytics.");
+      return res.json();
+    }
+
+    async function loadAnalytics() {
+      if (!adminAuth) return;
+      updatedAtEl.textContent = "Refreshing analytics...";
+      try {
+        const [visitors, sessions, events] = await Promise.all([
+          adminSelect("lfy_visitors?select=*&order=last_visit.desc"),
+          adminSelect("lfy_sessions?select=*&order=started_at.desc"),
+          adminSelect("lfy_events?select=*&order=created_at.asc")
+        ]);
+
+        const normalVisitors = visitors.filter((v) => !v.is_testing);
+        const normalSessions = sessions.filter((s) => !s.is_testing);
+        const normalEvents = events.filter((e) => !e.is_testing);
+        const testingSessions = sessions.filter((s) => s.is_testing);
+        const testingEvents = events.filter((e) => e.is_testing);
+
+        const uniqueNormalNames = new Set(normalVisitors.map((v) => v.name.trim().toLowerCase()));
+
+        document.getElementById("statUniqueVisitors").textContent = normalVisitors.length;
+        document.getElementById("statVisitorSessions").textContent = normalSessions.length;
+        document.getElementById("statVisitorInteractions").textContent = normalEvents.length;
+        document.getElementById("statUniqueNames").textContent = uniqueNormalNames.size;
+        document.getElementById("statTestingSessions").textContent = testingSessions.length;
+        document.getElementById("statTestingInteractions").textContent = testingEvents.length;
+
+        const sessionsByVisitor = new Map();
+        sessions.forEach((s) => {
+          if (!sessionsByVisitor.has(s.visitor_id)) sessionsByVisitor.set(s.visitor_id, []);
+          sessionsByVisitor.get(s.visitor_id).push(s);
+        });
+
+        const eventsByVisitor = new Map();
+        events.forEach((ev) => {
+          if (!eventsByVisitor.has(ev.visitor_id)) eventsByVisitor.set(ev.visitor_id, []);
+          eventsByVisitor.get(ev.visitor_id).push(ev);
+        });
+
+        aggregatedVisitors = visitors.map((v) => {
+          const vSessions = sessionsByVisitor.get(v.id) || [];
+          const vEvents = eventsByVisitor.get(v.id) || [];
+          const sections = [];
+          const seenSections = new Set();
+          vEvents.forEach((ev) => {
+            if (ev.section && ev.section !== "Welcome" && !seenSections.has(ev.section)) {
+              seenSections.add(ev.section);
+              sections.push(ev.section);
+            }
+          });
+          const latestEvent = vEvents[vEvents.length - 1];
+          return {
+            id: v.id,
+            name: v.name,
+            isTesting: v.is_testing,
+            totalVisits: vSessions.length,
+            totalInteractions: vEvents.length,
+            firstVisit: v.first_visit,
+            lastVisit: v.last_visit,
+            mostRecentSection: latestEvent?.section || "—",
+            sectionsExplored: sections,
+            timeline: vEvents
+          };
+        });
+
+        renderVisitors();
+        await loadReceivedNotes();
+        updatedAtEl.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
+      } catch (err) {
+        updatedAtEl.textContent = err.message || "Error loading analytics.";
+      }
+    }
+
+    function renderVisitors() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filterType = document.getElementById("filterType").value;
+      const sortBy = document.getElementById("sortBy").value;
+
+      let list = aggregatedVisitors.filter((v) => {
+        if (q && !v.name.toLowerCase().includes(q)) return false;
+        if (filterType === "visitors" && v.isTesting) return false;
+        if (filterType === "testing" && !v.isTesting) return false;
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sortBy === "interactions") return b.totalInteractions - a.totalInteractions;
+        return new Date(b.lastVisit) - new Date(a.lastVisit);
+      });
+
+      if (list.length === 0) {
+        visitorsListEl.innerHTML = `<p class="sub" style="margin:8px 0;">No visitor records match this filter yet.</p>`;
+        return;
+      }
+
+      visitorsListEl.innerHTML = list.map((v) => {
+        const isExp = expandedIds.has(v.id);
+        const sectionsText = v.sectionsExplored.length ? v.sectionsExplored.join(", ") : "None yet";
+        const timelineHtml = v.timeline.length
+          ? v.timeline.map((ev) => `
+              <div class="timeline-item">
+                <span class="timeline-time">${escapeHtml(fmtDateTime(ev.created_at))}</span>
+                <span><strong>${escapeHtml(ev.action)}</strong>${ev.detail ? ` — ${escapeHtml(ev.detail)}` : ""}</span>
+              </div>
+            `).join("")
+          : `<p class="sub" style="margin:0;">No interactions recorded yet.</p>`;
+
+        return `
+          <div class="visitor-card${isExp ? " expanded" : ""}" data-vid="${escapeHtml(v.id)}">
+            <button type="button" class="visitor-header">
+              <div class="visitor-name-row">
+                <span class="visitor-name">${escapeHtml(v.name)}</span>
+                <span class="badge ${v.isTesting ? "testing" : "visitor"}">${v.isTesting ? "Owner / Testing" : "Visitor"}</span>
+              </div>
+              <div class="visitor-quick-stats">
+                <span>Visits: <strong>${v.totalVisits}</strong></span>
+                <span>Interactions: <strong>${v.totalInteractions}</strong></span>
+                <span>Last: <strong>${escapeHtml(fmtDateTime(v.lastVisit))}</strong></span>
+                <span>${isExp ? "▲" : "▼"}</span>
+              </div>
+            </button>
+            <div class="visitor-body">
+              <div class="visitor-meta-grid">
+                <div><strong>First Visit:</strong><br/>${escapeHtml(fmtDateTime(v.firstVisit))}</div>
+                <div><strong>Last Visit:</strong><br/>${escapeHtml(fmtDateTime(v.lastVisit))}</div>
+                <div><strong>Most Recent Section:</strong><br/>${escapeHtml(v.mostRecentSection)}</div>
+                <div><strong>Sections Explored:</strong><br/>${escapeHtml(sectionsText)}</div>
+              </div>
+              <div style="font-size:0.84rem; font-weight:600; color:var(--plum-primary); margin-bottom:6px;">Chronological Activity Timeline</div>
+              <div class="timeline">${timelineHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      visitorsListEl.querySelectorAll(".visitor-header").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".visitor-card");
+          const vid = card.dataset.vid;
+          if (expandedIds.has(vid)) expandedIds.delete(vid);
+          else expandedIds.add(vid);
+          card.classList.toggle("expanded");
+          const arrow = btn.querySelector(".visitor-quick-stats span:last-child");
+          if (arrow) arrow.textContent = expandedIds.has(vid) ? "▲" : "▼";
+        });
+      });
     }
 
     async function loadReceivedNotes() {
       const notesListEl = document.getElementById("notesList");
       let cached = [];
-      try {
-        cached = JSON.parse(localStorage.getItem(NOTES_CACHE_KEY) || "[]");
-      } catch (_) {
-        cached = [];
-      }
-
+      try { cached = JSON.parse(localStorage.getItem(NOTES_CACHE_KEY) || "[]"); } catch (_) { cached = []; }
       try {
         const res = await fetch(`https://ntfy.sh/${NOTES_TOPIC}/json?poll=1&since=all`);
         if (res.ok) {
@@ -327,16 +771,12 @@
             try {
               const evt = JSON.parse(line);
               if (evt.event !== "message" || !evt.message) return;
-              let kind = "Note";
-              let text = evt.message;
+              let kind = "Note", text = evt.message;
               try {
-                const parsed = JSON.parse(evt.message);
-                if (parsed && parsed.text) {
-                  kind = parsed.kind || "Note";
-                  text = parsed.text;
-                }
+                const p = JSON.parse(evt.message);
+                if (p && p.text) { kind = p.kind || "Note"; text = p.text; }
               } catch (_) {}
-              byId.set(evt.id, { id: evt.id, time: evt.time * 1000, kind, text });
+              if (kind === "Note") byId.set(evt.id, { id: evt.id, time: evt.time * 1000, kind, text });
             } catch (_) {}
           });
           cached = [...byId.values()].sort((a, b) => b.time - a.time);
@@ -344,74 +784,71 @@
         }
       } catch (_) {}
 
-      if (cached.length === 0) {
-        notesListEl.innerHTML = `<p class="sub" style="margin:0;">No notes received yet. When he writes one, it will appear here 💌</p>`;
-        return;
-      }
-
-      notesListEl.innerHTML = cached
-        .map((n) => `
-          <div class="note-card">
-            <div class="note-meta">
-              <span class="note-badge">${escapeHtml(n.kind)}</span>
-              <span>${new Date(n.time).toLocaleString()}</span>
-            </div>
-            <p class="note-body">${escapeHtml(n.text)}</p>
-          </div>
-        `)
-        .join("");
+      notesListEl.innerHTML = cached.length
+        ? cached.map((n) => `<div class="note-card"><strong>💌 Note</strong> <span style="font-size:0.76rem; color:var(--text-muted);">(${new Date(n.time).toLocaleString()})</span><div style="margin-top:4px;">${escapeHtml(n.text)}</div></div>`).join("")
+        : `<p class="sub" style="margin:0;">No notes received yet.</p>`;
     }
 
-    async function loadAllStats() {
-      updatedAtEl.textContent = "Refreshing...";
-      const [hugs, kisses, visits, puzzles, blanks] = await Promise.all([
-        fetchMetric("hugs"),
-        fetchMetric("kisses"),
-        fetchMetric("visits"),
-        fetchMetric("puzzles"),
-        fetchMetric("blanks")
-      ]);
-      document.getElementById("statHugs").textContent = hugs;
-      document.getElementById("statKisses").textContent = kisses;
-      document.getElementById("statVisits").textContent = visits;
-      document.getElementById("statPuzzles").textContent = puzzles;
-      document.getElementById("statBlanks").textContent = blanks;
-      await loadReceivedNotes();
-      updatedAtEl.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
-    }
-
-    function unlockDashboard() {
-      sessionStorage.setItem(SESSION_KEY, "1");
+    function showDashboard() {
       lockScreen.style.display = "none";
       dashboard.classList.add("open");
-      loadAllStats();
+      loadAnalytics();
     }
 
-    function attemptUnlock() {
-      if (passInput.value === ADMIN_PASSCODE) {
-        lockError.textContent = "";
-        passInput.value = "";
-        unlockDashboard();
-      } else {
-        lockError.textContent = "Wrong passcode, try again.";
+    document.getElementById("signInBtn").addEventListener("click", signInAdmin);
+    document.getElementById("adminPassword").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") signInAdmin();
+    });
+    document.getElementById("signOutBtn").addEventListener("click", signOutAdmin);
+    document.getElementById("refreshBtn").addEventListener("click", loadAnalytics);
+    document.getElementById("searchInput").addEventListener("input", renderVisitors);
+    document.getElementById("filterType").addEventListener("change", renderVisitors);
+    document.getElementById("sortBy").addEventListener("change", renderVisitors);
+
+    document.getElementById("expandAllBtn").addEventListener("click", () => {
+      aggregatedVisitors.forEach((v) => expandedIds.add(v.id));
+      renderVisitors();
+    });
+    document.getElementById("collapseAllBtn").addEventListener("click", () => {
+      expandedIds.clear();
+      renderVisitors();
+    });
+
+    // Reset Analytics Modal
+    const resetModal = document.getElementById("resetModal");
+    document.getElementById("resetAnalyticsBtn").addEventListener("click", () => resetModal.classList.add("open"));
+    document.getElementById("cancelResetBtn").addEventListener("click", () => resetModal.classList.remove("open"));
+    document.getElementById("confirmResetBtn").addEventListener("click", async () => {
+      if (!adminAuth) return;
+      try {
+        const res = await fetch(`${supabaseBase()}/rest/v1/rpc/lfy_reset_all_analytics`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_CONFIG.anonKey,
+            Authorization: `Bearer ${adminAuth.access_token}`
+          },
+          body: JSON.stringify({})
+        });
+        if (!res.ok) throw new Error("Reset failed.");
+        localStorage.removeItem("lfy_analytics_queue_v1");
+        localStorage.removeItem("lfy_visitor_identities_v1");
+        expandedIds.clear();
+        resetModal.classList.remove("open");
+        await loadAnalytics();
+      } catch (err) {
+        alert(err.message || "Could not reset analytics.");
       }
-    }
-
-    document.getElementById("unlockBtn").addEventListener("click", attemptUnlock);
-    passInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") attemptUnlock();
     });
 
-    document.getElementById("refreshBtn").addEventListener("click", loadAllStats);
-    document.getElementById("lockBtn").addEventListener("click", () => {
-      sessionStorage.removeItem(SESSION_KEY);
-      dashboard.classList.remove("open");
-      lockScreen.style.display = "flex";
-    });
-
-    if (sessionStorage.getItem(SESSION_KEY) === "1") {
-      unlockDashboard();
-    }
+    // Restore admin session if still valid in sessionStorage
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(AUTH_SESSION_KEY) || "null");
+      if (saved && saved.access_token && isSupabaseConfigured()) {
+        adminAuth = saved;
+        showDashboard();
+      }
+    } catch (_) {}
   </script>
 </body>
 </html>

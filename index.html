@@ -1312,6 +1312,136 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Welcome Screen & Owner/Testing Mode */
+    .welcome-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 8500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(241, 158, 210, 0.52), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(240, 117, 174, 0.35), transparent 50%),
+        rgba(253, 240, 245, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .welcome-gate.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      width: 100%;
+      max-width: 460px;
+      padding: 34px 28px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(147, 47, 103, 0.25);
+      box-shadow: 0 24px 60px rgba(147, 47, 103, 0.2);
+      text-align: center;
+      animation: fadeSlideIn 0.4s ease;
+    }
+
+    .welcome-heading {
+      margin: 0 0 8px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.65rem, 4vw, 2.15rem);
+      color: #932F67;
+    }
+
+    .welcome-sub {
+      margin: 0 0 22px;
+      font-size: 0.96rem;
+      color: #7a3e5e;
+    }
+
+    .welcome-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(147, 47, 103, 0.3);
+      background: #fff;
+      color: #4a1c34;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .welcome-input:focus {
+      border-color: #F075AE;
+      box-shadow: 0 0 0 4px rgba(241, 158, 210, 0.35);
+    }
+
+    .owner-toggle-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0 18px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(241, 158, 210, 0.22);
+      border: 1px solid rgba(147, 47, 103, 0.2);
+      font-size: 0.82rem;
+      color: #7a3e5e;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .owner-toggle-row input {
+      accent-color: #932F67;
+      cursor: pointer;
+    }
+
+    .welcome-greeting {
+      display: none;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: #932F67;
+      line-height: 1.5;
+      padding: 16px 0 6px;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .welcome-greeting.show { display: block; }
+
+    .testing-banner {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 8000;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(147, 47, 103, 0.92);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 500;
+      box-shadow: 0 8px 22px rgba(147, 47, 103, 0.35);
+    }
+
+    .testing-banner.show { display: inline-flex; }
+
+    .testing-banner button {
+      border: none;
+      border-radius: 999px;
+      padding: 3px 10px;
+      background: #F19ED2;
+      color: #4a1c34;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     @media (max-width: 680px) {
       .glass-panel { padding: 16px; }
       .modal-body { padding: 18px 18px; }
@@ -1322,6 +1452,31 @@
 <body>
   <canvas id="starfield"></canvas>
   <canvas id="particleCanvas"></canvas>
+
+  <!-- VISITOR WELCOME GATE -->
+  <div class="welcome-gate" id="welcomeGate" role="dialog" aria-modal="true" aria-labelledby="welcomeHeading">
+    <div class="welcome-card">
+      <div style="font-size:2.2rem; margin-bottom:8px;">💌</div>
+      <h2 class="welcome-heading" id="welcomeHeading">Welcome to Our Little World ♡</h2>
+      <p class="welcome-sub">Before we begin, tell me who's visiting.</p>
+      <div id="welcomeFormWrap">
+        <input class="welcome-input" id="visitorNameInput" type="text" placeholder="Enter your name..." maxlength="50" autocomplete="off" />
+        <div>
+          <label class="owner-toggle-row">
+            <input type="checkbox" id="ownerModeCheckbox" />
+            <span>Owner / Testing Mode (exclude from visitor stats)</span>
+          </label>
+        </div>
+        <button class="quest-btn" id="welcomeContinueBtn" type="button" style="width:100%;">Continue ♡</button>
+      </div>
+      <div class="welcome-greeting" id="welcomeGreeting"></div>
+    </div>
+  </div>
+
+  <div class="testing-banner" id="testingBanner">
+    <span>🛠️ Owner / Testing Mode</span>
+    <button type="button" id="turnOffTestingBtn">Turn Off</button>
+  </div>
 
   <div class="app-shell">
     <header class="hero">
@@ -1470,16 +1625,249 @@
 
   <script>
     /* ==========================================================
-       1. SHARED LIVE COUNTERS (For Private Admin Page)
+       1. VISITOR ANALYTICS & SUPABASE SYNC (WRITE-ONLY ANON)
        ========================================================== */
-    const STATS_NAMESPACE = "roseygirl435-lfy";
+    const SUPABASE_CONFIG = {
+      url: "",     // <-- Paste your Supabase Project URL (e.g. https://xyz.supabase.co)
+      anonKey: ""  // <-- Paste your Supabase public anon key (NEVER service_role!)
+    };
+
     const NOTES_TOPIC = "roseygirl435-lfy-notes-9f4c2a";
 
-    function trackStat(metric) {
+    // One-time migration to clear old v1 analytics counts without touching letters/content
+    (function migrateAnalyticsOnce() {
+      const MIGRATION_KEY = "lfy_analytics_migrated_v2";
       try {
-        fetch(`https://abacus.jasoncameron.dev/hit/${STATS_NAMESPACE}/${metric}`).catch(() => {});
+        if (!localStorage.getItem(MIGRATION_KEY)) {
+          localStorage.removeItem("lfy_hug_count_v1");
+          localStorage.removeItem("lfy_kiss_count_v1");
+          localStorage.removeItem("lfy_analytics_queue_v1");
+          sessionStorage.removeItem("lfy_session_visit_v1");
+          localStorage.setItem(MIGRATION_KEY, "1");
+        }
       } catch (_) {}
-    }
+    })();
+
+    const LFYAnalytics = (function () {
+      const OWNER_MODE_KEY = "lfy_owner_testing_mode_v1";
+      const IDENTITIES_KEY = "lfy_visitor_identities_v1";
+      const SESSION_KEY = "lfy_current_session_v1";
+      const QUEUE_KEY = "lfy_analytics_queue_v1";
+
+      let currentSession = null;
+      let lastEventSig = "";
+      let lastEventTs = 0;
+
+      function uuid() {
+        if (crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+        return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+          const r = (Math.random() * 16) | 0;
+          return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+        });
+      }
+
+      function readJSON(storage, key, fallback) {
+        try {
+          const raw = storage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(storage, key, val) {
+        try {
+          storage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      function isConfigured() {
+        return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
+      }
+
+      async function supabasePost(path, bodyObj) {
+        if (!isConfigured()) return false;
+        const base = SUPABASE_CONFIG.url.replace(/\/+$/, "");
+        const res = await fetch(`${base}${path}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_CONFIG.anonKey,
+            Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`,
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify(bodyObj)
+        });
+        return res.ok;
+      }
+
+      async function flushQueue() {
+        if (!isConfigured()) return;
+        const queue = readJSON(localStorage, QUEUE_KEY, []);
+        if (!Array.isArray(queue) || queue.length === 0) return;
+
+        const remaining = [];
+        for (const item of queue) {
+          try {
+            const ok = await supabasePost(item.path, item.payload);
+            if (!ok) remaining.push(item);
+          } catch (_) {
+            remaining.push(item);
+          }
+        }
+        writeJSON(localStorage, QUEUE_KEY, remaining);
+      }
+
+      async function enqueueAndSend(path, payload) {
+        const queue = readJSON(localStorage, QUEUE_KEY, []);
+        queue.push({ path, payload });
+        writeJSON(localStorage, QUEUE_KEY, queue.slice(-200));
+        await flushQueue();
+      }
+
+      function getOrCreateVisitorId(name, isTesting) {
+        const map = readJSON(localStorage, IDENTITIES_KEY, {});
+        const key = `${isTesting ? "test" : "vis"}::${name.trim().toLowerCase()}`;
+        if (!map[key]) {
+          map[key] = uuid();
+          writeJSON(localStorage, IDENTITIES_KEY, map);
+        }
+        return map[key];
+      }
+
+      function getOwnerModePref() {
+        return readJSON(localStorage, OWNER_MODE_KEY, false) === true;
+      }
+
+      function setOwnerModePref(enabled) {
+        writeJSON(localStorage, OWNER_MODE_KEY, Boolean(enabled));
+        if (currentSession) {
+          currentSession.isTesting = Boolean(enabled);
+          writeJSON(sessionStorage, SESSION_KEY, currentSession);
+        }
+        const banner = document.getElementById("testingBanner");
+        if (banner) banner.classList.toggle("show", Boolean(enabled));
+      }
+
+      function getStoredSession() {
+        const s = readJSON(sessionStorage, SESSION_KEY, null);
+        if (s && s.sessionId && s.visitorId && s.visitorName) {
+          currentSession = s;
+          return s;
+        }
+        return null;
+      }
+
+      function startSession(rawName, isTesting) {
+        const cleanName = rawName.trim();
+        const visitorId = getOrCreateVisitorId(cleanName, isTesting);
+        const sessionId = uuid();
+        currentSession = {
+          sessionId,
+          visitorId,
+          visitorName: cleanName,
+          isTesting: Boolean(isTesting),
+          startedAt: new Date().toISOString()
+        };
+        writeJSON(sessionStorage, SESSION_KEY, currentSession);
+        setOwnerModePref(isTesting);
+
+        enqueueAndSend("/rest/v1/rpc/lfy_touch_visitor", {
+          p_visitor_id: visitorId,
+          p_name: cleanName,
+          p_is_testing: Boolean(isTesting)
+        });
+        enqueueAndSend("/rest/v1/lfy_sessions", {
+          id: sessionId,
+          visitor_id: visitorId,
+          visitor_name: cleanName,
+          is_testing: Boolean(isTesting),
+          started_at: currentSession.startedAt
+        });
+        trackEvent("SESSION", "Entered website", isTesting ? "Owner / Testing session" : "Visitor session", "Welcome");
+        return currentSession;
+      }
+
+      function trackEvent(category, action, detail = "", section = "") {
+        if (!currentSession) return;
+        const now = Date.now();
+        const sig = `${currentSession.sessionId}|${category}|${action}|${detail}|${section}`;
+        if (sig === lastEventSig && now - lastEventTs < 800) return;
+        lastEventSig = sig;
+        lastEventTs = now;
+
+        enqueueAndSend("/rest/v1/lfy_events", {
+          id: uuid(),
+          visitor_id: currentSession.visitorId,
+          session_id: currentSession.sessionId,
+          visitor_name: currentSession.visitorName,
+          is_testing: currentSession.isTesting,
+          category,
+          action,
+          detail: String(detail || "").slice(0, 180),
+          section: String(section || "").slice(0, 60),
+          created_at: new Date().toISOString()
+        });
+      }
+
+      window.addEventListener("online", flushQueue);
+      setTimeout(flushQueue, 1500);
+
+      return {
+        getOwnerModePref,
+        setOwnerModePref,
+        getStoredSession,
+        startSession,
+        trackEvent
+      };
+    })();
+
+    // Welcome Gate initialization
+    (function initWelcomeGate() {
+      const gate = document.getElementById("welcomeGate");
+      const nameInput = document.getElementById("visitorNameInput");
+      const ownerCheckbox = document.getElementById("ownerModeCheckbox");
+      const continueBtn = document.getElementById("welcomeContinueBtn");
+      const formWrap = document.getElementById("welcomeFormWrap");
+      const greetingEl = document.getElementById("welcomeGreeting");
+      const turnOffBtn = document.getElementById("turnOffTestingBtn");
+
+      ownerCheckbox.checked = LFYAnalytics.getOwnerModePref();
+
+      const existing = LFYAnalytics.getStoredSession();
+      if (existing) {
+        gate.classList.add("hidden");
+        LFYAnalytics.setOwnerModePref(existing.isTesting);
+      }
+
+      turnOffBtn.addEventListener("click", () => {
+        LFYAnalytics.setOwnerModePref(false);
+        ownerCheckbox.checked = false;
+        showToast("Owner / Testing Mode turned off");
+      });
+
+      function submitWelcome() {
+        const name = nameInput.value.trim();
+        if (!name) {
+          showToast("Please enter your name first ♡");
+          nameInput.focus();
+          return;
+        }
+        const isTesting = ownerCheckbox.checked;
+        LFYAnalytics.startSession(name, isTesting);
+        formWrap.style.display = "none";
+        greetingEl.textContent = `Hello, ${name}! There's something special waiting for you. ♡`;
+        greetingEl.classList.add("show");
+        setTimeout(() => {
+          gate.classList.add("hidden");
+        }, 1250);
+      }
+
+      continueBtn.addEventListener("click", submitWelcome);
+      nameInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") submitWelcome();
+      });
+    })();
 
     function sendSharedNote(kind, text) {
       try {
@@ -1489,14 +1877,6 @@
         }).catch(() => {});
       } catch (_) {}
     }
-
-    (function trackSessionVisit() {
-      const key = "lfy_session_visit_v1";
-      if (!sessionStorage.getItem(key)) {
-        sessionStorage.setItem(key, "1");
-        trackStat("visits");
-      }
-    })();
 
     /* ==========================================================
        2. ALL 13 ORIGINAL LETTERS (PRESERVED VERBATIM)
@@ -1989,6 +2369,7 @@ Forever and Ever. ❤️`
       e.stopPropagation();
       spawnFallingHearts(36);
       showToast("🌧️ Sending a shower of hearts just for you!");
+      LFYAnalytics.trackEvent("HEART SHOWER", "Feature activated", "Triggered heart shower", "Heart Shower");
     });
 
     function animateCanvases() {
@@ -2058,12 +2439,34 @@ Forever and Ever. ❤️`
       toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
     }
 
+    const TAB_NAMES = {
+      letters: "Sealed Letters",
+      blanks: "Fill in the Blanks",
+      puzzle: "Puzzle",
+      surprises: "Little Surprises"
+    };
+    let currentActiveTab = "letters";
+
     document.querySelectorAll(".nav-btn[data-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        const nextTab = btn.dataset.tab;
+        const prevName = TAB_NAMES[currentActiveTab] || currentActiveTab;
+        const nextName = TAB_NAMES[nextTab] || nextTab;
+        currentActiveTab = nextTab;
+
         document.querySelectorAll(".nav-btn[data-tab]").forEach((b) => b.classList.remove("active"));
         document.querySelectorAll(".tab-section").forEach((s) => s.classList.remove("active"));
         btn.classList.add("active");
-        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+        document.getElementById(`tab-${nextTab}`).classList.add("active");
+
+        LFYAnalytics.trackEvent("NAVIGATION", "Navigated between sections", `${prevName} → ${nextName}`, nextName);
+        if (nextTab === "letters") LFYAnalytics.trackEvent("SEALED LETTERS", "Section opened", "Opened Sealed Letters", nextName);
+        if (nextTab === "blanks") {
+          LFYAnalytics.trackEvent("FILL IN THE BLANKS", "Section opened", "Opened Fill in the Blanks", nextName);
+          LFYAnalytics.trackEvent("FILL IN THE BLANKS", "Questions displayed", "Displayed 3 randomized prompts", nextName);
+        }
+        if (nextTab === "puzzle") LFYAnalytics.trackEvent("PUZZLE", "Puzzle section opened", "Opened The Little Us Quest", nextName);
+        if (nextTab === "surprises") LFYAnalytics.trackEvent("LITTLE SURPRISES", "Section opened", "Opened Little Surprises", nextName);
       });
     });
 
@@ -2124,6 +2527,7 @@ Forever and Ever. ❤️`
         renderEnvelopesGrid();
       }
       spawnFallingHearts(6);
+      LFYAnalytics.trackEvent("SEALED LETTERS", "Individual letter opened", `Opened "${letter.title}"`, "Sealed Letters");
     }
 
     function closeLetterModal() {
@@ -2407,9 +2811,8 @@ Forever and Ever. ❤️`
       revealedNote.classList.add("show");
       spawnFallingHearts(24);
       showToast("💌 Our personalized love note is sealed!");
-      trackStat("blanks");
-      const summary = selectedBlanks.map((item, i) => `${item.question.replace("______", `[${vals[i]}]`) }`).join(" • ");
-      sendSharedNote("Fill in the Blanks", summary);
+      LFYAnalytics.trackEvent("FILL IN THE BLANKS", "Answers submitted", "Submitted 3 prompt answers", "Fill in the Blanks");
+      LFYAnalytics.trackEvent("FILL IN THE BLANKS", "Note revealed", "Revealed personalized note", "Fill in the Blanks");
     });
 
     document.getElementById("resetBlanksBtn").addEventListener("click", () => {
@@ -3011,14 +3414,18 @@ Yours, always. ♡`
       }
 
       function advanceLevel() {
+        const finished = state.levels[state.levelIdx];
+        LFYAnalytics.trackEvent("PUZZLE", "Levels completed", `Completed Level ${state.levelIdx + 1}: ${finished.bank.label}`, "Puzzle");
         state.lockedTransition = false;
         if (state.levelIdx < state.levels.length - 1) {
           state.levelIdx++;
           initCurrentLevelState();
+          const nextLvl = state.levels[state.levelIdx];
+          LFYAnalytics.trackEvent("PUZZLE", "Game types played", `Started ${nextLvl.bank.label}`, "Puzzle");
         } else {
           state.screen = "final";
           state.envelopeOpened = false;
-          trackStat("puzzles");
+          LFYAnalytics.trackEvent("PUZZLE", "Final surprise unlocked", "Unlocked final puzzle envelope", "Puzzle");
         }
         render();
       }
@@ -3098,6 +3505,8 @@ Yours, always. ♡`
             state.screen = "playing";
             state.levelIdx = 0;
             initCurrentLevelState();
+            const firstLvl = state.levels[0];
+            LFYAnalytics.trackEvent("PUZZLE", "Game types played", `Started ${firstLvl.bank.label}`, "Puzzle");
             render();
           });
           return;
@@ -3143,6 +3552,7 @@ Yours, always. ♡`
             root.querySelectorAll(".mc-option").forEach((btn) => {
               btn.addEventListener("click", () => {
                 if (state.lockedTransition) return;
+                LFYAnalytics.trackEvent("PUZZLE", "Challenges attempted", `Attempted ${bank.label}`, "Puzzle");
                 if (Number(btn.dataset.opt) === challenge.correctIndex) {
                   state.lockedTransition = true;
                   btn.classList.add("correct");
@@ -3199,6 +3609,7 @@ Yours, always. ♡`
             });
             document.getElementById("qCheckBtn").addEventListener("click", () => {
               if (state.lockedTransition) return;
+              LFYAnalytics.trackEvent("PUZZLE", "Challenges attempted", `Attempted ${bank.label}`, "Puzzle");
               const guess = isWordMode ? state.tiles.join(" ") : state.tiles.join("");
               const target = isWordMode ? challenge.correctSentence : challenge.answer;
               const fb = document.getElementById("qFeedback");
@@ -3238,6 +3649,7 @@ Yours, always. ♡`
             });
             const checkCode = () => {
               if (state.lockedTransition) return;
+              LFYAnalytics.trackEvent("PUZZLE", "Challenges attempted", `Attempted ${bank.label}`, "Puzzle");
               const guess = input.value.trim().toUpperCase();
               if (guess === challenge.answer.toUpperCase()) {
                 state.lockedTransition = true;
@@ -3296,6 +3708,7 @@ Yours, always. ♡`
             });
             document.getElementById("qCheckBtn").addEventListener("click", () => {
               if (state.lockedTransition) return;
+              LFYAnalytics.trackEvent("PUZZLE", "Challenges attempted", `Attempted ${bank.label}`, "Puzzle");
               const fb = document.getElementById("qFeedback");
               if (!state.missingSelected) {
                 fb.textContent = "Tap one of the words above first, love ♡";
@@ -3479,6 +3892,7 @@ Yours, always. ♡`
       const pick = jarReminders[Math.floor(Math.random() * jarReminders.length)];
       jarNoteEl.textContent = pick;
       spawnFallingHearts(8);
+      LFYAnalytics.trackEvent("LITTLE SURPRISES", "Individual surprise opened", "Pulled a Jar of Little Reminders note", "Little Surprises");
     });
 
     const HUG_KEY = "lfy_hug_count_v1";
@@ -3496,23 +3910,23 @@ Yours, always. ♡`
     }
     renderCounters();
 
-    function incrementHug(detail = "He tapped Send Hug 🫂") {
+    function incrementHug(detail = "Sent a hug") {
       hugs++;
       localStorage.setItem(HUG_KEY, String(hugs));
       renderCounters();
       spawnFallingHearts(14);
       showToast("🫂 Hug received & wrapped tightly!");
-      trackStat("hugs");
+      LFYAnalytics.trackEvent("LITTLE SURPRISES", "Individual surprise opened", detail, "Little Surprises");
     }
 
-    document.getElementById("sendHugBtn").addEventListener("click", () => incrementHug());
+    document.getElementById("sendHugBtn").addEventListener("click", () => incrementHug("Sent a Hug 🫂"));
     document.getElementById("sendKissBtn").addEventListener("click", () => {
       kisses++;
       localStorage.setItem(KISS_KEY, String(kisses));
       renderCounters();
       spawnFallingHearts(14);
       showToast("😘 Kiss caught!");
-      trackStat("kisses");
+      LFYAnalytics.trackEvent("LITTLE SURPRISES", "Individual surprise opened", "Sent a Kiss 😘", "Little Surprises");
     });
 
     const noteTextarea = document.getElementById("noteForManshi");
@@ -3542,6 +3956,7 @@ Yours, always. ♡`
       spawnFallingHearts(18);
       showToast("💖 Note saved & sent to Manshi!");
       sendSharedNote("Note", text);
+      LFYAnalytics.trackEvent("LITTLE SURPRISES", "Individual surprise opened", "Left a note for Manshi 💌", "Little Surprises");
     });
   </script>
 </body>
