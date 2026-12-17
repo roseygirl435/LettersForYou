@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Manshi’s Private Analytics Dashboard 💌</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>" />
+  <title>Manshi’s Local Analytics Dashboard 💌</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,7 +14,7 @@
       --plum-primary: #932F67;
       --pink-soft: #F19ED2;
       --pink-accent: #F075AE;
-      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg: rgba(255, 255, 255, 0.74);
       --glass-border: rgba(147, 47, 103, 0.22);
       --text-main: #4a1c34;
       --text-muted: #7a4862;
@@ -57,34 +57,20 @@
     }
 
     .sub {
-      margin: 0 0 20px;
+      margin: 0 0 16px;
       font-size: 0.9rem;
       color: var(--text-muted);
     }
 
-    /* Auth Lock Screen */
-    .lock-wrap {
-      max-width: 420px;
-      margin: 60px auto;
-      text-align: center;
-    }
-
-    .auth-field {
-      width: 100%;
+    .local-notice {
       padding: 12px 16px;
       border-radius: 14px;
-      border: 1.5px solid rgba(147, 47, 103, 0.28);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(241, 158, 210, 0.22);
+      border: 1px solid rgba(147, 47, 103, 0.22);
+      font-size: 0.84rem;
       color: var(--text-main);
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.96rem;
-      outline: none;
-      margin-bottom: 12px;
-    }
-
-    .auth-field:focus {
-      border-color: var(--pink-accent);
-      box-shadow: 0 0 0 4px rgba(241, 158, 210, 0.35);
+      margin-bottom: 20px;
+      line-height: 1.5;
     }
 
     .btn {
@@ -98,13 +84,13 @@
       color: #fff;
       background: linear-gradient(135deg, var(--pink-accent) 0%, var(--plum-primary) 100%);
       box-shadow: 0 8px 20px rgba(147, 47, 103, 0.22);
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
     .btn:hover { transform: translateY(-1px); }
 
     .btn.soft {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.86);
       color: var(--plum-primary);
       border: 1.5px solid rgba(147, 47, 103, 0.26);
       box-shadow: none;
@@ -114,38 +100,13 @@
       background: linear-gradient(135deg, #d94c76, #8f1d45);
     }
 
-    .error-msg {
-      color: #a8204d;
-      font-size: 0.85rem;
-      min-height: 20px;
-      margin-top: 8px;
-    }
-
-    .setup-banner {
-      display: none;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: rgba(241, 158, 210, 0.25);
-      border: 1px solid rgba(147, 47, 103, 0.28);
-      font-size: 0.85rem;
-      text-align: left;
-      margin-bottom: 16px;
-      line-height: 1.55;
-    }
-
-    .setup-banner.show { display: block; }
-
-    /* Dashboard */
-    .dashboard { display: none; }
-    .dashboard.open { display: block; }
-
     .topbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .topbar-actions {
@@ -154,18 +115,17 @@
       gap: 8px;
     }
 
-    /* Overview 6-card grid */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .stat-tile {
       padding: 18px 14px;
       border-radius: 18px;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.84);
       border: 1.5px solid rgba(147, 47, 103, 0.18);
       text-align: center;
     }
@@ -189,7 +149,6 @@
       line-height: 1.3;
     }
 
-    /* Filters & Search */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -216,7 +175,6 @@
 
     .control-input { flex: 1 1 200px; }
 
-    /* Visitor Cards */
     .visitors-list {
       display: grid;
       gap: 14px;
@@ -224,10 +182,15 @@
 
     .visitor-card {
       border-radius: 20px;
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.86);
       border: 1.5px solid rgba(147, 47, 103, 0.2);
       overflow: hidden;
       transition: box-shadow 0.2s ease;
+    }
+
+    .visitor-card.admin-card {
+      border-style: dashed;
+      background: rgba(255, 245, 250, 0.9);
     }
 
     .visitor-card:hover {
@@ -302,12 +265,12 @@
 
     .visitor-meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
       margin: 14px 0 16px;
       padding: 12px 14px;
       border-radius: 14px;
-      background: rgba(253, 240, 245, 0.75);
+      background: rgba(253, 240, 245, 0.78);
       font-size: 0.82rem;
     }
 
@@ -345,29 +308,6 @@
       margin-right: 6px;
     }
 
-    /* Notes Section */
-    .notes-section {
-      margin-top: 26px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(147, 47, 103, 0.2);
-    }
-
-    .notes-list {
-      display: grid;
-      gap: 10px;
-      max-height: 260px;
-      overflow-y: auto;
-    }
-
-    .note-card {
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.84);
-      border: 1px solid rgba(147, 47, 103, 0.2);
-      font-size: 0.9rem;
-    }
-
-    /* Confirmation Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -396,72 +336,51 @@
 </head>
 <body>
   <div class="container">
-    <!-- ADMIN SIGN-IN SCREEN -->
-    <div id="lockScreen" class="glass-card lock-wrap">
-      <div style="font-size: 2.4rem; margin-bottom: 6px;">🔐</div>
-      <h1>Admin Analytics</h1>
-      <p class="sub" style="margin-bottom: 16px;">Sign in with your Supabase Admin account to view visitor activity.</p>
-
-      <div id="setupBanner" class="setup-banner">
-        <strong>Supabase not configured yet:</strong><br />
-        1. Run <code>supabase-setup.sql</code> in your Supabase SQL Editor.<br />
-        2. Create your single Admin user in Supabase Authentication.<br />
-        3. Paste your Project URL and public <code>anon</code> key into <code>SUPABASE_CONFIG</code> in both <code>index.html</code> and <code>admin.html</code>.
-      </div>
-
-      <input id="adminEmail" class="auth-field" type="email" placeholder="Admin email..." autocomplete="email" />
-      <input id="adminPassword" class="auth-field" type="password" placeholder="Admin password..." autocomplete="current-password" />
-      <button id="signInBtn" class="btn" type="button" style="width:100%;">Sign In ♡</button>
-      <div id="authError" class="error-msg"></div>
-    </div>
-
-    <!-- ADMIN ANALYTICS DASHBOARD -->
-    <div id="dashboard" class="glass-card dashboard">
+    <main class="glass-card">
       <div class="topbar">
         <div>
           <h1>💖 Visitor Analytics</h1>
-          <p class="sub" id="updatedAt" style="margin-bottom:0;">Loading analytics...</p>
+          <p class="sub" id="updatedAt" style="margin-bottom:0;">Local browser analytics (`lfy_analytics_v3`)</p>
         </div>
         <div class="topbar-actions">
           <button id="refreshBtn" class="btn" type="button">🔄 Refresh</button>
           <button id="resetAnalyticsBtn" class="btn danger" type="button">🗑️ Reset Analytics</button>
-          <button id="signOutBtn" class="btn soft" type="button">Sign Out</button>
         </div>
+      </div>
+
+      <div class="local-notice">
+        <strong>ℹ️ Local-Only Analytics:</strong> Data is stored in this browser's <code>localStorage</code> (<code>lfy_analytics_v3</code>). Activity from other devices or browsers cannot sync here. Sessions entered as <strong>admin</strong> are tracked separately as <em>Owner / Testing</em> and excluded from visitor totals.
       </div>
 
       <div class="stats-grid">
         <div class="stat-tile">
-          <div class="stat-value" id="statUniqueVisitors">0</div>
-          <div class="stat-label">Unique Visitor Identities</div>
+          <div class="stat-value" id="statVisitorIdentities">0</div>
+          <div class="stat-label">Total Visitor Identities</div>
         </div>
         <div class="stat-tile">
           <div class="stat-value" id="statVisitorSessions">0</div>
-          <div class="stat-label">Visitor Sessions</div>
+          <div class="stat-label">Total Visitor Sessions</div>
         </div>
         <div class="stat-tile">
           <div class="stat-value" id="statVisitorInteractions">0</div>
-          <div class="stat-label">Visitor Interactions</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-value" id="statUniqueNames">0</div>
-          <div class="stat-label">Unique Entered Names</div>
+          <div class="stat-label">Total Visitor Interactions</div>
         </div>
         <div class="stat-tile testing">
-          <div class="stat-value" id="statTestingSessions">0</div>
-          <div class="stat-label">Owner / Testing Sessions</div>
+          <div class="stat-value" id="statAdminSessions">0</div>
+          <div class="stat-label">Admin Testing Sessions</div>
         </div>
         <div class="stat-tile testing">
-          <div class="stat-value" id="statTestingInteractions">0</div>
-          <div class="stat-label">Owner / Testing Interactions</div>
+          <div class="stat-value" id="statAdminInteractions">0</div>
+          <div class="stat-label">Admin Testing Interactions</div>
         </div>
       </div>
 
       <div class="controls-bar">
-        <input id="searchInput" class="control-input" type="search" placeholder="Search visitors by name..." />
+        <input id="searchInput" class="control-input" type="search" placeholder="Search by entered name..." />
         <select id="filterType" class="control-select">
-          <option value="all">All (Visitors + Testing)</option>
+          <option value="all">All (Visitors + Admin)</option>
           <option value="visitors">Visitors Only</option>
-          <option value="testing">Owner / Testing Only</option>
+          <option value="admin">Admin / Testing Only</option>
         </select>
         <select id="sortBy" class="control-select">
           <option value="recent">Sort: Most Recent Visit</option>
@@ -472,12 +391,7 @@
       </div>
 
       <div id="visitorsList" class="visitors-list"></div>
-
-      <div class="notes-section">
-        <h2 style="margin:0 0 12px; font-family:'Playfair Display', serif; color:var(--plum-primary); font-size:1.3rem;">💌 Notes Left for Manshi</h2>
-        <div id="notesList" class="notes-list"></div>
-      </div>
-    </div>
+    </main>
   </div>
 
   <!-- RESET CONFIRMATION MODAL -->
@@ -485,42 +399,36 @@
     <div class="confirm-modal">
       <h2 style="margin:0 0 10px; font-family:'Playfair Display', serif; color:var(--plum-primary);">Reset All Analytics?</h2>
       <p style="margin:0 0 20px; font-size:0.9rem; color:var(--text-muted); line-height:1.55;">
-        All visitor identities, session records, and interaction timelines will be permanently cleared. Your letters, puzzles, and website content will not be affected.
+        All visitor counts, admin testing counts, and interaction timelines in <code>lfy_analytics_v3</code> will be permanently cleared. Your letters, puzzles, notes, and settings will be preserved.
       </p>
       <div style="display:flex; justify-content:center; gap:10px;">
         <button id="cancelResetBtn" class="btn soft" type="button">Cancel</button>
-        <button id="confirmResetBtn" class="btn danger" type="button">Yes, Clear Analytics</button>
+        <button id="confirmResetBtn" class="btn danger" type="button">Yes, Reset Analytics</button>
       </div>
     </div>
   </div>
 
   <script>
-    const SUPABASE_CONFIG = {
-      url: "",     // <-- Paste your Supabase Project URL (e.g. https://xyz.supabase.co)
-      anonKey: ""  // <-- Paste your Supabase public anon key (NEVER service_role!)
-    };
-
-    const NOTES_TOPIC = "roseygirl435-lfy-notes-9f4c2a";
-    const NOTES_CACHE_KEY = "lfy_admin_notes_cache_v1";
-    const AUTH_SESSION_KEY = "lfy_supabase_admin_session_v1";
-
-    const lockScreen = document.getElementById("lockScreen");
-    const dashboard = document.getElementById("dashboard");
-    const setupBanner = document.getElementById("setupBanner");
-    const authError = document.getElementById("authError");
-    const updatedAtEl = document.getElementById("updatedAt");
+    const ANALYTICS_STORAGE_KEY = "lfy_analytics_v3";
     const visitorsListEl = document.getElementById("visitorsList");
+    const updatedAtEl = document.getElementById("updatedAt");
+    let expandedKeys = new Set();
+    let cachedRecords = [];
 
-    let adminAuth = null; // { access_token, user }
-    let aggregatedVisitors = [];
-    let expandedIds = new Set();
-
-    function isSupabaseConfigured() {
-      return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
-    }
-
-    if (!isSupabaseConfigured()) {
-      setupBanner.classList.add("show");
+    function readStore() {
+      try {
+        const raw = localStorage.getItem(ANALYTICS_STORAGE_KEY);
+        if (!raw) return { identities: {}, sessions: [], events: [] };
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return { identities: {}, sessions: [], events: [] };
+        return {
+          identities: parsed.identities && typeof parsed.identities === "object" ? parsed.identities : {},
+          sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+          events: Array.isArray(parsed.events) ? parsed.events : []
+        };
+      } catch (_) {
+        return { identities: {}, sessions: [], events: [] };
+      }
     }
 
     function escapeHtml(str) {
@@ -538,148 +446,35 @@
       });
     }
 
-    function supabaseBase() {
-      return SUPABASE_CONFIG.url.replace(/\/+$/, "");
-    }
+    function loadAnalytics() {
+      const store = readStore();
+      const allIdentities = Object.values(store.identities);
 
-    async function signInAdmin() {
-      authError.textContent = "";
-      if (!isSupabaseConfigured()) {
-        authError.textContent = "Please configure SUPABASE_CONFIG first.";
-        return;
-      }
-      const email = document.getElementById("adminEmail").value.trim();
-      const password = document.getElementById("adminPassword").value;
-      if (!email || !password) {
-        authError.textContent = "Enter both email and password.";
-        return;
-      }
+      const normalIdentities = allIdentities.filter((i) => !i.isAdmin);
+      const normalSessions = store.sessions.filter((s) => !s.isAdmin);
+      const normalEvents = store.events.filter((e) => !e.isAdmin);
+      const adminSessions = store.sessions.filter((s) => s.isAdmin);
+      const adminEvents = store.events.filter((e) => e.isAdmin);
 
-      try {
-        const res = await fetch(`${supabaseBase()}/auth/v1/token?grant_type=password`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: SUPABASE_CONFIG.anonKey
-          },
-          body: JSON.stringify({ email, password })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.access_token) {
-          authError.textContent = data.error_description || data.msg || "Invalid email or password.";
-          return;
-        }
-        adminAuth = { access_token: data.access_token, user: data.user };
-        sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(adminAuth));
-        document.getElementById("adminPassword").value = "";
-        showDashboard();
-      } catch (_) {
-        authError.textContent = "Network error while signing in.";
-      }
-    }
+      document.getElementById("statVisitorIdentities").textContent = normalIdentities.length;
+      document.getElementById("statVisitorSessions").textContent = normalSessions.length;
+      document.getElementById("statVisitorInteractions").textContent = normalEvents.length;
+      document.getElementById("statAdminSessions").textContent = adminSessions.length;
+      document.getElementById("statAdminInteractions").textContent = adminEvents.length;
 
-    async function signOutAdmin() {
-      if (adminAuth && isSupabaseConfigured()) {
-        try {
-          await fetch(`${supabaseBase()}/auth/v1/logout`, {
-            method: "POST",
-            headers: {
-              apikey: SUPABASE_CONFIG.anonKey,
-              Authorization: `Bearer ${adminAuth.access_token}`
-            }
-          });
-        } catch (_) {}
-      }
-      adminAuth = null;
-      sessionStorage.removeItem(AUTH_SESSION_KEY);
-      dashboard.classList.remove("open");
-      lockScreen.style.display = "block";
-    }
-
-    async function adminSelect(tableQuery) {
-      const res = await fetch(`${supabaseBase()}/rest/v1/${tableQuery}`, {
-        headers: {
-          apikey: SUPABASE_CONFIG.anonKey,
-          Authorization: `Bearer ${adminAuth.access_token}`
-        }
+      const eventsByKey = new Map();
+      store.events.forEach((ev) => {
+        if (!eventsByKey.has(ev.identityKey)) eventsByKey.set(ev.identityKey, []);
+        eventsByKey.get(ev.identityKey).push(ev);
       });
-      if (res.status === 401 || res.status === 403) {
-        await signOutAdmin();
-        throw new Error("Session expired. Please sign in again.");
-      }
-      if (!res.ok) throw new Error("Failed to fetch analytics.");
-      return res.json();
-    }
 
-    async function loadAnalytics() {
-      if (!adminAuth) return;
-      updatedAtEl.textContent = "Refreshing analytics...";
-      try {
-        const [visitors, sessions, events] = await Promise.all([
-          adminSelect("lfy_visitors?select=*&order=last_visit.desc"),
-          adminSelect("lfy_sessions?select=*&order=started_at.desc"),
-          adminSelect("lfy_events?select=*&order=created_at.asc")
-        ]);
+      cachedRecords = allIdentities.map((idRec) => ({
+        ...idRec,
+        timeline: eventsByKey.get(idRec.key) || []
+      }));
 
-        const normalVisitors = visitors.filter((v) => !v.is_testing);
-        const normalSessions = sessions.filter((s) => !s.is_testing);
-        const normalEvents = events.filter((e) => !e.is_testing);
-        const testingSessions = sessions.filter((s) => s.is_testing);
-        const testingEvents = events.filter((e) => e.is_testing);
-
-        const uniqueNormalNames = new Set(normalVisitors.map((v) => v.name.trim().toLowerCase()));
-
-        document.getElementById("statUniqueVisitors").textContent = normalVisitors.length;
-        document.getElementById("statVisitorSessions").textContent = normalSessions.length;
-        document.getElementById("statVisitorInteractions").textContent = normalEvents.length;
-        document.getElementById("statUniqueNames").textContent = uniqueNormalNames.size;
-        document.getElementById("statTestingSessions").textContent = testingSessions.length;
-        document.getElementById("statTestingInteractions").textContent = testingEvents.length;
-
-        const sessionsByVisitor = new Map();
-        sessions.forEach((s) => {
-          if (!sessionsByVisitor.has(s.visitor_id)) sessionsByVisitor.set(s.visitor_id, []);
-          sessionsByVisitor.get(s.visitor_id).push(s);
-        });
-
-        const eventsByVisitor = new Map();
-        events.forEach((ev) => {
-          if (!eventsByVisitor.has(ev.visitor_id)) eventsByVisitor.set(ev.visitor_id, []);
-          eventsByVisitor.get(ev.visitor_id).push(ev);
-        });
-
-        aggregatedVisitors = visitors.map((v) => {
-          const vSessions = sessionsByVisitor.get(v.id) || [];
-          const vEvents = eventsByVisitor.get(v.id) || [];
-          const sections = [];
-          const seenSections = new Set();
-          vEvents.forEach((ev) => {
-            if (ev.section && ev.section !== "Welcome" && !seenSections.has(ev.section)) {
-              seenSections.add(ev.section);
-              sections.push(ev.section);
-            }
-          });
-          const latestEvent = vEvents[vEvents.length - 1];
-          return {
-            id: v.id,
-            name: v.name,
-            isTesting: v.is_testing,
-            totalVisits: vSessions.length,
-            totalInteractions: vEvents.length,
-            firstVisit: v.first_visit,
-            lastVisit: v.last_visit,
-            mostRecentSection: latestEvent?.section || "—",
-            sectionsExplored: sections,
-            timeline: vEvents
-          };
-        });
-
-        renderVisitors();
-        await loadReceivedNotes();
-        updatedAtEl.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
-      } catch (err) {
-        updatedAtEl.textContent = err.message || "Error loading analytics.";
-      }
+      renderVisitors();
+      updatedAtEl.textContent = `Last refreshed: ${new Date().toLocaleTimeString()}`;
     }
 
     function renderVisitors() {
@@ -687,57 +482,64 @@
       const filterType = document.getElementById("filterType").value;
       const sortBy = document.getElementById("sortBy").value;
 
-      let list = aggregatedVisitors.filter((v) => {
-        if (q && !v.name.toLowerCase().includes(q)) return false;
-        if (filterType === "visitors" && v.isTesting) return false;
-        if (filterType === "testing" && !v.isTesting) return false;
+      let list = cachedRecords.filter((rec) => {
+        if (q && !rec.name.toLowerCase().includes(q)) return false;
+        if (filterType === "visitors" && rec.isAdmin) return false;
+        if (filterType === "admin" && !rec.isAdmin) return false;
         return true;
       });
 
       list.sort((a, b) => {
-        if (sortBy === "interactions") return b.totalInteractions - a.totalInteractions;
+        if (sortBy === "interactions") return (b.totalInteractions || 0) - (a.totalInteractions || 0);
         return new Date(b.lastVisit) - new Date(a.lastVisit);
       });
 
       if (list.length === 0) {
-        visitorsListEl.innerHTML = `<p class="sub" style="margin:8px 0;">No visitor records match this filter yet.</p>`;
+        visitorsListEl.innerHTML = `<p class="sub" style="margin:8px 0;">No records match this filter yet.</p>`;
         return;
       }
 
-      visitorsListEl.innerHTML = list.map((v) => {
-        const isExp = expandedIds.has(v.id);
-        const sectionsText = v.sectionsExplored.length ? v.sectionsExplored.join(", ") : "None yet";
-        const timelineHtml = v.timeline.length
-          ? v.timeline.map((ev) => `
+      visitorsListEl.innerHTML = list.map((rec) => {
+        const isExp = expandedKeys.has(rec.key);
+        const sections = (rec.sectionsVisited && rec.sectionsVisited.length) ? rec.sectionsVisited.join(", ") : "None yet";
+        const letters = (rec.sealedLettersOpened && rec.sealedLettersOpened.length) ? rec.sealedLettersOpened.length : 0;
+        const puzzleGames = (rec.puzzleGamesPlayed && rec.puzzleGamesPlayed.length) ? rec.puzzleGamesPlayed.join(", ") : "None yet";
+
+        const timelineHtml = rec.timeline.length
+          ? rec.timeline.map((ev) => `
               <div class="timeline-item">
-                <span class="timeline-time">${escapeHtml(fmtDateTime(ev.created_at))}</span>
+                <span class="timeline-time">${escapeHtml(fmtDateTime(ev.createdAt))}</span>
                 <span><strong>${escapeHtml(ev.action)}</strong>${ev.detail ? ` — ${escapeHtml(ev.detail)}` : ""}</span>
               </div>
             `).join("")
           : `<p class="sub" style="margin:0;">No interactions recorded yet.</p>`;
 
         return `
-          <div class="visitor-card${isExp ? " expanded" : ""}" data-vid="${escapeHtml(v.id)}">
+          <div class="visitor-card${rec.isAdmin ? " admin-card" : ""}${isExp ? " expanded" : ""}" data-key="${escapeHtml(rec.key)}">
             <button type="button" class="visitor-header">
               <div class="visitor-name-row">
-                <span class="visitor-name">${escapeHtml(v.name)}</span>
-                <span class="badge ${v.isTesting ? "testing" : "visitor"}">${v.isTesting ? "Owner / Testing" : "Visitor"}</span>
+                <span class="visitor-name">${escapeHtml(rec.name)}</span>
+                <span class="badge ${rec.isAdmin ? "testing" : "visitor"}">${rec.isAdmin ? "Owner / Testing" : "Visitor"}</span>
               </div>
               <div class="visitor-quick-stats">
-                <span>Visits: <strong>${v.totalVisits}</strong></span>
-                <span>Interactions: <strong>${v.totalInteractions}</strong></span>
-                <span>Last: <strong>${escapeHtml(fmtDateTime(v.lastVisit))}</strong></span>
+                <span>Visits: <strong>${rec.totalVisits || 0}</strong></span>
+                <span>Interactions: <strong>${rec.totalInteractions || 0}</strong></span>
+                <span>Last: <strong>${escapeHtml(fmtDateTime(rec.lastVisit))}</strong></span>
                 <span>${isExp ? "▲" : "▼"}</span>
               </div>
             </button>
             <div class="visitor-body">
               <div class="visitor-meta-grid">
-                <div><strong>First Visit:</strong><br/>${escapeHtml(fmtDateTime(v.firstVisit))}</div>
-                <div><strong>Last Visit:</strong><br/>${escapeHtml(fmtDateTime(v.lastVisit))}</div>
-                <div><strong>Most Recent Section:</strong><br/>${escapeHtml(v.mostRecentSection)}</div>
-                <div><strong>Sections Explored:</strong><br/>${escapeHtml(sectionsText)}</div>
+                <div><strong>First Visit:</strong><br/>${escapeHtml(fmtDateTime(rec.firstVisit))}</div>
+                <div><strong>Last Visit:</strong><br/>${escapeHtml(fmtDateTime(rec.lastVisit))}</div>
+                <div><strong>Sections Visited:</strong><br/>${escapeHtml(sections)}</div>
+                <div><strong>Sealed Letters Opened:</strong><br/>${letters}</div>
+                <div><strong>Fill in the Blanks:</strong><br/>${rec.fillBlanksCount || 0} submitted</div>
+                <div><strong>Puzzle Games / Levels:</strong><br/>${escapeHtml(puzzleGames)} (${rec.puzzleLevelsCompleted || 0} levels)</div>
+                <div><strong>Surprises Opened:</strong><br/>${rec.surprisesOpened || 0}</div>
+                <div><strong>Heart Showers:</strong><br/>${rec.heartShowerCount || 0}</div>
               </div>
-              <div style="font-size:0.84rem; font-weight:600; color:var(--plum-primary); margin-bottom:6px;">Chronological Activity Timeline</div>
+              <div style="font-size:0.84rem; font-weight:600; color:var(--plum-primary); margin-bottom:6px;">Chronological Activity History</div>
               <div class="timeline">${timelineHtml}</div>
             </div>
           </div>
@@ -747,70 +549,26 @@
       visitorsListEl.querySelectorAll(".visitor-header").forEach((btn) => {
         btn.addEventListener("click", () => {
           const card = btn.closest(".visitor-card");
-          const vid = card.dataset.vid;
-          if (expandedIds.has(vid)) expandedIds.delete(vid);
-          else expandedIds.add(vid);
+          const key = card.dataset.key;
+          if (expandedKeys.has(key)) expandedKeys.delete(key);
+          else expandedKeys.add(key);
           card.classList.toggle("expanded");
           const arrow = btn.querySelector(".visitor-quick-stats span:last-child");
-          if (arrow) arrow.textContent = expandedIds.has(vid) ? "▲" : "▼";
+          if (arrow) arrow.textContent = expandedKeys.has(key) ? "▲" : "▼";
         });
       });
     }
 
-    async function loadReceivedNotes() {
-      const notesListEl = document.getElementById("notesList");
-      let cached = [];
-      try { cached = JSON.parse(localStorage.getItem(NOTES_CACHE_KEY) || "[]"); } catch (_) { cached = []; }
-      try {
-        const res = await fetch(`https://ntfy.sh/${NOTES_TOPIC}/json?poll=1&since=all`);
-        if (res.ok) {
-          const raw = await res.text();
-          const byId = new Map(cached.map((n) => [n.id, n]));
-          raw.split("\n").forEach((line) => {
-            if (!line.trim()) return;
-            try {
-              const evt = JSON.parse(line);
-              if (evt.event !== "message" || !evt.message) return;
-              let kind = "Note", text = evt.message;
-              try {
-                const p = JSON.parse(evt.message);
-                if (p && p.text) { kind = p.kind || "Note"; text = p.text; }
-              } catch (_) {}
-              if (kind === "Note") byId.set(evt.id, { id: evt.id, time: evt.time * 1000, kind, text });
-            } catch (_) {}
-          });
-          cached = [...byId.values()].sort((a, b) => b.time - a.time);
-          localStorage.setItem(NOTES_CACHE_KEY, JSON.stringify(cached));
-        }
-      } catch (_) {}
-
-      notesListEl.innerHTML = cached.length
-        ? cached.map((n) => `<div class="note-card"><strong>💌 Note</strong> <span style="font-size:0.76rem; color:var(--text-muted);">(${new Date(n.time).toLocaleString()})</span><div style="margin-top:4px;">${escapeHtml(n.text)}</div></div>`).join("")
-        : `<p class="sub" style="margin:0;">No notes received yet.</p>`;
-    }
-
-    function showDashboard() {
-      lockScreen.style.display = "none";
-      dashboard.classList.add("open");
-      loadAnalytics();
-    }
-
-    document.getElementById("signInBtn").addEventListener("click", signInAdmin);
-    document.getElementById("adminPassword").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") signInAdmin();
-    });
-    document.getElementById("signOutBtn").addEventListener("click", signOutAdmin);
     document.getElementById("refreshBtn").addEventListener("click", loadAnalytics);
     document.getElementById("searchInput").addEventListener("input", renderVisitors);
     document.getElementById("filterType").addEventListener("change", renderVisitors);
     document.getElementById("sortBy").addEventListener("change", renderVisitors);
-
     document.getElementById("expandAllBtn").addEventListener("click", () => {
-      aggregatedVisitors.forEach((v) => expandedIds.add(v.id));
+      cachedRecords.forEach((r) => expandedKeys.add(r.key));
       renderVisitors();
     });
     document.getElementById("collapseAllBtn").addEventListener("click", () => {
-      expandedIds.clear();
+      expandedKeys.clear();
       renderVisitors();
     });
 
@@ -818,37 +576,17 @@
     const resetModal = document.getElementById("resetModal");
     document.getElementById("resetAnalyticsBtn").addEventListener("click", () => resetModal.classList.add("open"));
     document.getElementById("cancelResetBtn").addEventListener("click", () => resetModal.classList.remove("open"));
-    document.getElementById("confirmResetBtn").addEventListener("click", async () => {
-      if (!adminAuth) return;
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
       try {
-        const res = await fetch(`${supabaseBase()}/rest/v1/rpc/lfy_reset_all_analytics`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: SUPABASE_CONFIG.anonKey,
-            Authorization: `Bearer ${adminAuth.access_token}`
-          },
-          body: JSON.stringify({})
-        });
-        if (!res.ok) throw new Error("Reset failed.");
-        localStorage.removeItem("lfy_analytics_queue_v1");
-        localStorage.removeItem("lfy_visitor_identities_v1");
-        expandedIds.clear();
-        resetModal.classList.remove("open");
-        await loadAnalytics();
-      } catch (err) {
-        alert(err.message || "Could not reset analytics.");
-      }
+        localStorage.setItem(ANALYTICS_STORAGE_KEY, JSON.stringify({ identities: {}, sessions: [], events: [] }));
+        sessionStorage.removeItem("lfy_current_session_v3");
+      } catch (_) {}
+      expandedKeys.clear();
+      resetModal.classList.remove("open");
+      loadAnalytics();
     });
 
-    // Restore admin session if still valid in sessionStorage
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(AUTH_SESSION_KEY) || "null");
-      if (saved && saved.access_token && isSupabaseConfigured()) {
-        adminAuth = saved;
-        showDashboard();
-      }
-    } catch (_) {}
+    loadAnalytics();
   </script>
 </body>
 </html>

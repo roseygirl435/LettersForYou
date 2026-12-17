@@ -1461,21 +1461,10 @@
       <p class="welcome-sub">Before we begin, tell me who's visiting.</p>
       <div id="welcomeFormWrap">
         <input class="welcome-input" id="visitorNameInput" type="text" placeholder="Enter your name..." maxlength="50" autocomplete="off" />
-        <div>
-          <label class="owner-toggle-row">
-            <input type="checkbox" id="ownerModeCheckbox" />
-            <span>Owner / Testing Mode (exclude from visitor stats)</span>
-          </label>
-        </div>
         <button class="quest-btn" id="welcomeContinueBtn" type="button" style="width:100%;">Continue ♡</button>
       </div>
       <div class="welcome-greeting" id="welcomeGreeting"></div>
     </div>
-  </div>
-
-  <div class="testing-banner" id="testingBanner">
-    <span>🛠️ Owner / Testing Mode</span>
-    <button type="button" id="turnOffTestingBtn">Turn Off</button>
   </div>
 
   <div class="app-shell">
@@ -1625,38 +1614,61 @@
 
   <script>
     /* ==========================================================
-       1. VISITOR ANALYTICS & SUPABASE SYNC (WRITE-ONLY ANON)
+       1. LOCAL BROWSER ANALYTICS (localStorage ONLY — lfy_analytics_v3)
        ========================================================== */
-    const SUPABASE_CONFIG = {
-      url: "",     // <-- Paste your Supabase Project URL (e.g. https://xyz.supabase.co)
-      anonKey: ""  // <-- Paste your Supabase public anon key (NEVER service_role!)
-    };
-
+    const ANALYTICS_STORAGE_KEY = "lfy_analytics_v3";
+    const ANALYTICS_MIGRATION_KEY = "lfy_analytics_migrated_v3";
     const NOTES_TOPIC = "roseygirl435-lfy-notes-9f4c2a";
 
-    // One-time migration to clear old v1 analytics counts without touching letters/content
+    // One-time migration from old analytics implementation (preserves letters, puzzles, notes, settings)
     (function migrateAnalyticsOnce() {
-      const MIGRATION_KEY = "lfy_analytics_migrated_v2";
       try {
-        if (!localStorage.getItem(MIGRATION_KEY)) {
+        if (!localStorage.getItem(ANALYTICS_MIGRATION_KEY)) {
           localStorage.removeItem("lfy_hug_count_v1");
           localStorage.removeItem("lfy_kiss_count_v1");
           localStorage.removeItem("lfy_analytics_queue_v1");
+          localStorage.removeItem("lfy_visitor_identities_v1");
+          localStorage.removeItem("lfy_owner_testing_mode_v1");
+          localStorage.removeItem("lfy_analytics_migrated_v2");
           sessionStorage.removeItem("lfy_session_visit_v1");
-          localStorage.setItem(MIGRATION_KEY, "1");
+          sessionStorage.removeItem("lfy_current_session_v1");
+          localStorage.setItem(ANALYTICS_STORAGE_KEY, JSON.stringify({ identities: {}, sessions: [], events: [] }));
+          localStorage.setItem(ANALYTICS_MIGRATION_KEY, "1");
         }
       } catch (_) {}
     })();
 
     const LFYAnalytics = (function () {
-      const OWNER_MODE_KEY = "lfy_owner_testing_mode_v1";
-      const IDENTITIES_KEY = "lfy_visitor_identities_v1";
-      const SESSION_KEY = "lfy_current_session_v1";
-      const QUEUE_KEY = "lfy_analytics_queue_v1";
-
+      const SESSION_KEY = "lfy_current_session_v3";
       let currentSession = null;
       let lastEventSig = "";
       let lastEventTs = 0;
+
+      function emptyStore() {
+        return { identities: {}, sessions: [], events: [] };
+      }
+
+      function readStore() {
+        try {
+          const raw = localStorage.getItem(ANALYTICS_STORAGE_KEY);
+          if (!raw) return emptyStore();
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return emptyStore();
+          return {
+            identities: parsed.identities && typeof parsed.identities === "object" ? parsed.identities : {},
+            sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+            events: Array.isArray(parsed.events) ? parsed.events : []
+          };
+        } catch (_) {
+          return emptyStore();
+        }
+      }
+
+      function writeStore(store) {
+        try {
+          localStorage.setItem(ANALYTICS_STORAGE_KEY, JSON.stringify(store));
+        } catch (_) {}
+      }
 
       function uuid() {
         if (crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
@@ -1666,125 +1678,70 @@
         });
       }
 
-      function readJSON(storage, key, fallback) {
-        try {
-          const raw = storage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
-        } catch (_) {
-          return fallback;
-        }
-      }
-
-      function writeJSON(storage, key, val) {
-        try {
-          storage.setItem(key, JSON.stringify(val));
-        } catch (_) {}
-      }
-
-      function isConfigured() {
-        return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
-      }
-
-      async function supabasePost(path, bodyObj) {
-        if (!isConfigured()) return false;
-        const base = SUPABASE_CONFIG.url.replace(/\/+$/, "");
-        const res = await fetch(`${base}${path}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: SUPABASE_CONFIG.anonKey,
-            Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`,
-            Prefer: "return=minimal"
-          },
-          body: JSON.stringify(bodyObj)
-        });
-        return res.ok;
-      }
-
-      async function flushQueue() {
-        if (!isConfigured()) return;
-        const queue = readJSON(localStorage, QUEUE_KEY, []);
-        if (!Array.isArray(queue) || queue.length === 0) return;
-
-        const remaining = [];
-        for (const item of queue) {
-          try {
-            const ok = await supabasePost(item.path, item.payload);
-            if (!ok) remaining.push(item);
-          } catch (_) {
-            remaining.push(item);
-          }
-        }
-        writeJSON(localStorage, QUEUE_KEY, remaining);
-      }
-
-      async function enqueueAndSend(path, payload) {
-        const queue = readJSON(localStorage, QUEUE_KEY, []);
-        queue.push({ path, payload });
-        writeJSON(localStorage, QUEUE_KEY, queue.slice(-200));
-        await flushQueue();
-      }
-
-      function getOrCreateVisitorId(name, isTesting) {
-        const map = readJSON(localStorage, IDENTITIES_KEY, {});
-        const key = `${isTesting ? "test" : "vis"}::${name.trim().toLowerCase()}`;
-        if (!map[key]) {
-          map[key] = uuid();
-          writeJSON(localStorage, IDENTITIES_KEY, map);
-        }
-        return map[key];
-      }
-
-      function getOwnerModePref() {
-        return readJSON(localStorage, OWNER_MODE_KEY, false) === true;
-      }
-
-      function setOwnerModePref(enabled) {
-        writeJSON(localStorage, OWNER_MODE_KEY, Boolean(enabled));
-        if (currentSession) {
-          currentSession.isTesting = Boolean(enabled);
-          writeJSON(sessionStorage, SESSION_KEY, currentSession);
-        }
-        const banner = document.getElementById("testingBanner");
-        if (banner) banner.classList.toggle("show", Boolean(enabled));
-      }
-
       function getStoredSession() {
-        const s = readJSON(sessionStorage, SESSION_KEY, null);
-        if (s && s.sessionId && s.visitorId && s.visitorName) {
-          currentSession = s;
-          return s;
-        }
+        try {
+          const raw = sessionStorage.getItem(SESSION_KEY);
+          if (!raw) return null;
+          const s = JSON.parse(raw);
+          if (s && s.sessionId && s.identityKey && s.visitorName) {
+            currentSession = s;
+            return s;
+          }
+        } catch (_) {}
         return null;
       }
 
-      function startSession(rawName, isTesting) {
+      function startSession(rawName) {
         const cleanName = rawName.trim();
-        const visitorId = getOrCreateVisitorId(cleanName, isTesting);
+        const isAdmin = cleanName.toLowerCase() === "admin";
+        const identityKey = isAdmin ? "admin" : cleanName;
+        const nowIso = new Date().toISOString();
         const sessionId = uuid();
+
         currentSession = {
           sessionId,
-          visitorId,
-          visitorName: cleanName,
-          isTesting: Boolean(isTesting),
-          startedAt: new Date().toISOString()
+          identityKey,
+          visitorName: isAdmin ? "admin" : cleanName,
+          isAdmin,
+          startedAt: nowIso
         };
-        writeJSON(sessionStorage, SESSION_KEY, currentSession);
-        setOwnerModePref(isTesting);
+        try {
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+        } catch (_) {}
 
-        enqueueAndSend("/rest/v1/rpc/lfy_touch_visitor", {
-          p_visitor_id: visitorId,
-          p_name: cleanName,
-          p_is_testing: Boolean(isTesting)
-        });
-        enqueueAndSend("/rest/v1/lfy_sessions", {
+        const store = readStore();
+        if (!store.identities[identityKey]) {
+          store.identities[identityKey] = {
+            key: identityKey,
+            name: currentSession.visitorName,
+            isAdmin,
+            totalVisits: 0,
+            totalInteractions: 0,
+            firstVisit: nowIso,
+            lastVisit: nowIso,
+            sectionsVisited: [],
+            sealedLettersOpened: [],
+            fillBlanksCount: 0,
+            puzzleGamesPlayed: [],
+            puzzleLevelsCompleted: 0,
+            surprisesOpened: 0,
+            heartShowerCount: 0
+          };
+        }
+        const idRec = store.identities[identityKey];
+        idRec.totalVisits += 1;
+        idRec.lastVisit = nowIso;
+
+        store.sessions.push({
           id: sessionId,
-          visitor_id: visitorId,
-          visitor_name: cleanName,
-          is_testing: Boolean(isTesting),
-          started_at: currentSession.startedAt
+          identityKey,
+          name: currentSession.visitorName,
+          isAdmin,
+          startedAt: nowIso
         });
-        trackEvent("SESSION", "Entered website", isTesting ? "Owner / Testing session" : "Visitor session", "Welcome");
+        writeStore(store);
+
+        trackEvent("SESSION", "Entered website", isAdmin ? "Owner / Testing session" : "Visitor session", "Welcome");
         return currentSession;
       }
 
@@ -1796,26 +1753,51 @@
         lastEventSig = sig;
         lastEventTs = now;
 
-        enqueueAndSend("/rest/v1/lfy_events", {
+        const nowIso = new Date().toISOString();
+        const store = readStore();
+        const idRec = store.identities[currentSession.identityKey];
+        if (idRec) {
+          idRec.totalInteractions += 1;
+          idRec.lastVisit = nowIso;
+          if (section && section !== "Welcome" && !idRec.sectionsVisited.includes(section)) {
+            idRec.sectionsVisited.push(section);
+          }
+          if (category === "SEALED LETTERS" && action === "Individual letter opened" && detail) {
+            if (!idRec.sealedLettersOpened.includes(detail)) idRec.sealedLettersOpened.push(detail);
+          }
+          if (category === "FILL IN THE BLANKS" && action === "Answers submitted") {
+            idRec.fillBlanksCount += 1;
+          }
+          if (category === "PUZZLE" && action === "Game types played" && detail) {
+            if (!idRec.puzzleGamesPlayed.includes(detail)) idRec.puzzleGamesPlayed.push(detail);
+          }
+          if (category === "PUZZLE" && action === "Levels completed") {
+            idRec.puzzleLevelsCompleted += 1;
+          }
+          if (category === "LITTLE SURPRISES" && action === "Individual surprise opened") {
+            idRec.surprisesOpened += 1;
+          }
+          if (category === "HEART SHOWER" && action === "Feature activated") {
+            idRec.heartShowerCount += 1;
+          }
+        }
+
+        store.events.push({
           id: uuid(),
-          visitor_id: currentSession.visitorId,
-          session_id: currentSession.sessionId,
-          visitor_name: currentSession.visitorName,
-          is_testing: currentSession.isTesting,
+          sessionId: currentSession.sessionId,
+          identityKey: currentSession.identityKey,
+          name: currentSession.visitorName,
+          isAdmin: currentSession.isAdmin,
           category,
           action,
           detail: String(detail || "").slice(0, 180),
           section: String(section || "").slice(0, 60),
-          created_at: new Date().toISOString()
+          createdAt: nowIso
         });
+        writeStore(store);
       }
 
-      window.addEventListener("online", flushQueue);
-      setTimeout(flushQueue, 1500);
-
       return {
-        getOwnerModePref,
-        setOwnerModePref,
         getStoredSession,
         startSession,
         trackEvent
@@ -1826,25 +1808,14 @@
     (function initWelcomeGate() {
       const gate = document.getElementById("welcomeGate");
       const nameInput = document.getElementById("visitorNameInput");
-      const ownerCheckbox = document.getElementById("ownerModeCheckbox");
       const continueBtn = document.getElementById("welcomeContinueBtn");
       const formWrap = document.getElementById("welcomeFormWrap");
       const greetingEl = document.getElementById("welcomeGreeting");
-      const turnOffBtn = document.getElementById("turnOffTestingBtn");
-
-      ownerCheckbox.checked = LFYAnalytics.getOwnerModePref();
 
       const existing = LFYAnalytics.getStoredSession();
       if (existing) {
         gate.classList.add("hidden");
-        LFYAnalytics.setOwnerModePref(existing.isTesting);
       }
-
-      turnOffBtn.addEventListener("click", () => {
-        LFYAnalytics.setOwnerModePref(false);
-        ownerCheckbox.checked = false;
-        showToast("Owner / Testing Mode turned off");
-      });
 
       function submitWelcome() {
         const name = nameInput.value.trim();
@@ -1853,8 +1824,7 @@
           nameInput.focus();
           return;
         }
-        const isTesting = ownerCheckbox.checked;
-        LFYAnalytics.startSession(name, isTesting);
+        LFYAnalytics.startSession(name);
         formWrap.style.display = "none";
         greetingEl.textContent = `Hello, ${name}! There's something special waiting for you. ♡`;
         greetingEl.classList.add("show");
