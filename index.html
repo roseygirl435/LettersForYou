@@ -3123,6 +3123,7 @@ Yours, always. ♡`
                 </div>
                 <div class="quest-actions">
                   <button class="quest-btn soft" id="qHintBtn" type="button">Hint ✨</button>
+                  <button class="quest-btn soft" id="qRevealBtn" type="button">Reveal Answer 👀</button>
                 </div>
                 <div class="quest-hint-box${state.hintVisible ? " show" : ""}" id="qHintBox">💡 Hint: ${escapeHtml(challenge.hint)}</div>
                 <div class="quest-feedback" id="qFeedback">${escapeHtml(state.feedback)}</div>
@@ -3133,6 +3134,12 @@ Yours, always. ♡`
               document.getElementById("qHintBox").classList.toggle("show", state.hintVisible);
             });
             const fb = document.getElementById("qFeedback");
+            document.getElementById("qRevealBtn").addEventListener("click", () => {
+              if (state.lockedTransition) return;
+              const correctBtn = root.querySelector(`.mc-option[data-opt="${challenge.correctIndex}"]`);
+              if (correctBtn) correctBtn.classList.add("correct");
+              fb.textContent = `Here's the answer, love: "${challenge.options[challenge.correctIndex]}" ♡ Tap it to continue!`;
+            });
             root.querySelectorAll(".mc-option").forEach((btn) => {
               btn.addEventListener("click", () => {
                 if (state.lockedTransition) return;
@@ -3167,6 +3174,7 @@ Yours, always. ♡`
                   <button class="quest-btn" id="qCheckBtn" type="button">Check Answer ♡</button>
                   <button class="quest-btn soft" id="qResetBtn" type="button">${isWordMode ? "Reset" : "Reset Letters"}</button>
                   <button class="quest-btn soft" id="qHintBtn" type="button">Hint ✨</button>
+                  <button class="quest-btn soft" id="qRevealBtn" type="button">Reveal Answer 👀</button>
                 </div>
                 <div class="quest-hint-box${state.hintVisible ? " show" : ""}" id="qHintBox">💡 Hint: ${escapeHtml(challenge.hint)}</div>
                 <div class="quest-feedback" id="qFeedback">${escapeHtml(state.feedback)}</div>
@@ -3181,6 +3189,13 @@ Yours, always. ♡`
             document.getElementById("qHintBtn").addEventListener("click", () => {
               state.hintVisible = !state.hintVisible;
               document.getElementById("qHintBox").classList.toggle("show", state.hintVisible);
+            });
+            document.getElementById("qRevealBtn").addEventListener("click", () => {
+              if (state.lockedTransition) return;
+              state.tiles = isWordMode ? [...challenge.words] : challenge.answer.split("");
+              state.selectedTile = null;
+              state.feedback = "Here it is, love ♡ Tap Check Answer when you're ready!";
+              render();
             });
             document.getElementById("qCheckBtn").addEventListener("click", () => {
               if (state.lockedTransition) return;
@@ -3208,6 +3223,7 @@ Yours, always. ♡`
                 <div class="quest-actions">
                   <button class="quest-btn" id="qCheckBtn" type="button">Check Answer ♡</button>
                   <button class="quest-btn soft" id="qHintBtn" type="button">Hint ✨</button>
+                  <button class="quest-btn soft" id="qRevealBtn" type="button">Reveal Answer 👀</button>
                 </div>
                 <div class="quest-hint-box${state.hintVisible ? " show" : ""}" id="qHintBox">💡 Hint: ${escapeHtml(challenge.hint)}</div>
                 <div class="quest-feedback" id="qFeedback">${escapeHtml(state.feedback)}</div>
@@ -3215,6 +3231,11 @@ Yours, always. ♡`
             `;
             const input = document.getElementById("qCodeInput");
             const fb = document.getElementById("qFeedback");
+            document.getElementById("qRevealBtn").addEventListener("click", () => {
+              if (state.lockedTransition) return;
+              input.value = challenge.answer;
+              fb.textContent = "Decoded for you, love ♡ Tap Check Answer to continue!";
+            });
             const checkCode = () => {
               if (state.lockedTransition) return;
               const guess = input.value.trim().toUpperCase();
@@ -3249,6 +3270,7 @@ Yours, always. ♡`
                 <div class="quest-actions">
                   <button class="quest-btn" id="qCheckBtn" type="button">Check Answer ♡</button>
                   <button class="quest-btn soft" id="qHintBtn" type="button">Hint ✨</button>
+                  <button class="quest-btn soft" id="qRevealBtn" type="button">Reveal Answer 👀</button>
                 </div>
                 <div class="quest-hint-box${state.hintVisible ? " show" : ""}" id="qHintBox">💡 Hint: ${escapeHtml(challenge.hint)}</div>
                 <div class="quest-feedback" id="qFeedback">${escapeHtml(state.feedback)}</div>
@@ -3265,6 +3287,12 @@ Yours, always. ♡`
             document.getElementById("qHintBtn").addEventListener("click", () => {
               state.hintVisible = !state.hintVisible;
               document.getElementById("qHintBox").classList.toggle("show", state.hintVisible);
+            });
+            document.getElementById("qRevealBtn").addEventListener("click", () => {
+              if (state.lockedTransition) return;
+              state.missingSelected = challenge.answer;
+              state.feedback = "Here it is, love ♡ Tap Check Answer to continue!";
+              render();
             });
             document.getElementById("qCheckBtn").addEventListener("click", () => {
               if (state.lockedTransition) return;
@@ -3305,6 +3333,7 @@ Yours, always. ♡`
                 <div class="quest-actions">
                   <button class="quest-btn soft" id="qResetBtn" type="button">Shuffle Cards</button>
                   <button class="quest-btn soft" id="qHintBtn" type="button">Hint ✨</button>
+                  <button class="quest-btn soft" id="qRevealBtn" type="button">Reveal Answer 👀</button>
                 </div>
                 <div class="quest-hint-box${state.hintVisible ? " show" : ""}" id="qHintBox">💡 Hint: ${escapeHtml(challenge.hint)}</div>
                 <div class="quest-feedback" id="qFeedback">${escapeHtml(state.feedback)}</div>
@@ -3318,6 +3347,16 @@ Yours, always. ♡`
             document.getElementById("qHintBtn").addEventListener("click", () => {
               state.hintVisible = !state.hintVisible;
               document.getElementById("qHintBox").classList.toggle("show", state.hintVisible);
+            });
+            document.getElementById("qRevealBtn").addEventListener("click", () => {
+              if (state.lockedTransition) return;
+              state.lockedTransition = true;
+              state.matchFlipped = [];
+              challenge.pairs.forEach((_, pairIdx) => state.matchMatched.add(pairIdx));
+              state.feedback = "All pairs revealed, love ♡";
+              spawnFallingHearts(12);
+              render();
+              setTimeout(advanceLevel, 1100);
             });
             const fb = document.getElementById("qFeedback");
             root.querySelectorAll(".match-card").forEach((btn) => {
