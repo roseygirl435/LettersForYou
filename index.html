@@ -1076,6 +1076,116 @@
       75% { transform: translateX(5px); }
     }
 
+    /* Secret Code, Missing Words & Memory Match */
+    .secret-code-box {
+      max-width: 440px;
+      margin: 14px auto;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255, 248, 252, 0.85);
+      border: 1.5px dashed rgba(147, 47, 103, 0.32);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      color: #932F67;
+      font-weight: 700;
+    }
+
+    .secret-code-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(147, 47, 103, 0.3);
+      background: rgba(255, 255, 255, 0.92);
+      color: #4a1c34;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      margin-top: 6px;
+    }
+
+    .secret-code-input:focus {
+      border-color: #F075AE;
+      box-shadow: 0 0 0 4px rgba(241, 158, 210, 0.35);
+    }
+
+    .missing-sentence {
+      max-width: 520px;
+      margin: 14px auto 18px;
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: rgba(255, 248, 252, 0.84);
+      border: 1.5px solid rgba(147, 47, 103, 0.2);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.16rem;
+      line-height: 1.6;
+      color: #4a1c34;
+    }
+
+    .missing-blank-pill {
+      display: inline-block;
+      min-width: 90px;
+      padding: 2px 12px;
+      margin: 0 4px;
+      border-radius: 999px;
+      background: rgba(241, 158, 210, 0.32);
+      border-bottom: 2px solid #932F67;
+      color: #932F67;
+      font-weight: 700;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 480px;
+      margin: 16px auto;
+    }
+
+    .match-card {
+      aspect-ratio: 1 / 1.08;
+      border-radius: 16px;
+      border: 1.5px solid rgba(147, 47, 103, 0.28);
+      background: linear-gradient(145deg, #F19ED2, #F075AE);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      box-shadow: 0 6px 14px rgba(147, 47, 103, 0.16);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .match-card:hover { transform: translateY(-2px); }
+
+    .match-card.flipped,
+    .match-card.matched {
+      background: rgba(255, 255, 255, 0.92);
+      color: #932F67;
+      border-color: #F075AE;
+    }
+
+    .match-card.matched {
+      background: linear-gradient(145deg, #fff5fa, #fce0ef);
+      border-color: #932F67;
+      box-shadow: 0 0 14px rgba(240, 117, 174, 0.35);
+      cursor: default;
+    }
+
+    .match-card-emoji { font-size: 1.55rem; line-height: 1.1; }
+    .match-card-label { font-size: 0.72rem; font-weight: 600; margin-top: 4px; }
+
+    @media (max-width: 480px) {
+      .match-grid { gap: 8px; }
+      .match-card-emoji { font-size: 1.3rem; }
+      .match-card-label { font-size: 0.64rem; }
+    }
+
     /* Little Surprises */
     .surprises-grid {
       display: grid;
@@ -2314,52 +2424,13 @@ Forever and Ever. ❤️`
     }
 
     /* ==========================================================
-       7. THE LITTLE US QUEST ♡ (DATA + STATE MACHINE)
+       7. THE LITTLE US QUEST ♡ (RANDOMIZED 6-GAME-TYPE ENGINE)
        ========================================================== */
-    const QUEST_DATA = {
+    const QUEST_COPY = {
       intro: {
         title: "The Little Us Quest ♡",
         subtitle: "A little game. A few memories. One big feeling.",
         body: "Hey, you! I've hidden a few little pieces of us somewhere. You'll have to solve them to find your surprise. Don't worry, they're not difficult. You just need to know us. Ready, my love? ♡"
-      },
-      level1: {
-        title: "How well do you remember us?",
-        subtitle: "Let's see if you remember our little moments.",
-        questions: [
-          {
-            question: "What game did we play when we were friends?",
-            options: ["Chess", "Ludo", "Uno", "Carrom"],
-            correctIndex: 1,
-            successMsg: "Yes! All those Ludo rounds when we were just friends ♡"
-          },
-          {
-            question: "What prank do we keep pulling on each other?",
-            options: ["Sending memes", "Rickrolling each other", "Hiding things", "Making silly voices"],
-            correctIndex: 1,
-            successMsg: "Never gonna give you up! You know us too well ♡"
-          },
-          {
-            question: "Which everyday journey became part of our story?",
-            options: ["College bus commute", "Evening walks", "Library visits", "Shopping trips"],
-            correctIndex: 0,
-            successMsg: "Every ride felt a little sweeter with you ♡"
-          }
-        ]
-      },
-      level2: {
-        title: "A little jumble of us",
-        subtitle: "Some things are easier to remember when you put the pieces together.",
-        challenges: [
-          { scrambled: "DULO", answer: "LUDO", hint: "A game we used to play." },
-          { scrambled: "KCIROLLR", answer: "RICKROLL", hint: "Our favourite internet prank." },
-          { scrambled: "RTEGOTHE", answer: "TOGETHER", hint: "Two people, one little world." }
-        ]
-      },
-      level3: {
-        title: "One last little puzzle",
-        subtitle: "Some things just belong together. Put these words in the right order.",
-        words: ["Every", "little", "piece", "of", "my", "day", "feels", "better", "with", "you."],
-        correctSentence: "Every little piece of my day feels better with you."
       },
       final: {
         heading: "You found it! ♡",
@@ -2377,45 +2448,579 @@ Yours, always. ♡`
       }
     };
 
+    const QUEST_GAME_BANK = {
+      memory_quiz: {
+        label: "Memory Quiz",
+        title: "How well do you remember us?",
+        subtitle: "A little memory check straight from our story.",
+        challenges: [
+          {
+            id: "mq-1",
+            instruction: "Pick the answer that sounds just like us.",
+            question: "What game did we play when we were friends?",
+            options: ["Chess", "Ludo", "Uno", "Carrom"],
+            correctIndex: 1,
+            hint: "Think of rolling dice and teasing each other before we even dated.",
+            successMsg: "Yes! All those Ludo rounds when we were just friends ♡"
+          },
+          {
+            id: "mq-2",
+            instruction: "Pick the prank we never get tired of.",
+            question: "What prank do we keep pulling on each other?",
+            options: ["Sending memes", "Rickrolling each other", "Hiding things", "Making silly voices"],
+            correctIndex: 1,
+            hint: "Never gonna give you up... 🎶",
+            successMsg: "Never gonna give you up! You know us too well ♡"
+          },
+          {
+            id: "mq-3",
+            instruction: "Think back to our everyday rides together.",
+            question: "Which everyday journey became part of our story?",
+            options: ["College bus commute", "Evening walks", "Library visits", "Shopping trips"],
+            correctIndex: 0,
+            hint: "Seats, windows, and travelling together to campus.",
+            successMsg: "Every ride felt a little sweeter with you ♡"
+          },
+          {
+            id: "mq-4",
+            instruction: "Choose our classic playful teasing topic.",
+            question: "What playful thing do we always tease each other about?",
+            options: ["Our handwriting", "Our height difference", "Our sleep schedule", "Our playlists"],
+            correctIndex: 1,
+            hint: "Look up... or look down! 😉",
+            successMsg: "Hehe, our favourite little joke forever ♡"
+          },
+          {
+            id: "mq-5",
+            instruction: "Pick what makes our little world feel so warm.",
+            question: "What turns even our most ordinary days into special ones?",
+            options: ["Grand plans", "Our inside jokes and everyday moments", "Fancy gifts", "Long speeches"],
+            correctIndex: 1,
+            hint: "The tiny laughs only the two of us understand.",
+            successMsg: "Always the little moments with you ♡"
+          },
+          {
+            id: "mq-6",
+            instruction: "Choose the sweetest truth about love.",
+            question: "What makes a simple 'text me when you reach' feel so romantic?",
+            options: ["It is a rule", "It quietly says 'I care about you'", "It is a habit", "It saves time"],
+            correctIndex: 1,
+            hint: "It is care wrapped in an everyday sentence.",
+            successMsg: "Every tiny check-in means the world ♡"
+          },
+          {
+            id: "mq-7",
+            instruction: "Pick what fits us best on hard days.",
+            question: "When life gets noisy, what is the best place to be?",
+            options: ["In a crowd", "In each other's quiet comfort", "At work", "On a long errand"],
+            correctIndex: 1,
+            hint: "Where both of us can just breathe and feel safe.",
+            successMsg: "Right here in our safe little space ♡"
+          },
+          {
+            id: "mq-8",
+            instruction: "Answer with your heart.",
+            question: "What is the best part of being us?",
+            options: ["Always agreeing", "Choosing each other through every mood", "Never being silly", "Keeping things formal"],
+            correctIndex: 1,
+            hint: "Not perfection — just always choosing us.",
+            successMsg: "Always choosing us, every single day ♡"
+          }
+        ]
+      },
+
+      word_scramble: {
+        label: "Word Scramble",
+        title: "A little jumble of us",
+        subtitle: "Put the scattered letters back into place.",
+        challenges: [
+          {
+            id: "ws-1",
+            instruction: "Tap two letters to swap them (or drag) to spell the game we played as friends.",
+            scrambled: "DULO",
+            answer: "LUDO",
+            hint: "Four letters — a classic board game we used to play.",
+            successMsg: "LUDO! Where so much of our teasing began ♡"
+          },
+          {
+            id: "ws-2",
+            instruction: "Unscramble our favourite internet prank.",
+            scrambled: "KCIROLLR",
+            answer: "RICKROLL",
+            hint: "You know the rules, and so do I... 🎵",
+            successMsg: "RICKROLL! Gotcha again ♡"
+          },
+          {
+            id: "ws-3",
+            instruction: "Unscramble the word that describes where we belong.",
+            scrambled: "RTEGOTHE",
+            answer: "TOGETHER",
+            hint: "Two people, one little world.",
+            successMsg: "TOGETHER — my favourite place to be ♡"
+          },
+          {
+            id: "ws-4",
+            instruction: "Unscramble how long I want to keep choosing you.",
+            scrambled: "REVERFO",
+            answer: "FOREVER",
+            hint: "Starts with F, ends with R, means always.",
+            successMsg: "FOREVER and a little bit more ♡"
+          },
+          {
+            id: "ws-5",
+            instruction: "Unscramble this sweet word for you.",
+            scrambled: "YALSWA",
+            answer: "ALWAYS",
+            hint: "Not just sometimes — every single day.",
+            successMsg: "ALWAYS yours, baby ♡"
+          },
+          {
+            id: "ws-6",
+            instruction: "Unscramble what I want to steal from you on tired days.",
+            scrambled: "DLUCDE",
+            answer: "CUDDLE",
+            hint: "A warm, cozy hug that lasts a little longer.",
+            successMsg: "CUDDLE unlocked! Saving one for you ♡"
+          },
+          {
+            id: "ws-7",
+            instruction: "Unscramble what you are to me.",
+            scrambled: "MATEULSO",
+            answer: "SOULMATE",
+            hint: "Two hearts that just fit.",
+            successMsg: "SOULMATE — through and through ♡"
+          },
+          {
+            id: "ws-8",
+            instruction: "Unscramble what our everyday commute was on.",
+            scrambled: "SUB",
+            answer: "BUS",
+            hint: "Three letters — our college rides together.",
+            successMsg: "BUS! Best part of the college commute ♡"
+          }
+        ]
+      },
+
+      secret_code: {
+        label: "Secret Code",
+        title: "Decode my little clue",
+        subtitle: "A tiny secret message just for you.",
+        challenges: [
+          {
+            id: "sc-1",
+            instruction: "Read the first letter of each word to reveal the secret word:",
+            codeDisplay: "Little • Unspoken • Dreams • Ours",
+            answer: "LUDO",
+            hint: "The game we used to play when we were friends.",
+            successMsg: "LUDO! You cracked the secret acrostic ♡"
+          },
+          {
+            id: "sc-2",
+            instruction: "Decode the numbers (A=1, B=2, C=3 ... Z=26):",
+            codeDisplay: "12 - 15 - 22 - 5",
+            answer: "LOVE",
+            hint: "12=L, 15=O, 22=V, 5=E.",
+            successMsg: "LOVE — simple, true, and all yours ♡"
+          },
+          {
+            id: "sc-3",
+            instruction: "Read this reversed word backwards to decode it:",
+            codeDisplay: "E - M - O - H",
+            answer: "HOME",
+            hint: "Read the letters from right to left — where my heart feels safe!",
+            successMsg: "HOME — because that's what you are to me ♡"
+          },
+          {
+            id: "sc-4",
+            instruction: "Combine the emojis to guess our everyday memory:",
+            codeDisplay: "🎓 + 🚌",
+            answer: "COLLEGE BUS",
+            hint: "Two words: where we travelled together every day.",
+            successMsg: "COLLEGE BUS! Still one of my favourite memories ♡"
+          },
+          {
+            id: "sc-5",
+            instruction: "Read the first letter of each word to decode the message:",
+            codeDisplay: "You • Only • Understand",
+            answer: "YOU",
+            hint: "Three letters — my favourite person.",
+            successMsg: "YOU! Always you ♡"
+          },
+          {
+            id: "sc-6",
+            instruction: "Decode the numbers (A=1, B=2 ... Z=26):",
+            codeDisplay: "8 - 21 - 7 - 19",
+            answer: "HUGS",
+            hint: "8=H, 21=U, 7=G, 19=S.",
+            successMsg: "HUGS! Sending you a tight one right now ♡"
+          },
+          {
+            id: "sc-7",
+            instruction: "Guess the one-word riddle:",
+            codeDisplay: "I have no voice, yet I make you smile on a screen. What am I?",
+            answer: "TEXT",
+            hint: "Four letters — a sweet message from me.",
+            successMsg: "TEXT! Even a tiny 'hi' from you makes my day ♡"
+          },
+          {
+            id: "sc-8",
+            instruction: "Read the first letter of each word:",
+            codeDisplay: "Memories • Inside • Shared • Smiles",
+            answer: "MISS",
+            hint: "What I do the second you're away.",
+            successMsg: "MISS — I miss you more than I say ♡"
+          }
+        ]
+      },
+
+      missing_words: {
+        label: "Missing Words",
+        title: "Complete the thought",
+        subtitle: "Pick the word that completes our little line.",
+        challenges: [
+          {
+            id: "mw-1",
+            instruction: "Tap the missing word to complete the memory:",
+            before: "Before we were anything else, we used to laugh over games of ",
+            after: " as friends.",
+            options: ["Ludo", "Poker", "Bowling", "Golf"],
+            answer: "Ludo",
+            hint: "Our favourite dice-rolling game.",
+            successMsg: "Ludo! The sweetest beginning ♡"
+          },
+          {
+            id: "mw-2",
+            instruction: "Tap the missing word to complete our inside joke:",
+            before: "No matter how grown-up we act, we still ",
+            after: " each other every chance we get.",
+            options: ["rickroll", "ignore", "lecture", "race"],
+            answer: "rickroll",
+            hint: "Our favourite internet prank.",
+            successMsg: "Never gonna give you up! ♡"
+          },
+          {
+            id: "mw-3",
+            instruction: "Tap the missing word to complete our commute memory:",
+            before: "Even an ordinary ",
+            after: " ride felt special when we sat together.",
+            options: ["college bus", "submarine", "rollercoaster", "tractor"],
+            answer: "college bus",
+            hint: "How we travelled together on campus days.",
+            successMsg: "Every college bus ride became a memory ♡"
+          },
+          {
+            id: "mw-4",
+            instruction: "Tap the missing word about our playful teasing:",
+            before: "One thing we will never stop teasing each other about is our ",
+            after: ".",
+            options: ["height difference", "shoe size", "handwriting", "alarm clock"],
+            answer: "height difference",
+            hint: "Something we joke about whenever we stand next to each other.",
+            successMsg: "Hehe, never stopping that teasing ♡"
+          },
+          {
+            id: "mw-5",
+            instruction: "Tap the missing word to complete the romantic line:",
+            before: "Distance means nothing when you mean ",
+            after: ".",
+            options: ["everything", "something", "nothing", "maybe"],
+            answer: "everything",
+            hint: "Look at the subtitle of this whole website!",
+            successMsg: "You really do mean everything ♡"
+          },
+          {
+            id: "mw-6",
+            instruction: "Tap the missing word:",
+            before: "Even on our busiest days, my heart always finds its way back ",
+            after: " you.",
+            options: ["to", "away from", "past", "around"],
+            answer: "to",
+            hint: "Short, sweet, and straight to you.",
+            successMsg: "Always back to you ♡"
+          },
+          {
+            id: "mw-7",
+            instruction: "Tap the missing word:",
+            before: "My favourite kind of peace is just sitting beside you in ",
+            after: ".",
+            options: ["silence", "traffic", "meetings", "exams"],
+            answer: "silence",
+            hint: "When no words are even needed.",
+            successMsg: "Comfortable silence with you is magic ♡"
+          },
+          {
+            id: "mw-8",
+            instruction: "Tap the missing word:",
+            before: "Out of all the stories in the world, ours is my ",
+            after: ".",
+            options: ["favourite", "longest", "loudest", "strangest"],
+            answer: "favourite",
+            hint: "The one I'd pick every single time.",
+            successMsg: "My absolute favourite story ♡"
+          }
+        ]
+      },
+
+      memory_match: {
+        label: "Memory Match",
+        title: "Match our little pieces",
+        subtitle: "Flip two cards at a time to pair up our moments.",
+        challenges: [
+          {
+            id: "mm-1",
+            instruction: "Find all 4 matching pairs from our story!",
+            pairs: [
+              { emoji: "🎲", label: "Ludo" },
+              { emoji: "🚌", label: "College Bus" },
+              { emoji: "🎵", label: "Rickroll" },
+              { emoji: "📏", label: "Height Tease" }
+            ],
+            hint: "Take your time — each card has an exact twin waiting!",
+            successMsg: "Every memory paired up, just like us ♡"
+          },
+          {
+            id: "mm-2",
+            instruction: "Match all 4 cozy love pairs!",
+            pairs: [
+              { emoji: "🫂", label: "Warm Hug" },
+              { emoji: "💌", label: "Love Note" },
+              { emoji: "🌙", label: "Late Night" },
+              { emoji: "💖", label: "Always Us" }
+            ],
+            hint: "Flip gently — there's no timer or rush!",
+            successMsg: "All 4 pairs matched with love ♡"
+          },
+          {
+            id: "mm-3",
+            instruction: "Pair up 4 pieces of our everyday moments!",
+            pairs: [
+              { emoji: "😂", label: "Inside Joke" },
+              { emoji: "📱", label: "Sweet Text" },
+              { emoji: "🌹", label: "For You" },
+              { emoji: "✨", label: "Little Spark" }
+            ],
+            hint: "Remember where each emoji popped up!",
+            successMsg: "You matched every little spark ♡"
+          },
+          {
+            id: "mm-4",
+            instruction: "Match our 4 favourite feelings!",
+            pairs: [
+              { emoji: "🏡", label: "Safe Home" },
+              { emoji: "🫶", label: "Hold Hands" },
+              { emoji: "😘", label: "Sweet Kiss" },
+              { emoji: "💞", label: "Two Hearts" }
+            ],
+            hint: "Two of each — you've got this, love!",
+            successMsg: "All paired up! ♡"
+          },
+          {
+            id: "mm-5",
+            instruction: "Match the 4 clues from our journey!",
+            pairs: [
+              { emoji: "🎲", label: "Friends First" },
+              { emoji: "🚌", label: "Bus Seats" },
+              { emoji: "🎶", label: "Prank Song" },
+              { emoji: "🤭", label: "Silly Tease" }
+            ],
+            hint: "Our favourite memories hiding in plain sight.",
+            successMsg: "Every piece of our journey found ♡"
+          }
+        ]
+      },
+
+      arrange_us: {
+        label: "Arrange Us",
+        title: "Put us together",
+        subtitle: "Arrange the words into a sentence from my heart.",
+        challenges: [
+          {
+            id: "au-1",
+            instruction: "Tap a word then tap where it belongs (or drag) to form the sentence:",
+            words: ["Every", "little", "piece", "of", "my", "day", "feels", "better", "with", "you."],
+            correctSentence: "Every little piece of my day feels better with you.",
+            hint: "Starts with 'Every little piece...' and ends with '...with you.'",
+            successMsg: "Every single word in its right place ♡"
+          },
+          {
+            id: "au-2",
+            instruction: "Put our little memory sentence in order:",
+            words: ["From", "Ludo", "games", "to", "college", "bus", "rides,", "I", "choose", "you."],
+            correctSentence: "From Ludo games to college bus rides, I choose you.",
+            hint: "Starts with 'From Ludo games...' and ends with '...I choose you.'",
+            successMsg: "From then till now, always choosing you ♡"
+          },
+          {
+            id: "au-3",
+            instruction: "Arrange the words into a sweet promise:",
+            words: ["Distance", "means", "nothing", "when", "you", "mean", "everything", "to", "me."],
+            correctSentence: "Distance means nothing when you mean everything to me.",
+            hint: "Starts with 'Distance means nothing...'",
+            successMsg: "Nothing can shrink what we have ♡"
+          },
+          {
+            id: "au-4",
+            instruction: "Arrange these words about our inside jokes:",
+            words: ["Even", "your", "silly", "pranks", "make", "me", "fall", "harder."],
+            correctSentence: "Even your silly pranks make me fall harder.",
+            hint: "Starts with 'Even your silly pranks...'",
+            successMsg: "Yes, even the Rickrolls! ♡"
+          },
+          {
+            id: "au-5",
+            instruction: "Put this gentle reminder in order:",
+            words: ["You", "are", "my", "favourite", "place", "to", "rest."],
+            correctSentence: "You are my favourite place to rest.",
+            hint: "Starts with 'You are my...'",
+            successMsg: "My safest, softest place ♡"
+          },
+          {
+            id: "au-6",
+            instruction: "Arrange the words to reveal a quiet truth:",
+            words: ["Ordinary", "days", "turn", "magical", "with", "you", "around."],
+            correctSentence: "Ordinary days turn magical with you around.",
+            hint: "Starts with 'Ordinary days...'",
+            successMsg: "You make every ordinary day glow ♡"
+          },
+          {
+            id: "au-7",
+            instruction: "Arrange our teasing reminder:",
+            words: ["No", "height", "difference", "can", "stop", "my", "hugs."],
+            correctSentence: "No height difference can stop my hugs.",
+            hint: "Starts with 'No height difference...'",
+            successMsg: "Never ever! Tight hugs always ♡"
+          },
+          {
+            id: "au-8",
+            instruction: "Put this last sweet vow in order:",
+            words: ["I", "would", "choose", "you", "in", "every", "lifetime."],
+            correctSentence: "I would choose you in every lifetime.",
+            hint: "Starts with 'I would choose you...'",
+            successMsg: "In every single lifetime ♡"
+          }
+        ]
+      }
+    };
+
+    const QUEST_PREV_TYPES_KEY = "lfy_quest_prev_types_v1";
+    const QUEST_RECENT_IDS_KEY = "lfy_quest_recent_ids_v1";
+
+    function safeReadLS(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function safeWriteLS(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (_) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateQuestSession() {
+      const allTypes = Object.keys(QUEST_GAME_BANK);
+      const prevCombo = String(safeReadLS(QUEST_PREV_TYPES_KEY, ""));
+      const recentRaw = safeReadLS(QUEST_RECENT_IDS_KEY, []);
+      const recentIds = Array.isArray(recentRaw) ? recentRaw : [];
+
+      let chosenTypes = [];
+      let comboKey = "";
+      for (let attempt = 0; attempt < 25; attempt++) {
+        chosenTypes = shuffleArray(allTypes).slice(0, 3);
+        comboKey = [...chosenTypes].sort().join(",");
+        if (comboKey !== prevCombo) break;
+      }
+
+      const usedIdsInSession = new Set();
+      const levels = chosenTypes.map((typeKey) => {
+        const bank = QUEST_GAME_BANK[typeKey];
+        const freshPool = bank.challenges.filter((c) => !recentIds.includes(c.id) && !usedIdsInSession.has(c.id));
+        const fallbackPool = bank.challenges.filter((c) => !usedIdsInSession.has(c.id));
+        const pool = freshPool.length > 0 ? freshPool : fallbackPool;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        usedIdsInSession.add(pick.id);
+        return { typeKey, bank, challenge: pick };
+      });
+
+      const updatedRecent = [...recentIds.filter((id) => !usedIdsInSession.has(id)), ...usedIdsInSession].slice(-12);
+      safeWriteLS(QUEST_PREV_TYPES_KEY, comboKey);
+      safeWriteLS(QUEST_RECENT_IDS_KEY, updatedRecent);
+      return levels;
+    }
+
     (function initLittleUsQuest() {
       const root = document.getElementById("questRoot");
       if (!root) return;
 
       const state = {
-        screen: "intro", // "intro" | "level1" | "level2" | "level3" | "final"
-        l1Index: 0,
-        l2Index: 0,
-        l2Tiles: [],
-        l2Selected: null,
-        l2HintVisible: false,
-        l3Tiles: [],
-        l3Selected: null,
+        screen: "intro", // "intro" | "playing" | "final"
+        levels: generateQuestSession(),
+        levelIdx: 0,
+        hintVisible: false,
+        feedback: "",
+        lockedTransition: false,
         envelopeOpened: false,
-        lockedTransition: false
+        // Per-level interactive state
+        tiles: [],
+        selectedTile: null,
+        missingSelected: null,
+        matchCards: [],
+        matchFlipped: [],
+        matchMatched: new Set()
       };
 
-      function shuffleDifferent(items, forbiddenJoined) {
-        let arr = [...items];
-        for (let tries = 0; tries < 15; tries++) {
-          for (let i = arr.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [arr[i], arr[j]] = [arr[j], arr[i]];
+      function initCurrentLevelState() {
+        const current = state.levels[state.levelIdx];
+        state.hintVisible = false;
+        state.feedback = "";
+        state.selectedTile = null;
+        state.missingSelected = null;
+        state.matchFlipped = [];
+        state.matchMatched = new Set();
+
+        if (current.typeKey === "word_scramble") {
+          state.tiles = current.challenge.scrambled.split("");
+        } else if (current.typeKey === "arrange_us") {
+          let arr = shuffleArray(current.challenge.words);
+          for (let t = 0; t < 10 && arr.join(" ") === current.challenge.correctSentence; t++) {
+            arr = shuffleArray(current.challenge.words);
           }
-          if (arr.join(" ") !== forbiddenJoined) break;
+          state.tiles = arr;
+        } else if (current.typeKey === "memory_match") {
+          const deck = [];
+          current.challenge.pairs.forEach((p, pairIdx) => {
+            deck.push({ pairIdx, emoji: p.emoji, label: p.label });
+            deck.push({ pairIdx, emoji: p.emoji, label: p.label });
+          });
+          state.matchCards = shuffleArray(deck);
         }
-        return arr;
       }
 
-      function setupLevel2Challenge(idx) {
-        state.l2Index = idx;
-        state.l2Tiles = QUEST_DATA.level2.challenges[idx].scrambled.split("");
-        state.l2Selected = null;
-        state.l2HintVisible = false;
-      }
-
-      function setupLevel3() {
-        state.l3Tiles = shuffleDifferent(QUEST_DATA.level3.words, QUEST_DATA.level3.correctSentence);
-        state.l3Selected = null;
+      function advanceLevel() {
+        state.lockedTransition = false;
+        if (state.levelIdx < state.levels.length - 1) {
+          state.levelIdx++;
+          initCurrentLevelState();
+        } else {
+          state.screen = "final";
+          state.envelopeOpened = false;
+          trackStat("puzzles");
+        }
+        render();
       }
 
       function renderProgressBar(levelNum) {
@@ -2433,54 +3038,45 @@ Yours, always. ♡`
         `;
       }
 
-      function attachTileInteractions(container, tilesArr, selectedKey, isWordMode) {
+      function attachTileInteractions(container, tilesArr, isWordMode) {
         let dragSrcIdx = null;
         const buttons = [...container.querySelectorAll(".quest-tile")];
-
         buttons.forEach((btn, idx) => {
           btn.setAttribute("draggable", "true");
-
           btn.addEventListener("dragstart", (e) => {
             dragSrcIdx = idx;
             btn.classList.add("dragging-tile");
             if (e.dataTransfer) e.dataTransfer.effectAllowed = "move";
           });
-
           btn.addEventListener("dragend", () => {
             btn.classList.remove("dragging-tile");
             dragSrcIdx = null;
           });
-
-          btn.addEventListener("dragover", (e) => {
-            e.preventDefault();
-          });
-
+          btn.addEventListener("dragover", (e) => e.preventDefault());
           btn.addEventListener("drop", (e) => {
             e.preventDefault();
             if (dragSrcIdx === null || dragSrcIdx === idx) return;
             const moved = tilesArr.splice(dragSrcIdx, 1)[0];
             tilesArr.splice(idx, 0, moved);
-            state[selectedKey] = null;
+            state.selectedTile = null;
             render();
           });
-
           btn.addEventListener("click", () => {
             if (state.lockedTransition) return;
-            const sel = state[selectedKey];
-            if (sel === null) {
-              state[selectedKey] = idx;
+            if (state.selectedTile === null) {
+              state.selectedTile = idx;
               render();
-            } else if (sel === idx) {
-              state[selectedKey] = null;
+            } else if (state.selectedTile === idx) {
+              state.selectedTile = null;
               render();
             } else {
               if (isWordMode) {
-                const moved = tilesArr.splice(sel, 1)[0];
+                const moved = tilesArr.splice(state.selectedTile, 1)[0];
                 tilesArr.splice(idx, 0, moved);
               } else {
-                [tilesArr[sel], tilesArr[idx]] = [tilesArr[idx], tilesArr[sel]];
+                [tilesArr[state.selectedTile], tilesArr[idx]] = [tilesArr[idx], tilesArr[state.selectedTile]];
               }
-              state[selectedKey] = null;
+              state.selectedTile = null;
               render();
             }
           });
@@ -2492,185 +3088,288 @@ Yours, always. ♡`
           root.innerHTML = `
             <div class="quest-card">
               <div class="quest-badge-pill">THE LITTLE US QUEST ♡</div>
-              <h2 class="quest-title">${escapeHtml(QUEST_DATA.intro.title)}</h2>
-              <p class="quest-subtitle">${escapeHtml(QUEST_DATA.intro.subtitle)}</p>
-              <div class="quest-intro-copy">${escapeHtml(QUEST_DATA.intro.body)}</div>
+              <h2 class="quest-title">${escapeHtml(QUEST_COPY.intro.title)}</h2>
+              <p class="quest-subtitle">${escapeHtml(QUEST_COPY.intro.subtitle)}</p>
+              <div class="quest-intro-copy">${escapeHtml(QUEST_COPY.intro.body)}</div>
               <button class="quest-btn" id="questStartBtn" type="button">Start Game ♡</button>
             </div>
           `;
           document.getElementById("questStartBtn").addEventListener("click", () => {
-            state.screen = "level1";
-            state.l1Index = 0;
+            state.screen = "playing";
+            state.levelIdx = 0;
+            initCurrentLevelState();
             render();
           });
           return;
         }
 
-        if (state.screen === "level1") {
-          const q = QUEST_DATA.level1.questions[state.l1Index];
-          root.innerHTML = `
-            <div class="quest-card">
-              ${renderProgressBar(1)}
-              <div class="quest-badge-pill">MEMORY LANE • QUESTION ${state.l1Index + 1} OF ${QUEST_DATA.level1.questions.length}</div>
-              <h2 class="quest-title">${escapeHtml(QUEST_DATA.level1.title)}</h2>
-              <p class="quest-subtitle">${escapeHtml(QUEST_DATA.level1.subtitle)}</p>
-              <p class="mc-question">${escapeHtml(q.question)}</p>
-              <div class="mc-options">
-                ${q.options.map((opt, idx) => `<button class="mc-option" data-opt="${idx}" type="button">${escapeHtml(opt)}</button>`).join("")}
-              </div>
-              <div class="quest-feedback" id="l1Feedback"></div>
-            </div>
+        if (state.screen === "playing") {
+          const { typeKey, bank, challenge } = state.levels[state.levelIdx];
+          const headerHtml = `
+            ${renderProgressBar(state.levelIdx + 1)}
+            <div class="quest-badge-pill">${escapeHtml(bank.label.toUpperCase())}</div>
+            <h2 class="quest-title">${escapeHtml(bank.title)}</h2>
+            <p class="quest-subtitle">${escapeHtml(bank.subtitle)}</p>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin:0 0 10px;">${escapeHtml(challenge.instruction)}</p>
           `;
 
-          const feedbackEl = document.getElementById("l1Feedback");
-          root.querySelectorAll(".mc-option").forEach((btn) => {
-            btn.addEventListener("click", () => {
+          if (typeKey === "memory_quiz") {
+            root.innerHTML = `
+              <div class="quest-card">
+                ${headerHtml}
+                <p class="mc-question">${escapeHtml(challenge.question)}</p>
+                <div class="mc-options">
+                  ${challenge.options.map((opt, idx) => `<button class="mc-option" data-opt="${idx}" type="button">${escapeHtml(opt)}</button>`).join("")}
+                </div>
+                <div class="quest-actions">
+                  <button class="quest-btn soft" id="qHintBtn" type="button">Hint ✨</button>
+                </div>
+                <div class="quest-hint-box${state.hintVisible ? " show" : ""}" id="qHintBox">💡 Hint: ${escapeHtml(challenge.hint)}</div>
+                <div class="quest-feedback" id="qFeedback">${escapeHtml(state.feedback)}</div>
+              </div>
+            `;
+            document.getElementById("qHintBtn").addEventListener("click", () => {
+              state.hintVisible = !state.hintVisible;
+              document.getElementById("qHintBox").classList.toggle("show", state.hintVisible);
+            });
+            const fb = document.getElementById("qFeedback");
+            root.querySelectorAll(".mc-option").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                if (state.lockedTransition) return;
+                if (Number(btn.dataset.opt) === challenge.correctIndex) {
+                  state.lockedTransition = true;
+                  btn.classList.add("correct");
+                  fb.textContent = challenge.successMsg;
+                  const r = btn.getBoundingClientRect();
+                  spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, 14);
+                  spawnFallingHearts(10);
+                  setTimeout(advanceLevel, 950);
+                } else {
+                  btn.classList.remove("gentle-shake");
+                  void btn.offsetWidth;
+                  btn.classList.add("gentle-shake");
+                  fb.textContent = "Hehe, try again, love! ♡";
+                }
+              });
+            });
+            return;
+          }
+
+          if (typeKey === "word_scramble" || typeKey === "arrange_us") {
+            const isWordMode = typeKey === "arrange_us";
+            root.innerHTML = `
+              <div class="quest-card">
+                ${headerHtml}
+                <div class="tiles-tray" id="qTilesTray">
+                  ${state.tiles.map((t, idx) => `<button type="button" class="quest-tile${isWordMode ? " word-mode" : ""}${state.selectedTile === idx ? " selected" : ""}">${escapeHtml(t)}</button>`).join("")}
+                </div>
+                <div class="quest-actions">
+                  <button class="quest-btn" id="qCheckBtn" type="button">Check Answer ♡</button>
+                  <button class="quest-btn soft" id="qResetBtn" type="button">${isWordMode ? "Reset" : "Reset Letters"}</button>
+                  <button class="quest-btn soft" id="qHintBtn" type="button">Hint ✨</button>
+                </div>
+                <div class="quest-hint-box${state.hintVisible ? " show" : ""}" id="qHintBox">💡 Hint: ${escapeHtml(challenge.hint)}</div>
+                <div class="quest-feedback" id="qFeedback">${escapeHtml(state.feedback)}</div>
+              </div>
+            `;
+            attachTileInteractions(document.getElementById("qTilesTray"), state.tiles, isWordMode);
+            document.getElementById("qResetBtn").addEventListener("click", () => {
               if (state.lockedTransition) return;
-              const chosen = Number(btn.dataset.opt);
-              if (chosen === q.correctIndex) {
+              initCurrentLevelState();
+              render();
+            });
+            document.getElementById("qHintBtn").addEventListener("click", () => {
+              state.hintVisible = !state.hintVisible;
+              document.getElementById("qHintBox").classList.toggle("show", state.hintVisible);
+            });
+            document.getElementById("qCheckBtn").addEventListener("click", () => {
+              if (state.lockedTransition) return;
+              const guess = isWordMode ? state.tiles.join(" ") : state.tiles.join("");
+              const target = isWordMode ? challenge.correctSentence : challenge.answer;
+              const fb = document.getElementById("qFeedback");
+              if (guess === target) {
                 state.lockedTransition = true;
-                btn.classList.add("correct");
-                feedbackEl.textContent = q.successMsg;
-                const r = btn.getBoundingClientRect();
-                spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, 14);
-                spawnFallingHearts(8);
-                setTimeout(() => {
-                  state.lockedTransition = false;
-                  if (state.l1Index < QUEST_DATA.level1.questions.length - 1) {
-                    state.l1Index++;
-                  } else {
-                    state.screen = "level2";
-                    setupLevel2Challenge(0);
-                  }
-                  render();
-                }, 950);
+                fb.textContent = challenge.successMsg;
+                spawnFallingHearts(14);
+                setTimeout(advanceLevel, 950);
               } else {
-                btn.classList.remove("gentle-shake");
-                void btn.offsetWidth;
-                btn.classList.add("gentle-shake");
-                feedbackEl.textContent = "Hehe, try again, love! ♡";
+                fb.textContent = "Almost there, love! Try swapping a couple pieces ♡";
               }
             });
-          });
-          return;
-        }
+            return;
+          }
 
-        if (state.screen === "level2") {
-          const ch = QUEST_DATA.level2.challenges[state.l2Index];
-          root.innerHTML = `
-            <div class="quest-card">
-              ${renderProgressBar(2)}
-              <div class="quest-badge-pill">WORD SCRAMBLE • ${state.l2Index + 1} OF ${QUEST_DATA.level2.challenges.length}</div>
-              <h2 class="quest-title">${escapeHtml(QUEST_DATA.level2.title)}</h2>
-              <p class="quest-subtitle">${escapeHtml(QUEST_DATA.level2.subtitle)}</p>
-              <p style="font-size:0.86rem; color:var(--text-muted); margin:0;">Tap two letters to swap them, or drag &amp; drop to rearrange:</p>
-              <div class="tiles-tray" id="l2Tray">
-                ${state.l2Tiles.map((chLetter, idx) => `<button type="button" class="quest-tile${state.l2Selected === idx ? " selected" : ""}">${escapeHtml(chLetter)}</button>`).join("")}
+          if (typeKey === "secret_code") {
+            root.innerHTML = `
+              <div class="quest-card">
+                ${headerHtml}
+                <div class="secret-code-box">${escapeHtml(challenge.codeDisplay)}</div>
+                <input class="secret-code-input" id="qCodeInput" type="text" placeholder="Type your decoded answer..." autocomplete="off" />
+                <div class="quest-actions">
+                  <button class="quest-btn" id="qCheckBtn" type="button">Check Answer ♡</button>
+                  <button class="quest-btn soft" id="qHintBtn" type="button">Hint ✨</button>
+                </div>
+                <div class="quest-hint-box${state.hintVisible ? " show" : ""}" id="qHintBox">💡 Hint: ${escapeHtml(challenge.hint)}</div>
+                <div class="quest-feedback" id="qFeedback">${escapeHtml(state.feedback)}</div>
               </div>
-              <div class="quest-actions">
-                <button class="quest-btn" id="l2CheckBtn" type="button">Check Answer ♡</button>
-                <button class="quest-btn soft" id="l2ResetBtn" type="button">Reset Letters</button>
-                <button class="quest-btn soft" id="l2HintBtn" type="button">Hint ✨</button>
+            `;
+            const input = document.getElementById("qCodeInput");
+            const fb = document.getElementById("qFeedback");
+            const checkCode = () => {
+              if (state.lockedTransition) return;
+              const guess = input.value.trim().toUpperCase();
+              if (guess === challenge.answer.toUpperCase()) {
+                state.lockedTransition = true;
+                fb.textContent = challenge.successMsg;
+                spawnFallingHearts(12);
+                setTimeout(advanceLevel, 950);
+              } else {
+                fb.textContent = "Hehe, not quite that — peek at the hint if you'd like! ♡";
+              }
+            };
+            document.getElementById("qCheckBtn").addEventListener("click", checkCode);
+            input.addEventListener("keydown", (e) => { if (e.key === "Enter") checkCode(); });
+            document.getElementById("qHintBtn").addEventListener("click", () => {
+              state.hintVisible = !state.hintVisible;
+              document.getElementById("qHintBox").classList.toggle("show", state.hintVisible);
+            });
+            return;
+          }
+
+          if (typeKey === "missing_words") {
+            root.innerHTML = `
+              <div class="quest-card">
+                ${headerHtml}
+                <div class="missing-sentence">
+                  ${escapeHtml(challenge.before)}<span class="missing-blank-pill">${escapeHtml(state.missingSelected || "______")}</span>${escapeHtml(challenge.after)}
+                </div>
+                <div class="mc-options">
+                  ${challenge.options.map((opt) => `<button class="mc-option${state.missingSelected === opt ? " correct" : ""}" data-word="${escapeHtml(opt)}" type="button">${escapeHtml(opt)}</button>`).join("")}
+                </div>
+                <div class="quest-actions">
+                  <button class="quest-btn" id="qCheckBtn" type="button">Check Answer ♡</button>
+                  <button class="quest-btn soft" id="qHintBtn" type="button">Hint ✨</button>
+                </div>
+                <div class="quest-hint-box${state.hintVisible ? " show" : ""}" id="qHintBox">💡 Hint: ${escapeHtml(challenge.hint)}</div>
+                <div class="quest-feedback" id="qFeedback">${escapeHtml(state.feedback)}</div>
               </div>
-              <div class="quest-hint-box${state.l2HintVisible ? " show" : ""}" id="l2HintBox">💡 Hint: ${escapeHtml(ch.hint)}</div>
-              <div class="quest-feedback" id="l2Feedback"></div>
-            </div>
-          `;
+            `;
+            root.querySelectorAll(".mc-option").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                if (state.lockedTransition) return;
+                state.missingSelected = btn.dataset.word;
+                state.feedback = "";
+                render();
+              });
+            });
+            document.getElementById("qHintBtn").addEventListener("click", () => {
+              state.hintVisible = !state.hintVisible;
+              document.getElementById("qHintBox").classList.toggle("show", state.hintVisible);
+            });
+            document.getElementById("qCheckBtn").addEventListener("click", () => {
+              if (state.lockedTransition) return;
+              const fb = document.getElementById("qFeedback");
+              if (!state.missingSelected) {
+                fb.textContent = "Tap one of the words above first, love ♡";
+                return;
+              }
+              if (state.missingSelected === challenge.answer) {
+                state.lockedTransition = true;
+                fb.textContent = challenge.successMsg;
+                spawnFallingHearts(12);
+                setTimeout(advanceLevel, 950);
+              } else {
+                fb.textContent = "Hehe, try another word, pookie! ♡";
+              }
+            });
+            return;
+          }
 
-          attachTileInteractions(document.getElementById("l2Tray"), state.l2Tiles, "l2Selected", false);
-          const feedbackEl = document.getElementById("l2Feedback");
+          if (typeKey === "memory_match") {
+            root.innerHTML = `
+              <div class="quest-card">
+                ${headerHtml}
+                <div class="match-grid" id="qMatchGrid">
+                  ${state.matchCards.map((c, idx) => {
+                    const isMatched = state.matchMatched.has(c.pairIdx);
+                    const isFlipped = isMatched || state.matchFlipped.includes(idx);
+                    return `
+                      <button type="button" class="match-card${isMatched ? " matched" : isFlipped ? " flipped" : ""}" data-idx="${idx}">
+                        ${isFlipped
+                          ? `<span class="match-card-emoji">${c.emoji}</span><span class="match-card-label">${escapeHtml(c.label)}</span>`
+                          : `<span class="match-card-emoji">💌</span>`}
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+                <div class="quest-actions">
+                  <button class="quest-btn soft" id="qResetBtn" type="button">Shuffle Cards</button>
+                  <button class="quest-btn soft" id="qHintBtn" type="button">Hint ✨</button>
+                </div>
+                <div class="quest-hint-box${state.hintVisible ? " show" : ""}" id="qHintBox">💡 Hint: ${escapeHtml(challenge.hint)}</div>
+                <div class="quest-feedback" id="qFeedback">${escapeHtml(state.feedback)}</div>
+              </div>
+            `;
+            document.getElementById("qResetBtn").addEventListener("click", () => {
+              if (state.lockedTransition) return;
+              initCurrentLevelState();
+              render();
+            });
+            document.getElementById("qHintBtn").addEventListener("click", () => {
+              state.hintVisible = !state.hintVisible;
+              document.getElementById("qHintBox").classList.toggle("show", state.hintVisible);
+            });
+            const fb = document.getElementById("qFeedback");
+            root.querySelectorAll(".match-card").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                if (state.lockedTransition) return;
+                const idx = Number(btn.dataset.idx);
+                const card = state.matchCards[idx];
+                if (state.matchMatched.has(card.pairIdx) || state.matchFlipped.includes(idx)) return;
 
-          document.getElementById("l2ResetBtn").addEventListener("click", () => {
-            if (state.lockedTransition) return;
-            state.l2Tiles = ch.scrambled.split("");
-            state.l2Selected = null;
-            render();
-          });
+                state.matchFlipped.push(idx);
+                render();
 
-          document.getElementById("l2HintBtn").addEventListener("click", () => {
-            state.l2HintVisible = !state.l2HintVisible;
-            document.getElementById("l2HintBox").classList.toggle("show", state.l2HintVisible);
-          });
-
-          document.getElementById("l2CheckBtn").addEventListener("click", () => {
-            if (state.lockedTransition) return;
-            const guess = state.l2Tiles.join("");
-            if (guess === ch.answer) {
-              state.lockedTransition = true;
-              feedbackEl.textContent = `Yay! "${ch.answer}" — you got it, love! ♡`;
-              spawnFallingHearts(10);
-              setTimeout(() => {
-                state.lockedTransition = false;
-                if (state.l2Index < QUEST_DATA.level2.challenges.length - 1) {
-                  setupLevel2Challenge(state.l2Index + 1);
-                } else {
-                  state.screen = "level3";
-                  setupLevel3();
+                if (state.matchFlipped.length === 2) {
+                  const [aIdx, bIdx] = state.matchFlipped;
+                  const a = state.matchCards[aIdx];
+                  const b = state.matchCards[bIdx];
+                  if (a.pairIdx === b.pairIdx) {
+                    state.matchMatched.add(a.pairIdx);
+                    state.matchFlipped = [];
+                    spawnFallingHearts(6);
+                    if (state.matchMatched.size === challenge.pairs.length) {
+                      state.lockedTransition = true;
+                      state.feedback = challenge.successMsg;
+                      render();
+                      setTimeout(advanceLevel, 950);
+                    } else {
+                      state.feedback = "Cute match! Keep going ♡";
+                      render();
+                    }
+                  } else {
+                    state.lockedTransition = true;
+                    fb.textContent = "Almost! Try another pair, love ♡";
+                    setTimeout(() => {
+                      state.matchFlipped = [];
+                      state.lockedTransition = false;
+                      state.feedback = "";
+                      render();
+                    }, 700);
+                  }
                 }
-                render();
-              }, 950);
-            } else {
-              feedbackEl.textContent = "Almost there, love! Try swapping a couple letters ♡";
-            }
-          });
-          return;
-        }
-
-        if (state.screen === "level3") {
-          root.innerHTML = `
-            <div class="quest-card">
-              ${renderProgressBar(3)}
-              <div class="quest-badge-pill">PUT US TOGETHER</div>
-              <h2 class="quest-title">${escapeHtml(QUEST_DATA.level3.title)}</h2>
-              <p class="quest-subtitle">${escapeHtml(QUEST_DATA.level3.subtitle)}</p>
-              <p style="font-size:0.86rem; color:var(--text-muted); margin:0;">Tap a word then tap where you want it to move, or drag &amp; drop:</p>
-              <div class="tiles-tray" id="l3Tray">
-                ${state.l3Tiles.map((word, idx) => `<button type="button" class="quest-tile word-mode${state.l3Selected === idx ? " selected" : ""}">${escapeHtml(word)}</button>`).join("")}
-              </div>
-              <div class="quest-actions">
-                <button class="quest-btn" id="l3CheckBtn" type="button">Check Answer ♡</button>
-                <button class="quest-btn soft" id="l3ResetBtn" type="button">Reset</button>
-              </div>
-              <div class="quest-feedback" id="l3Feedback"></div>
-            </div>
-          `;
-
-          attachTileInteractions(document.getElementById("l3Tray"), state.l3Tiles, "l3Selected", true);
-          const feedbackEl = document.getElementById("l3Feedback");
-
-          document.getElementById("l3ResetBtn").addEventListener("click", () => {
-            if (state.lockedTransition) return;
-            setupLevel3();
-            render();
-          });
-
-          document.getElementById("l3CheckBtn").addEventListener("click", () => {
-            if (state.lockedTransition) return;
-            const sentence = state.l3Tiles.join(" ");
-            if (sentence === QUEST_DATA.level3.correctSentence) {
-              state.lockedTransition = true;
-              feedbackEl.textContent = "Every single word in its right place ♡";
-              spawnFallingHearts(24);
-              trackStat("puzzles");
-              setTimeout(() => {
-                state.lockedTransition = false;
-                state.screen = "final";
-                state.envelopeOpened = false;
-                render();
-              }, 900);
-            } else {
-              feedbackEl.textContent = "Not quite yet, baby — read it softly and try rearranging ♡";
-            }
-          });
-          return;
+              });
+            });
+            return;
+          }
         }
 
         if (state.screen === "final") {
           root.innerHTML = `
             <div class="quest-card">
-              <div class="quest-badge-pill">${escapeHtml(QUEST_DATA.final.subheading)}</div>
-              <h2 class="quest-title">${escapeHtml(QUEST_DATA.final.heading)}</h2>
-              <p class="quest-subtitle" style="margin-bottom: 12px;">${escapeHtml(QUEST_DATA.final.message)}</p>
+              <div class="quest-badge-pill">${escapeHtml(QUEST_COPY.final.subheading)}</div>
+              <h2 class="quest-title">${escapeHtml(QUEST_COPY.final.heading)}</h2>
+              <p class="quest-subtitle" style="margin-bottom: 12px;">${escapeHtml(QUEST_COPY.final.message)}</p>
 
               <div class="final-envelope-stage">
                 <div class="final-envelope${state.envelopeOpened ? " opening" : ""}" id="finalEnvelope">
@@ -2681,7 +3380,7 @@ Yours, always. ♡`
                 ${state.envelopeOpened ? "" : `<button class="quest-btn" id="openSurpriseBtn" type="button">Open Your Little Surprise 💌</button>`}
               </div>
 
-              <div class="final-letter-card${state.envelopeOpened ? " show" : ""}" id="finalLetterCard">${escapeHtml(QUEST_DATA.final.letter)}</div>
+              <div class="final-letter-card${state.envelopeOpened ? " show" : ""}" id="finalLetterCard">${escapeHtml(QUEST_COPY.final.letter)}</div>
 
               <div class="quest-actions" style="margin-top: 22px;">
                 <button class="quest-btn soft" id="playAgainBtn" type="button">Play Again ♡</button>
@@ -2708,11 +3407,12 @@ Yours, always. ♡`
           }
 
           document.getElementById("playAgainBtn").addEventListener("click", () => {
-            state.screen = "level1";
-            state.l1Index = 0;
-            state.l2Index = 0;
+            state.levels = generateQuestSession();
+            state.screen = "playing";
+            state.levelIdx = 0;
             state.envelopeOpened = false;
             state.lockedTransition = false;
+            initCurrentLevelState();
             render();
           });
         }
