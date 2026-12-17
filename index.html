@@ -716,158 +716,364 @@
       padding: 0 3px;
     }
 
-    /* Puzzles */
-    .puzzle-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
+    /* The Little Us Quest (Puzzle Section) */
+    .quest-shell {
+      max-width: 680px;
+      margin: 0 auto;
     }
 
-    .puzzle-box {
-      padding: 22px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.54);
-      border: 1px solid rgba(208, 134, 168, 0.32);
-    }
-
-    .puzzle-stage {
-      position: relative;
-      width: 100%;
-      max-width: 560px;
-      height: 360px;
-      margin: 18px auto 0;
-      border-radius: 18px;
-      background: rgba(255, 246, 251, 0.78);
-      border: 1px solid rgba(208, 134, 168, 0.38);
-      overflow: hidden;
-      touch-action: none;
-    }
-
-    .puzzle-divider {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      top: 192px;
-      border-top: 1px dashed rgba(184, 59, 110, 0.28);
-      pointer-events: none;
-    }
-
-    .puzzle-zone-label {
-      position: absolute;
-      left: 14px;
-      top: 10px;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .shape-slot {
-      position: absolute;
-      border-radius: 999px;
-      border: 2px dashed rgba(242, 201, 138, 0.5);
-      background: rgba(255, 255, 255, 0.03);
-      box-shadow: inset 0 0 12px rgba(242, 201, 138, 0.12);
-      transform-origin: center center;
-      transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .shape-slot.heart-slot {
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 1.1rem;
-      color: rgba(242, 201, 138, 0.45);
-    }
-
-    .shape-slot.glow {
-      border-color: #f2c98a;
-      background: rgba(242, 201, 138, 0.16);
-      box-shadow: 0 0 22px rgba(242, 201, 138, 0.55);
-    }
-
-    .shape-slot.filled {
-      border-color: transparent;
-      background: transparent;
-      box-shadow: none;
-    }
-
-    .shape-block {
-      position: absolute;
-      border-radius: 999px;
-      background: linear-gradient(145deg, #ff85b3, #b82962);
-      border: 2px solid rgba(255, 232, 242, 0.78);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), 0 0 12px rgba(232, 107, 156, 0.3);
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-      transform-origin: center center;
-      z-index: 10;
-      transition: box-shadow 0.2s ease;
-    }
-
-    .shape-block.heart-block {
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 1.45rem;
-      background: linear-gradient(145deg, rgba(255, 133, 179, 0.35), rgba(184, 41, 98, 0.55));
-    }
-
-    .shape-block.dragging {
-      cursor: grabbing;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6), 0 0 20px rgba(242, 201, 138, 0.55);
-    }
-
-    .shape-block.snapped {
-      cursor: default;
-      border-color: rgba(242, 201, 138, 0.9);
-      box-shadow: 0 0 18px rgba(242, 201, 138, 0.55);
-      z-index: 5;
-    }
-
-    .secret-unlock {
-      display: none;
-      margin-top: 16px;
-      padding: 18px 20px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, rgba(255, 240, 224, 0.88), rgba(255, 222, 236, 0.88));
-      border: 1px solid rgba(208, 134, 168, 0.5);
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-
-    .secret-unlock.show {
-      display: block;
+    .quest-card {
+      padding: 26px 22px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.84), rgba(241, 158, 210, 0.2));
+      border: 1.5px solid rgba(147, 47, 103, 0.22);
+      box-shadow: 0 14px 36px rgba(147, 47, 103, 0.12);
+      text-align: center;
       animation: fadeSlideIn 0.35s ease;
     }
 
-    /* Word Unscramble */
-    .word-bank, .word-answer {
+    .quest-progress-wrap {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .quest-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #932F67;
+      margin-bottom: 6px;
+    }
+
+    .quest-progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(241, 158, 210, 0.32);
+      overflow: hidden;
+    }
+
+    .quest-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F19ED2, #F075AE, #932F67);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quest-title {
+      margin: 0 0 6px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.45rem, 3.2vw, 1.95rem);
+      color: #932F67;
+    }
+
+    .quest-subtitle {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      color: #7a3e5e;
+    }
+
+    .quest-intro-copy {
+      max-width: 520px;
+      margin: 0 auto 22px;
+      line-height: 1.7;
+      font-size: 0.98rem;
+      color: #5b2240;
+      background: rgba(255, 255, 255, 0.65);
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(241, 158, 210, 0.45);
+    }
+
+    .quest-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #F075AE 0%, #932F67 100%);
+      box-shadow: 0 8px 20px rgba(147, 47, 103, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .quest-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(147, 47, 103, 0.32);
+    }
+
+    .quest-btn.soft {
+      background: rgba(255, 255, 255, 0.85);
+      color: #932F67;
+      border: 1.5px solid rgba(147, 47, 103, 0.28);
+      box-shadow: none;
+    }
+
+    .quest-btn.soft:hover {
+      background: rgba(241, 158, 210, 0.28);
+    }
+
+    .quest-actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
-      min-height: 54px;
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(255, 246, 251, 0.72);
-      border: 1px dashed rgba(208, 134, 168, 0.38);
-      margin: 12px 0;
+      margin-top: 18px;
     }
 
-    .word-tile {
-      padding: 8px 14px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(232, 107, 156, 0.38), rgba(168, 52, 100, 0.52));
-      border: 1px solid rgba(255, 210, 230, 0.45);
-      color: #fff;
-      font-weight: 600;
-      letter-spacing: 0.6px;
+    /* Level 1 Options */
+    .mc-question {
+      margin: 8px 0 18px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.22rem;
+      color: #4a1c34;
+    }
+
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mc-option {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(147, 47, 103, 0.24);
+      background: rgba(255, 255, 255, 0.82);
+      color: #5b2240;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: transform 0.15s ease;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .word-tile:hover {
+    .mc-option:hover {
       transform: translateY(-2px);
+      border-color: #F075AE;
+      background: rgba(241, 158, 210, 0.25);
+    }
+
+    .mc-option.correct {
+      background: linear-gradient(135deg, #F075AE, #932F67);
+      color: #fff;
+      border-color: transparent;
+      animation: popBeat 0.4s ease;
+    }
+
+    .mc-option.gentle-shake {
+      animation: gentleWiggle 0.35s ease;
+      border-color: #F19ED2;
+      background: rgba(241, 158, 210, 0.22);
+    }
+
+    /* Level 2 & 3 Tiles */
+    .tiles-tray {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 14px;
+      border-radius: 18px;
+      background: rgba(255, 248, 252, 0.78);
+      border: 1.5px dashed rgba(147, 47, 103, 0.28);
+      min-height: 76px;
+      margin: 14px 0;
+      touch-action: manipulation;
+    }
+
+    .quest-tile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 46px;
+      height: 48px;
+      padding: 0 14px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #ffffff, #fce3f1);
+      border: 1.5px solid rgba(147, 47, 103, 0.28);
+      color: #932F67;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 5px 12px rgba(147, 47, 103, 0.12);
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .quest-tile.word-mode {
+      font-weight: 600;
+      font-size: 0.94rem;
+      height: 42px;
+      padding: 0 15px;
+    }
+
+    .quest-tile.selected {
+      background: linear-gradient(135deg, #F075AE, #932F67);
+      color: #fff;
+      border-color: #932F67;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 18px rgba(147, 47, 103, 0.28);
+    }
+
+    .quest-tile.dragging-tile {
+      opacity: 0.55;
+      transform: scale(0.96);
+    }
+
+    .quest-feedback {
+      min-height: 26px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #932F67;
+    }
+
+    .quest-hint-box {
+      display: none;
+      margin: 12px auto 0;
+      max-width: 420px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(241, 158, 210, 0.24);
+      border: 1px solid rgba(147, 47, 103, 0.22);
+      color: #6b2048;
+      font-size: 0.88rem;
+    }
+
+    .quest-hint-box.show {
+      display: block;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    /* Final Envelope & Surprise */
+    .quest-badge-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(241, 158, 210, 0.35);
+      border: 1px solid rgba(147, 47, 103, 0.25);
+      color: #932F67;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+
+    .final-envelope-stage {
+      margin: 22px auto 12px;
+      max-width: 460px;
+    }
+
+    .final-envelope {
+      position: relative;
+      width: 260px;
+      height: 165px;
+      margin: 0 auto 18px;
+      border-radius: 14px;
+      background: linear-gradient(155deg, #fce5f1, #f6c4df);
+      border: 2px solid rgba(147, 47, 103, 0.3);
+      box-shadow: 0 14px 32px rgba(147, 47, 103, 0.18);
+      overflow: hidden;
+      transition: transform 0.8s ease, opacity 0.8s ease;
+    }
+
+    .final-envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 92px;
+      background: linear-gradient(180deg, #f3b2d4, #e78fbc);
+      clip-path: polygon(0 0, 50% 95%, 100% 0);
+      transform-origin: top center;
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+
+    .final-envelope-seal {
+      position: absolute;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #F075AE, #932F67);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(147, 47, 103, 0.35);
+      z-index: 4;
+      transition: transform 0.9s ease, opacity 0.7s ease;
+    }
+
+    .final-envelope-letter-peek {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 10px;
+      height: 110px;
+      border-radius: 10px;
+      background: #fdf6ec;
+      border: 1px solid #d9b589;
+      z-index: 2;
+      transform: translateY(35px);
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+
+    .final-envelope.opening .final-envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .final-envelope.opening .final-envelope-seal {
+      transform: translateX(-50%) scale(0.6) translateY(-20px);
+      opacity: 0;
+    }
+
+    .final-envelope.opening .final-envelope-letter-peek {
+      transform: translateY(-28px);
+    }
+
+    .final-letter-card {
+      display: none;
+      margin-top: 16px;
+      padding: 28px 24px;
+      border-radius: 20px;
+      background: var(--parchment-bg);
+      color: var(--parchment-ink);
+      border: 2px solid #d9b589;
+      box-shadow: 0 18px 42px rgba(147, 47, 103, 0.16);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.28rem;
+      line-height: 1.72;
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    .final-letter-card.show {
+      display: block;
+      animation: fadeSlideIn 0.7s ease;
+    }
+
+    @keyframes popBeat {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes gentleWiggle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
     }
 
     /* Little Surprises */
@@ -1077,57 +1283,9 @@
       <div class="revealed-note" id="revealedNote"></div>
     </section>
 
-    <!-- TAB 3: PUZZLE -->
+    <!-- TAB 3: PUZZLE (THE LITTLE US QUEST) -->
     <section id="tab-puzzle" class="tab-section glass-panel">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">🧩 Puzzle</h2>
-          <p class="section-desc">Assemble the hidden shape and unscramble the secret vow.</p>
-        </div>
-      </div>
-
-      <div class="puzzle-grid">
-        <div class="puzzle-box">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-            <div>
-              <h3 style="margin:0; font-family:'Playfair Display', serif; color:#5c1c3c;">Part 1: Put the Pieces Together</h3>
-              <p style="margin:4px 0 0; font-size:0.86rem; color:var(--text-muted);">Drag each scattered block into the glowing slots above to reveal what they form.</p>
-            </div>
-            <div style="display:flex; gap:8px;">
-              <button class="pill-btn" id="scramblePuzzleBtn" type="button">🔀 Scramble</button>
-              <button class="pill-btn primary" id="autoSnapBtn" type="button">✨ Auto-Snap</button>
-            </div>
-          </div>
-
-          <div class="puzzle-stage" id="puzzleStage">
-            <span class="puzzle-zone-label">✨ Drop blocks into the glowing outlines</span>
-            <div class="puzzle-divider"></div>
-          </div>
-
-          <div class="secret-unlock" id="msSecretNote">
-            <strong>💖 Unlocked Love Note:</strong><br />
-            No matter how many miles or moods sit between us, <em>M &amp; S</em> always find their way back into alignment. You are my favorite piece of forever, Shanshi. 💕
-          </div>
-        </div>
-
-        <div class="puzzle-box">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-            <div>
-              <h3 style="margin:0; font-family:'Playfair Display', serif; color:#5c1c3c;">Part 2: Bonus Word Unscramble</h3>
-              <p style="margin:4px 0 0; font-size:0.86rem; color:var(--text-muted);">Tap the words in order to form the secret sentence.</p>
-            </div>
-            <button class="pill-btn" id="resetWordsBtn" type="button">↺ Reset Words</button>
-          </div>
-
-          <div class="word-answer" id="wordAnswer"></div>
-          <div class="word-bank" id="wordBank"></div>
-
-          <div class="secret-unlock" id="wordSecretNote">
-            <strong>🌹 Second Secret Message:</strong><br />
-            “I CHOOSE YOU ALWAYS MY SHANSHI” — Today, tomorrow, in every quiet night and every busy morning. Always yours, your Penguin. 🫂💗
-          </div>
-        </div>
-      </div>
+      <div class="quest-shell" id="questRoot"></div>
     </section>
 
     <!-- TAB 4: LITTLE SURPRISES -->
@@ -2156,212 +2314,412 @@ Forever and Ever. ❤️`
     }
 
     /* ==========================================================
-       7. PUZZLES: SHAPE-BLOCK ASSEMBLY + WORD UNSCRAMBLE
+       7. THE LITTLE US QUEST ♡ (DATA + STATE MACHINE)
        ========================================================== */
-    // Coordinates are percentages of #puzzleStage (560x360) so it scales cleanly on any screen.
-    // Left cluster (4 blocks) forms M (| \ / |), center forms ❤️, right cluster (5 blocks) forms S.
-    const shapeSlotsData = [
-      { id: "m-left",   type: "vbar-tall",  x: 11, y: 14, w: 3.4, h: 33, rot: 0 },
-      { id: "m-diag-l", type: "diag-l",     x: 17, y: 13, w: 3.4, h: 21, rot: -28 },
-      { id: "m-diag-r", type: "diag-r",     x: 23, y: 13, w: 3.4, h: 21, rot: 28 },
-      { id: "m-right",  type: "vbar-tall",  x: 29, y: 14, w: 3.4, h: 33, rot: 0 },
-      { id: "heart",    type: "heart",      x: 45, y: 23, w: 8.5, h: 14, rot: 0 },
-      { id: "s-top",    type: "hbar",       x: 68, y: 14, w: 14,  h: 5.5, rot: 0 },
-      { id: "s-ul",     type: "vbar-short", x: 67, y: 18, w: 3.4, h: 14, rot: 0 },
-      { id: "s-mid",    type: "hbar",       x: 68, y: 29, w: 14,  h: 5.5, rot: 0 },
-      { id: "s-lr",     type: "vbar-short", x: 79, y: 32, w: 3.4, h: 14, rot: 0 },
-      { id: "s-bot",    type: "hbar",       x: 68, y: 42, w: 14,  h: 5.5, rot: 0 }
-    ];
-
-    const puzzleStage = document.getElementById("puzzleStage");
-    const msSecretNote = document.getElementById("msSecretNote");
-    let snappedCount = 0;
-
-    function buildShapePuzzle() {
-      snappedCount = 0;
-      msSecretNote.classList.remove("show");
-      puzzleStage.querySelectorAll(".shape-slot, .shape-block").forEach((el) => el.remove());
-
-      // Create target outline slots in the upper half
-      shapeSlotsData.forEach((s) => {
-        const slot = document.createElement("div");
-        slot.className = `shape-slot${s.type === "heart" ? " heart-slot" : ""}`;
-        slot.dataset.slotId = s.id;
-        slot.dataset.shapeType = s.type;
-        slot.style.left = `${s.x}%`;
-        slot.style.top = `${s.y}%`;
-        slot.style.width = `${s.w}%`;
-        slot.style.height = `${s.h}%`;
-        slot.style.transform = `rotate(${s.rot}deg)`;
-        if (s.type === "heart") slot.textContent = "♡";
-        puzzleStage.appendChild(slot);
-      });
-
-      // Create scattered blocks in the lower half
-      const shuffled = [...shapeSlotsData].sort(() => Math.random() - 0.5);
-      shuffled.forEach((s, idx) => {
-        const block = document.createElement("div");
-        block.className = `shape-block${s.type === "heart" ? " heart-block" : ""}`;
-        block.dataset.shapeType = s.type;
-        block.style.width = `${s.w}%`;
-        block.style.height = `${s.h}%`;
-        block.style.transform = `rotate(${s.rot}deg)`;
-        if (s.type === "heart") block.textContent = "❤️";
-
-        const col = idx % 5;
-        const row = Math.floor(idx / 5);
-        const startX = 7 + col * 18;
-        const startY = 58 + row * 19;
-        block.style.left = `${startX}%`;
-        block.style.top = `${startY}%`;
-
-        let dragging = false, startClientX = 0, startClientY = 0, origLeftPx = 0, origTopPx = 0;
-
-        block.addEventListener("pointerdown", (e) => {
-          if (block.classList.contains("snapped")) return;
-          e.preventDefault();
-          dragging = true;
-          block.setPointerCapture(e.pointerId);
-          block.classList.add("dragging");
-          block.style.zIndex = 50;
-          startClientX = e.clientX;
-          startClientY = e.clientY;
-          const stageR = puzzleStage.getBoundingClientRect();
-          const blockR = block.getBoundingClientRect();
-          origLeftPx = blockR.left - stageR.left;
-          origTopPx = blockR.top - stageR.top;
-          block.style.left = `${origLeftPx}px`;
-          block.style.top = `${origTopPx}px`;
-        });
-
-        block.addEventListener("pointermove", (e) => {
-          if (!dragging) return;
-          const stageR = puzzleStage.getBoundingClientRect();
-          const nx = Math.max(0, Math.min(stageR.width - block.offsetWidth, origLeftPx + (e.clientX - startClientX)));
-          const ny = Math.max(0, Math.min(stageR.height - block.offsetHeight, origTopPx + (e.clientY - startClientY)));
-          block.style.left = `${nx}px`;
-          block.style.top = `${ny}px`;
-
-          highlightNearestSlot(block, s.type);
-        });
-
-        block.addEventListener("pointerup", () => {
-          if (!dragging) return;
-          dragging = false;
-          block.classList.remove("dragging");
-          const match = findNearestCompatibleSlot(block, s.type);
-          puzzleStage.querySelectorAll(".shape-slot").forEach((sl) => sl.classList.remove("glow"));
-          if (match) {
-            snapBlockToSlot(block, match);
+    const QUEST_DATA = {
+      intro: {
+        title: "The Little Us Quest ♡",
+        subtitle: "A little game. A few memories. One big feeling.",
+        body: "Hey, you! I've hidden a few little pieces of us somewhere. You'll have to solve them to find your surprise. Don't worry, they're not difficult. You just need to know us. Ready, my love? ♡"
+      },
+      level1: {
+        title: "How well do you remember us?",
+        subtitle: "Let's see if you remember our little moments.",
+        questions: [
+          {
+            question: "What game did we play when we were friends?",
+            options: ["Chess", "Ludo", "Uno", "Carrom"],
+            correctIndex: 1,
+            successMsg: "Yes! All those Ludo rounds when we were just friends ♡"
+          },
+          {
+            question: "What prank do we keep pulling on each other?",
+            options: ["Sending memes", "Rickrolling each other", "Hiding things", "Making silly voices"],
+            correctIndex: 1,
+            successMsg: "Never gonna give you up! You know us too well ♡"
+          },
+          {
+            question: "Which everyday journey became part of our story?",
+            options: ["College bus commute", "Evening walks", "Library visits", "Shopping trips"],
+            correctIndex: 0,
+            successMsg: "Every ride felt a little sweeter with you ♡"
           }
-        });
+        ]
+      },
+      level2: {
+        title: "A little jumble of us",
+        subtitle: "Some things are easier to remember when you put the pieces together.",
+        challenges: [
+          { scrambled: "DULO", answer: "LUDO", hint: "A game we used to play." },
+          { scrambled: "KCIROLLR", answer: "RICKROLL", hint: "Our favourite internet prank." },
+          { scrambled: "RTEGOTHE", answer: "TOGETHER", hint: "Two people, one little world." }
+        ]
+      },
+      level3: {
+        title: "One last little puzzle",
+        subtitle: "Some things just belong together. Put these words in the right order.",
+        words: ["Every", "little", "piece", "of", "my", "day", "feels", "better", "with", "you."],
+        correctSentence: "Every little piece of my day feels better with you."
+      },
+      final: {
+        heading: "You found it! ♡",
+        subheading: "100% MY FAVOURITE PERSON",
+        message: "See? Even when everything is scattered, somehow all my little pieces find their way back to you.",
+        letter: `My favourite part of this little game wasn't that you solved every puzzle. It's that every answer reminded me of another tiny piece of our story.
 
-        puzzleStage.appendChild(block);
-      });
-    }
+We've had our silly moments, our laughter, our little arguments and all those ordinary days that somehow became special.
 
-    function getCenter(el) {
-      const r = el.getBoundingClientRect();
-      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-    }
+And if I had to put all those memories together again, I'd still choose you to be part of every single one.
 
-    function findNearestCompatibleSlot(block, shapeType) {
-      const bc = getCenter(block);
-      let best = null;
-      let bestDist = 36;
-      puzzleStage.querySelectorAll(`.shape-slot[data-shape-type="${shapeType}"]:not(.filled)`).forEach((slot) => {
-        const sc = getCenter(slot);
-        const dist = Math.hypot(bc.x - sc.x, bc.y - sc.y);
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = slot;
-        }
-      });
-      return best;
-    }
+I love our little world. And I hope we keep making a thousand more memories in it.
 
-    function highlightNearestSlot(block, shapeType) {
-      puzzleStage.querySelectorAll(".shape-slot").forEach((sl) => sl.classList.remove("glow"));
-      const match = findNearestCompatibleSlot(block, shapeType);
-      if (match) match.classList.add("glow");
-    }
-
-    function snapBlockToSlot(block, slot) {
-      if (slot.classList.contains("filled")) return;
-      slot.classList.add("filled");
-      if (slot.classList.contains("heart-slot")) slot.textContent = "";
-      block.classList.add("snapped");
-      block.style.left = slot.style.left;
-      block.style.top = slot.style.top;
-      block.style.transform = slot.style.transform;
-      snappedCount++;
-      const sc = getCenter(slot);
-      spawnSparkles(sc.x, sc.y, 10);
-
-      if (snappedCount === shapeSlotsData.length) {
-        msSecretNote.classList.add("show");
-        spawnFallingHearts(28);
-        showToast("🧩 You revealed it: M ❤️ S!");
-        trackStat("puzzles");
+Yours, always. ♡`
       }
-    }
+    };
 
-    document.getElementById("scramblePuzzleBtn").addEventListener("click", buildShapePuzzle);
-    document.getElementById("autoSnapBtn").addEventListener("click", () => {
-      const blocks = [...puzzleStage.querySelectorAll(".shape-block:not(.snapped)")];
-      blocks.forEach((block) => {
-        const type = block.dataset.shapeType;
-        const slot = puzzleStage.querySelector(`.shape-slot[data-shape-type="${type}"]:not(.filled)`);
-        if (slot) snapBlockToSlot(block, slot);
-      });
-    });
+    (function initLittleUsQuest() {
+      const root = document.getElementById("questRoot");
+      if (!root) return;
 
-    buildShapePuzzle();
+      const state = {
+        screen: "intro", // "intro" | "level1" | "level2" | "level3" | "final"
+        l1Index: 0,
+        l2Index: 0,
+        l2Tiles: [],
+        l2Selected: null,
+        l2HintVisible: false,
+        l3Tiles: [],
+        l3Selected: null,
+        envelopeOpened: false,
+        lockedTransition: false
+      };
 
-    // Bonus Word Unscramble: "I CHOOSE YOU ALWAYS MY SHANSHI"
-    const targetPhrase = ["I", "CHOOSE", "YOU", "ALWAYS", "MY", "SHANSHI"];
-    const wordBankEl = document.getElementById("wordBank");
-    const wordAnswerEl = document.getElementById("wordAnswer");
-    const wordSecretNote = document.getElementById("wordSecretNote");
-    let chosenWords = [];
+      function shuffleDifferent(items, forbiddenJoined) {
+        let arr = [...items];
+        for (let tries = 0; tries < 15; tries++) {
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+          }
+          if (arr.join(" ") !== forbiddenJoined) break;
+        }
+        return arr;
+      }
 
-    function initWordPuzzle() {
-      chosenWords = [];
-      wordAnswerEl.innerHTML = `<span style="font-size:0.84rem; color:var(--text-muted);">Tap words below in order...</span>`;
-      wordBankEl.innerHTML = "";
-      wordSecretNote.classList.remove("show");
+      function setupLevel2Challenge(idx) {
+        state.l2Index = idx;
+        state.l2Tiles = QUEST_DATA.level2.challenges[idx].scrambled.split("");
+        state.l2Selected = null;
+        state.l2HintVisible = false;
+      }
 
-      const shuffled = [...targetPhrase].sort(() => Math.random() - 0.5);
-      shuffled.forEach((word) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "word-tile";
-        btn.textContent = word;
-        btn.addEventListener("click", () => {
-          if (btn.parentElement === wordBankEl) {
-            if (chosenWords.length === 0) wordAnswerEl.innerHTML = "";
-            chosenWords.push(word);
-            wordAnswerEl.appendChild(btn);
-          } else {
-            const idx = chosenWords.indexOf(word);
-            if (idx > -1) chosenWords.splice(idx, 1);
-            wordBankEl.appendChild(btn);
-            if (chosenWords.length === 0) {
-              wordAnswerEl.innerHTML = `<span style="font-size:0.84rem; color:var(--text-muted);">Tap words below in order...</span>`;
+      function setupLevel3() {
+        state.l3Tiles = shuffleDifferent(QUEST_DATA.level3.words, QUEST_DATA.level3.correctSentence);
+        state.l3Selected = null;
+      }
+
+      function renderProgressBar(levelNum) {
+        const pct = Math.round((levelNum / 3) * 100);
+        return `
+          <div class="quest-progress-wrap">
+            <div class="quest-progress-meta">
+              <span>Level ${levelNum}/3</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="quest-progress-track">
+              <div class="quest-progress-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      function attachTileInteractions(container, tilesArr, selectedKey, isWordMode) {
+        let dragSrcIdx = null;
+        const buttons = [...container.querySelectorAll(".quest-tile")];
+
+        buttons.forEach((btn, idx) => {
+          btn.setAttribute("draggable", "true");
+
+          btn.addEventListener("dragstart", (e) => {
+            dragSrcIdx = idx;
+            btn.classList.add("dragging-tile");
+            if (e.dataTransfer) e.dataTransfer.effectAllowed = "move";
+          });
+
+          btn.addEventListener("dragend", () => {
+            btn.classList.remove("dragging-tile");
+            dragSrcIdx = null;
+          });
+
+          btn.addEventListener("dragover", (e) => {
+            e.preventDefault();
+          });
+
+          btn.addEventListener("drop", (e) => {
+            e.preventDefault();
+            if (dragSrcIdx === null || dragSrcIdx === idx) return;
+            const moved = tilesArr.splice(dragSrcIdx, 1)[0];
+            tilesArr.splice(idx, 0, moved);
+            state[selectedKey] = null;
+            render();
+          });
+
+          btn.addEventListener("click", () => {
+            if (state.lockedTransition) return;
+            const sel = state[selectedKey];
+            if (sel === null) {
+              state[selectedKey] = idx;
+              render();
+            } else if (sel === idx) {
+              state[selectedKey] = null;
+              render();
+            } else {
+              if (isWordMode) {
+                const moved = tilesArr.splice(sel, 1)[0];
+                tilesArr.splice(idx, 0, moved);
+              } else {
+                [tilesArr[sel], tilesArr[idx]] = [tilesArr[idx], tilesArr[sel]];
+              }
+              state[selectedKey] = null;
+              render();
             }
-          }
-          if (chosenWords.join(" ") === targetPhrase.join(" ")) {
-            wordSecretNote.classList.add("show");
-            spawnFallingHearts(22);
-            showToast("🌹 Secret vow unlocked!");
-          }
+          });
         });
-        wordBankEl.appendChild(btn);
-      });
-    }
+      }
 
-    document.getElementById("resetWordsBtn").addEventListener("click", initWordPuzzle);
-    initWordPuzzle();
+      function render() {
+        if (state.screen === "intro") {
+          root.innerHTML = `
+            <div class="quest-card">
+              <div class="quest-badge-pill">THE LITTLE US QUEST ♡</div>
+              <h2 class="quest-title">${escapeHtml(QUEST_DATA.intro.title)}</h2>
+              <p class="quest-subtitle">${escapeHtml(QUEST_DATA.intro.subtitle)}</p>
+              <div class="quest-intro-copy">${escapeHtml(QUEST_DATA.intro.body)}</div>
+              <button class="quest-btn" id="questStartBtn" type="button">Start Game ♡</button>
+            </div>
+          `;
+          document.getElementById("questStartBtn").addEventListener("click", () => {
+            state.screen = "level1";
+            state.l1Index = 0;
+            render();
+          });
+          return;
+        }
+
+        if (state.screen === "level1") {
+          const q = QUEST_DATA.level1.questions[state.l1Index];
+          root.innerHTML = `
+            <div class="quest-card">
+              ${renderProgressBar(1)}
+              <div class="quest-badge-pill">MEMORY LANE • QUESTION ${state.l1Index + 1} OF ${QUEST_DATA.level1.questions.length}</div>
+              <h2 class="quest-title">${escapeHtml(QUEST_DATA.level1.title)}</h2>
+              <p class="quest-subtitle">${escapeHtml(QUEST_DATA.level1.subtitle)}</p>
+              <p class="mc-question">${escapeHtml(q.question)}</p>
+              <div class="mc-options">
+                ${q.options.map((opt, idx) => `<button class="mc-option" data-opt="${idx}" type="button">${escapeHtml(opt)}</button>`).join("")}
+              </div>
+              <div class="quest-feedback" id="l1Feedback"></div>
+            </div>
+          `;
+
+          const feedbackEl = document.getElementById("l1Feedback");
+          root.querySelectorAll(".mc-option").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              if (state.lockedTransition) return;
+              const chosen = Number(btn.dataset.opt);
+              if (chosen === q.correctIndex) {
+                state.lockedTransition = true;
+                btn.classList.add("correct");
+                feedbackEl.textContent = q.successMsg;
+                const r = btn.getBoundingClientRect();
+                spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, 14);
+                spawnFallingHearts(8);
+                setTimeout(() => {
+                  state.lockedTransition = false;
+                  if (state.l1Index < QUEST_DATA.level1.questions.length - 1) {
+                    state.l1Index++;
+                  } else {
+                    state.screen = "level2";
+                    setupLevel2Challenge(0);
+                  }
+                  render();
+                }, 950);
+              } else {
+                btn.classList.remove("gentle-shake");
+                void btn.offsetWidth;
+                btn.classList.add("gentle-shake");
+                feedbackEl.textContent = "Hehe, try again, love! ♡";
+              }
+            });
+          });
+          return;
+        }
+
+        if (state.screen === "level2") {
+          const ch = QUEST_DATA.level2.challenges[state.l2Index];
+          root.innerHTML = `
+            <div class="quest-card">
+              ${renderProgressBar(2)}
+              <div class="quest-badge-pill">WORD SCRAMBLE • ${state.l2Index + 1} OF ${QUEST_DATA.level2.challenges.length}</div>
+              <h2 class="quest-title">${escapeHtml(QUEST_DATA.level2.title)}</h2>
+              <p class="quest-subtitle">${escapeHtml(QUEST_DATA.level2.subtitle)}</p>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin:0;">Tap two letters to swap them, or drag &amp; drop to rearrange:</p>
+              <div class="tiles-tray" id="l2Tray">
+                ${state.l2Tiles.map((chLetter, idx) => `<button type="button" class="quest-tile${state.l2Selected === idx ? " selected" : ""}">${escapeHtml(chLetter)}</button>`).join("")}
+              </div>
+              <div class="quest-actions">
+                <button class="quest-btn" id="l2CheckBtn" type="button">Check Answer ♡</button>
+                <button class="quest-btn soft" id="l2ResetBtn" type="button">Reset Letters</button>
+                <button class="quest-btn soft" id="l2HintBtn" type="button">Hint ✨</button>
+              </div>
+              <div class="quest-hint-box${state.l2HintVisible ? " show" : ""}" id="l2HintBox">💡 Hint: ${escapeHtml(ch.hint)}</div>
+              <div class="quest-feedback" id="l2Feedback"></div>
+            </div>
+          `;
+
+          attachTileInteractions(document.getElementById("l2Tray"), state.l2Tiles, "l2Selected", false);
+          const feedbackEl = document.getElementById("l2Feedback");
+
+          document.getElementById("l2ResetBtn").addEventListener("click", () => {
+            if (state.lockedTransition) return;
+            state.l2Tiles = ch.scrambled.split("");
+            state.l2Selected = null;
+            render();
+          });
+
+          document.getElementById("l2HintBtn").addEventListener("click", () => {
+            state.l2HintVisible = !state.l2HintVisible;
+            document.getElementById("l2HintBox").classList.toggle("show", state.l2HintVisible);
+          });
+
+          document.getElementById("l2CheckBtn").addEventListener("click", () => {
+            if (state.lockedTransition) return;
+            const guess = state.l2Tiles.join("");
+            if (guess === ch.answer) {
+              state.lockedTransition = true;
+              feedbackEl.textContent = `Yay! "${ch.answer}" — you got it, love! ♡`;
+              spawnFallingHearts(10);
+              setTimeout(() => {
+                state.lockedTransition = false;
+                if (state.l2Index < QUEST_DATA.level2.challenges.length - 1) {
+                  setupLevel2Challenge(state.l2Index + 1);
+                } else {
+                  state.screen = "level3";
+                  setupLevel3();
+                }
+                render();
+              }, 950);
+            } else {
+              feedbackEl.textContent = "Almost there, love! Try swapping a couple letters ♡";
+            }
+          });
+          return;
+        }
+
+        if (state.screen === "level3") {
+          root.innerHTML = `
+            <div class="quest-card">
+              ${renderProgressBar(3)}
+              <div class="quest-badge-pill">PUT US TOGETHER</div>
+              <h2 class="quest-title">${escapeHtml(QUEST_DATA.level3.title)}</h2>
+              <p class="quest-subtitle">${escapeHtml(QUEST_DATA.level3.subtitle)}</p>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin:0;">Tap a word then tap where you want it to move, or drag &amp; drop:</p>
+              <div class="tiles-tray" id="l3Tray">
+                ${state.l3Tiles.map((word, idx) => `<button type="button" class="quest-tile word-mode${state.l3Selected === idx ? " selected" : ""}">${escapeHtml(word)}</button>`).join("")}
+              </div>
+              <div class="quest-actions">
+                <button class="quest-btn" id="l3CheckBtn" type="button">Check Answer ♡</button>
+                <button class="quest-btn soft" id="l3ResetBtn" type="button">Reset</button>
+              </div>
+              <div class="quest-feedback" id="l3Feedback"></div>
+            </div>
+          `;
+
+          attachTileInteractions(document.getElementById("l3Tray"), state.l3Tiles, "l3Selected", true);
+          const feedbackEl = document.getElementById("l3Feedback");
+
+          document.getElementById("l3ResetBtn").addEventListener("click", () => {
+            if (state.lockedTransition) return;
+            setupLevel3();
+            render();
+          });
+
+          document.getElementById("l3CheckBtn").addEventListener("click", () => {
+            if (state.lockedTransition) return;
+            const sentence = state.l3Tiles.join(" ");
+            if (sentence === QUEST_DATA.level3.correctSentence) {
+              state.lockedTransition = true;
+              feedbackEl.textContent = "Every single word in its right place ♡";
+              spawnFallingHearts(24);
+              trackStat("puzzles");
+              setTimeout(() => {
+                state.lockedTransition = false;
+                state.screen = "final";
+                state.envelopeOpened = false;
+                render();
+              }, 900);
+            } else {
+              feedbackEl.textContent = "Not quite yet, baby — read it softly and try rearranging ♡";
+            }
+          });
+          return;
+        }
+
+        if (state.screen === "final") {
+          root.innerHTML = `
+            <div class="quest-card">
+              <div class="quest-badge-pill">${escapeHtml(QUEST_DATA.final.subheading)}</div>
+              <h2 class="quest-title">${escapeHtml(QUEST_DATA.final.heading)}</h2>
+              <p class="quest-subtitle" style="margin-bottom: 12px;">${escapeHtml(QUEST_DATA.final.message)}</p>
+
+              <div class="final-envelope-stage">
+                <div class="final-envelope${state.envelopeOpened ? " opening" : ""}" id="finalEnvelope">
+                  <div class="final-envelope-flap"></div>
+                  <div class="final-envelope-seal">💌</div>
+                  <div class="final-envelope-letter-peek"></div>
+                </div>
+                ${state.envelopeOpened ? "" : `<button class="quest-btn" id="openSurpriseBtn" type="button">Open Your Little Surprise 💌</button>`}
+              </div>
+
+              <div class="final-letter-card${state.envelopeOpened ? " show" : ""}" id="finalLetterCard">${escapeHtml(QUEST_DATA.final.letter)}</div>
+
+              <div class="quest-actions" style="margin-top: 22px;">
+                <button class="quest-btn soft" id="playAgainBtn" type="button">Play Again ♡</button>
+              </div>
+            </div>
+          `;
+
+          const openBtn = document.getElementById("openSurpriseBtn");
+          if (openBtn) {
+            openBtn.addEventListener("click", () => {
+              const env = document.getElementById("finalEnvelope");
+              const card = document.getElementById("finalLetterCard");
+              openBtn.disabled = true;
+              openBtn.style.opacity = "0.65";
+              env.classList.add("opening");
+              spawnFallingHearts(18);
+              setTimeout(() => {
+                state.envelopeOpened = true;
+                openBtn.style.display = "none";
+                card.classList.add("show");
+                spawnFallingHearts(24);
+              }, 1150);
+            });
+          }
+
+          document.getElementById("playAgainBtn").addEventListener("click", () => {
+            state.screen = "level1";
+            state.l1Index = 0;
+            state.l2Index = 0;
+            state.envelopeOpened = false;
+            state.lockedTransition = false;
+            render();
+          });
+        }
+      }
+
+      render();
+    })();
 
     /* ==========================================================
        8. LITTLE SURPRISES (JAR, HUG/KISS COUNTERS, NOTE FOR MANSHI)
