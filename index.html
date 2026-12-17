@@ -599,76 +599,121 @@
     }
 
     .blank-card {
-      padding: 18px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.58);
-      border: 1px solid rgba(208, 134, 168, 0.32);
+      position: relative;
+      padding: 20px 20px 18px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(241, 158, 210, 0.16));
+      border: 1.5px solid rgba(147, 47, 103, 0.22);
+      box-shadow: 0 10px 26px rgba(147, 47, 103, 0.08);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      animation: fadeSlideIn 0.4s ease both;
+    }
+
+    .blank-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(240, 117, 174, 0.55);
+      box-shadow: 0 14px 30px rgba(147, 47, 103, 0.14);
+    }
+
+    .blank-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .blank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(241, 158, 210, 0.28);
+      border: 1px solid rgba(147, 47, 103, 0.2);
+      color: #932F67;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .blank-num {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.15rem;
+      color: #F075AE;
+      font-weight: 700;
     }
 
     .blank-prompt {
-      margin: 0 0 10px;
-      font-size: 1.02rem;
-      font-weight: 500;
-      color: var(--text-main);
+      margin: 0 0 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #932F67;
     }
 
     .blank-input {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(208, 134, 168, 0.42);
-      background: rgba(255, 255, 255, 0.82);
-      color: var(--text-main);
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(147, 47, 103, 0.28);
+      background: rgba(255, 255, 255, 0.9);
+      color: #4a1c34;
       font-family: 'Poppins', sans-serif;
-      font-size: 0.95rem;
+      font-size: 1rem;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .blank-input::placeholder {
+      color: rgba(147, 47, 103, 0.45);
     }
 
     .blank-input:focus {
-      border-color: var(--gold-warm);
-      box-shadow: 0 0 0 3px rgba(242, 201, 138, 0.18);
+      border-color: #F075AE;
+      box-shadow: 0 0 0 4px rgba(241, 158, 210, 0.35);
     }
 
-    .chips-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+    #tab-blanks .pill-btn.primary {
+      background: linear-gradient(135deg, #F075AE 0%, #932F67 100%);
+      border-color: rgba(241, 158, 210, 0.75);
+      box-shadow: 0 8px 22px rgba(147, 47, 103, 0.28);
     }
 
-    .chip {
-      border: 1px solid rgba(208, 134, 168, 0.36);
-      background: rgba(255, 240, 247, 0.85);
-      color: #6e2245;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .chip:hover {
-      background: rgba(232, 107, 156, 0.35);
-      border-color: var(--gold-warm);
+    #tab-blanks .pill-btn:not(.primary) {
+      border-color: rgba(147, 47, 103, 0.3);
+      color: #932F67;
     }
 
     .revealed-note {
       display: none;
       margin-top: 22px;
-      padding: 26px;
-      border-radius: 20px;
+      padding: 28px 26px;
+      border-radius: 22px;
       background: var(--parchment-bg);
       color: var(--parchment-ink);
       border: 2px solid #d9b589;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 18px 44px rgba(147, 47, 103, 0.18);
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 1.32rem;
-      line-height: 1.65;
+      line-height: 1.7;
     }
 
     .revealed-note.show {
       display: block;
       animation: fadeSlideIn 0.35s ease;
+    }
+
+    .revealed-line {
+      margin: 0 0 12px;
+    }
+
+    .filled-answer {
+      color: #932F67;
+      font-weight: 700;
+      border-bottom: 1.5px dashed #F075AE;
+      padding: 0 3px;
     }
 
     /* Puzzles */
@@ -965,7 +1010,7 @@
   <div class="app-shell">
     <header class="hero">
       <p class="hero-eyebrow">When you open this Lemme know Luv</p>
-      <h1>💌 For You, My LUV, My Shanshi 💌</h1>
+      <h1>For You, My LUV, My Shanshi </h1>
       <p class="subtitle">Distance means nothing when you mean everything</p>
     </header>
 
@@ -1018,7 +1063,7 @@
       <div class="section-head">
         <div>
           <h2 class="section-title">✍️ Fill in the Blanks</h2>
-          <p class="section-desc">Tap a sweet suggestion or write your own words, then seal our note.</p>
+          <p class="section-desc">Three little love prompts picked just for this moment — fill them in and seal our note.</p>
         </div>
       </div>
 
@@ -1967,80 +2012,142 @@ Forever and Ever. ❤️`
     renderTray();
 
     /* ==========================================================
-       6. FILL IN THE BLANKS
+       6. FILL IN THE BLANKS (50-QUESTION RANDOMIZED BANK)
        ========================================================== */
-    const blankPrompts = [
-      {
-        label: "1. My favorite moment with you is when we...",
-        placeholder: "e.g., talk late at night until we fall asleep",
-        chips: ["talk till 3 AM", "laugh over silly things", "hold hands in silence", "just exist together"]
-      },
-      {
-        label: "2. Whenever I miss you, I immediately think of your...",
-        placeholder: "e.g., warm smile and soft voice",
-        chips: ["cute smile", "sweet voice", "warm hugs", "pouty face"]
-      },
-      {
-        label: "3. If I could teleport to you right now, the first thing I’d do is...",
-        placeholder: "e.g., pull you into the tightest hug",
-        chips: ["hug you for 10 minutes", "kiss your forehead", "steal your hoodie", "never let go"]
-      },
-      {
-        label: "4. One word that describes what you mean to me:",
-        placeholder: "e.g., everything / home / soulmate",
-        chips: ["home", "everything", "soulmate", "peace"]
-      },
-      {
-        label: "5. A little promise I want to keep for us:",
-        placeholder: "e.g., always choose us, even on hard days",
-        chips: ["always choose us", "never go to bed angry", "love you louder every day", "grow old together"]
-      }
+    const FILL_IN_THE_BLANKS_BANK = [
+      // 1. Our little world ❤️
+      { category: "Our little world ❤️", question: "The first thing that comes to my mind when I think of us is ______." },
+      { category: "Our little world ❤️", question: "One memory with you that I wish I could relive is ______." },
+      { category: "Our little world ❤️", question: "Our relationship would make a really cute movie called ______." },
+      { category: "Our little world ❤️", question: "The most unexpected thing about falling for you was ______." },
+      { category: "Our little world ❤️", question: "If I could freeze one moment of ours forever, it would be ______." },
+      { category: "Our little world ❤️", question: "My favourite little thing about our everyday conversations is ______." },
+      { category: "Our little world ❤️", question: "One place that will always remind me of us is ______." },
+      { category: "Our little world ❤️", question: "The moment I realised you were becoming special to me was ______." },
+      { category: "Our little world ❤️", question: "If someone asked me what makes us different, I'd say ______." },
+      { category: "Our little world ❤️", question: "The best thing about being yours is ______." },
+      // 2. Cute & romantic 💗
+      { category: "Cute & romantic 💗", question: "The one thing you do that instantly makes me smile is ______." },
+      { category: "Cute & romantic 💗", question: "If I could give you one feeling whenever you miss me, it would be ______." },
+      { category: "Cute & romantic 💗", question: "My favourite way of spending a completely ordinary day with you is ______." },
+      { category: "Cute & romantic 💗", question: "If I had to describe your hugs in one word, it would be ______." },
+      { category: "Cute & romantic 💗", question: "The little habit of yours that I secretly adore is ______." },
+      { category: "Cute & romantic 💗", question: "If I could whisper one thing in your ear right now, it would be ______." },
+      { category: "Cute & romantic 💗", question: "One thing I never want you to stop doing is ______." },
+      { category: "Cute & romantic 💗", question: "When I'm having a bad day, the thought of ______ makes things better." },
+      { category: "Cute & romantic 💗", question: "If I could steal one thing from you forever, it would be ______." },
+      { category: "Cute & romantic 💗", question: "The cutest version of you is when you ______." },
+      // 3. Our silly side 🤭
+      { category: "Our silly side 🤭", question: "If we were stuck on an island together, you would probably ______." },
+      { category: "Our silly side 🤭", question: "The person who is more dramatic between us is ______." },
+      { category: "Our silly side 🤭", question: "Our most likely reason for getting into a silly argument is ______." },
+      { category: "Our silly side 🤭", question: "If we competed in a staring contest, the winner would be ______." },
+      { category: "Our silly side 🤭", question: "One thing you will never defeat me at is ______." },
+      { category: "Our silly side 🤭", question: "If we switched personalities for a day, the first thing I'd do is ______." },
+      { category: "Our silly side 🤭", question: "Our weirdest couple tradition would definitely be ______." },
+      { category: "Our silly side 🤭", question: "If I had to annoy you for an entire day, I'd ______." },
+      { category: "Our silly side 🤭", question: "The one thing we could turn into a competition is ______." },
+      { category: "Our silly side 🤭", question: "If we were characters in a cartoon, our superpower would be ______." },
+      // 4. Knowing each other 🫶
+      { category: "Knowing each other 🫶", question: "One thing I wish you understood about me without me explaining is ______." },
+      { category: "Knowing each other 🫶", question: "I feel most loved by you when ______." },
+      { category: "Knowing each other 🫶", question: "One thing I have learned about love from you is ______." },
+      { category: "Knowing each other 🫶", question: "When you are quiet, I wish I could ______." },
+      { category: "Knowing each other 🫶", question: "The side of you I wish more people could see is ______." },
+      { category: "Knowing each other 🫶", question: "One thing I hope you never doubt about my feelings is ______." },
+      { category: "Knowing each other 🫶", question: "If I could make one promise to you, it would be ______." },
+      { category: "Knowing each other 🫶", question: "One thing I want us to get better at together is ______." },
+      { category: "Knowing each other 🫶", question: "The best way to make me feel better after a fight is ______." },
+      { category: "Knowing each other 🫶", question: "Even on our difficult days, I hope we always ______." },
+      // 5. Our future ✨
+      { category: "Our future ✨", question: "One adventure I absolutely want to experience with you is ______." },
+      { category: "Our future ✨", question: "Our dream home would definitely have ______." },
+      { category: "Our future ✨", question: "When we grow older, I hope we still ______." },
+      { category: "Our future ✨", question: "One ordinary Sunday I want to spend with you looks like ______." },
+      { category: "Our future ✨", question: "If we could travel anywhere together tomorrow, I'd choose ______." },
+      { category: "Our future ✨", question: "One thing I want us to achieve together is ______." },
+      { category: "Our future ✨", question: "When I imagine us five years from now, I picture ______." },
+      { category: "Our future ✨", question: "One tradition I want us to create is ______." },
+      { category: "Our future ✨", question: "The little thing I want to do for you someday is ______." },
+      { category: "Our future ✨", question: "If I could write one sentence about our forever, it would be ______." }
     ];
 
+    const PREV_BLANKS_KEY = "lfy_prev_blanks_combo_v1";
+
+    function pickRandomThreeQuestions() {
+      const prevCombo = localStorage.getItem(PREV_BLANKS_KEY) || "";
+      let chosenIndices = [];
+      let comboKey = "";
+      let attempts = 0;
+
+      do {
+        const pool = FILL_IN_THE_BLANKS_BANK.map((_, i) => i);
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        chosenIndices = pool.slice(0, 3);
+        comboKey = [...chosenIndices].sort((a, b) => a - b).join(",");
+        attempts++;
+      } while (comboKey === prevCombo && attempts < 20);
+
+      localStorage.setItem(PREV_BLANKS_KEY, comboKey);
+      return chosenIndices.map((idx) => FILL_IN_THE_BLANKS_BANK[idx]);
+    }
+
+    const selectedBlanks = pickRandomThreeQuestions();
     const blanksList = document.getElementById("blanksList");
-    blankPrompts.forEach((item, idx) => {
+
+    selectedBlanks.forEach((item, idx) => {
       const card = document.createElement("div");
       card.className = "blank-card";
+      card.style.animationDelay = `${idx * 0.08}s`;
       card.innerHTML = `
-        <p class="blank-prompt">${item.label}</p>
-        <input class="blank-input" id="blankInput${idx}" type="text" placeholder="${item.placeholder}" />
-        <div class="chips-row">
-          ${item.chips.map((c) => `<button class="chip" type="button">${c}</button>`).join("")}
+        <div class="blank-card-top">
+          <span class="blank-badge">${escapeHtml(item.category)}</span>
+          <span class="blank-num">Prompt ${idx + 1} of 3</span>
         </div>
+        <p class="blank-prompt">${escapeHtml(item.question)}</p>
+        <input class="blank-input" id="blankInput${idx}" type="text" placeholder="Type your answer from the heart..." autocomplete="off" />
       `;
-      const input = card.querySelector("input");
-      card.querySelectorAll(".chip").forEach((chipBtn) => {
-        chipBtn.addEventListener("click", () => {
-          input.value = chipBtn.textContent;
-        });
-      });
       blanksList.appendChild(card);
     });
 
     const revealedNote = document.getElementById("revealedNote");
     document.getElementById("sealBlanksBtn").addEventListener("click", () => {
-      const vals = blankPrompts.map((_, i) => document.getElementById(`blankInput${i}`).value.trim() || blankPrompts[i].chips[0]);
+      const inputs = selectedBlanks.map((_, i) => document.getElementById(`blankInput${i}`));
+      const vals = inputs.map((inp) => inp.value.trim());
+      const firstEmpty = inputs.findIndex((_, i) => !vals[i]);
+      if (firstEmpty !== -1) {
+        showToast("Fill in all three little prompts first, baby 💌");
+        inputs[firstEmpty].focus();
+        return;
+      }
+
+      const formattedLines = selectedBlanks.map((item, i) => {
+        const answerSpan = `<span class="filled-answer">${escapeHtml(vals[i])}</span>`;
+        const sentence = escapeHtml(item.question).replace("______", answerSpan);
+        return `<p class="revealed-line">💕 ${sentence}</p>`;
+      }).join("");
+
       revealedNote.innerHTML = `
-        <h3 style="margin:0 0 10px; font-family:'Playfair Display', serif; color:#6e1d3f;">💌 Sealed From Our Hearts</h3>
-        <p style="margin:0;">
-          My dearest love,<br><br>
-          My favorite moment with you is when we <strong>${escapeHtml(vals[0])}</strong>.
-          Whenever I miss you, I immediately think of your <strong>${escapeHtml(vals[1])}</strong>, and my chest feels soft all over again.
-          If I could teleport to you right now, I’d <strong>${escapeHtml(vals[2])}</strong> without even thinking twice.<br><br>
-          To me, you will always be my <strong>${escapeHtml(vals[3])}</strong>.
-          And here is my vow sealed in starlight: I will <strong>${escapeHtml(vals[4])}</strong>.<br><br>
-          Forever yours, <strong>M ❤️ S</strong>
-        </p>
+        <h3 style="margin:0 0 14px; font-family:'Playfair Display', serif; color:#932F67;">💌 Sealed From Our Hearts</h3>
+        <p style="margin:0 0 14px; font-style:italic;">My dearest love,</p>
+        ${formattedLines}
+        <p style="margin:16px 0 0;">Forever yours, <strong>M ❤️ S</strong></p>
       `;
       revealedNote.classList.add("show");
       spawnFallingHearts(24);
       showToast("💌 Our personalized love note is sealed!");
       trackStat("blanks");
-      sendSharedNote("Fill in the Blanks", vals.join(" • "));
+      const summary = selectedBlanks.map((item, i) => `${item.question.replace("______", `[${vals[i]}]`) }`).join(" • ");
+      sendSharedNote("Fill in the Blanks", summary);
     });
 
     document.getElementById("resetBlanksBtn").addEventListener("click", () => {
-      blankPrompts.forEach((_, i) => (document.getElementById(`blankInput${i}`).value = ""));
+      selectedBlanks.forEach((_, i) => {
+        document.getElementById(`blankInput${i}`).value = "";
+      });
       revealedNote.classList.remove("show");
     });
 
